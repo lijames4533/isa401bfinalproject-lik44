@@ -10,18 +10,844 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
-## Source 1: [name] ([web scraping / API / LLM extraction])
 
-What one row is: [ ]
+## Source 1: BLS Occupational Employment and Wage Statistics (OEWS) (Manual Download)
 
-## Source 2: [name]
+### Source Overview
 
-What one row is: [ ]
+- Provider: U.S. Bureau of Labor Statistics (BLS)
+- Dataset: May 2024 Metropolitan Occupational Employment and Wage Estimates
+- Reference Period: May 2024
+- Acquisition Method: Manual download and import into R
+- Geographic Level: Metropolitan Statistical Areas (MSAs)
+- Source URL: https://www.bls.gov/oes/tables.htm
+- Download URL: https://www.bls.gov/oes/special-requests/oesm24ma.zip
 
-## Source 3: [name]
+### Purpose
 
-What one row is: [ ]
+This dataset provides occupational employment and wage estimates
+across metropolitan areas in the United States. It serves as the
+primary source for evaluating compensation, employment opportunities,
+and occupational concentration within our selected career pathways.
+
+### What One Row Represents
+
+One row represents an occupational employment and wage estimate
+for a particular geographic area and reporting classification.
+
+### Data Acquisition
+
+An initial attempt to download the ZIP archive programmatically
+using R returned an HTTP 403 Forbidden error. As an alternative,
+the archive was manually downloaded from the official BLS website
+and saved in the data/raw/ directory.
+
+The metropolitan Excel workbook is subsequently extracted and
+imported into R.
+
+```{r oews-acquisition}
+library(readxl)
+
+# Identify the downloaded ZIP archive
+oews_zip <- "../data/raw/oesm24ma.zip"
+
+# Identify the metropolitan Excel workbook
+oews_excel <- "../data/raw/oesm24ma/MSA_M2024_dl.xlsx"
+
+# Confirm that the original archive is available
+stopifnot(file.exists(oews_zip))
+
+# Extract the workbook if it has not already been extracted
+if (!file.exists(oews_excel)) {
+  unzip(
+    zipfile = oews_zip,
+    files = "oesm24ma/MSA_M2024_dl.xlsx",
+    exdir = "../data/raw"
+  )
+}
+
+# Inspect the available worksheets
+excel_sheets(oews_excel)
+
+# Import the metropolitan occupational dataset
+oews_raw <- read_excel(
+  oews_excel,
+  sheet = 1,
+  col_types = "text"
+)
+```
+
+### Initial Data Inspection
+
+```{r oews-inspection}
+# Examine the number of rows and columns
+dim(oews_raw)
+
+# Examine the available variables
+names(oews_raw)
+
+# Preview the first six observations
+head(oews_raw)
+```
+
+All variables were initially imported as character values to
+preserve geographic identifiers and special reporting symbols.
+Appropriate data type conversions and additional transformations
+will be performed in 02_clean.Rmd.
+
+
+## Source 2: U.S. Census American Community Survey (ACS) (API)
+
+### Source Overview
+
+- Provider: U.S. Census Bureau
+- Dataset: 2024 American Community Survey 1-Year Estimates
+- Reference Year: 2024
+- Acquisition Method: API
+- Geographic Level: Metropolitan and Micropolitan Statistical Areas
+- Source URL: https://api.census.gov/data/2024/acs/acs1.html
+- API Endpoint: https://api.census.gov/data/2024/acs/acs1
+
+### Purpose
+
+This dataset provides demographic, economic, housing, and
+transportation information for metropolitan areas.
+
+Population estimates will be used to select the 50 metropolitan
+areas included in the final analysis. Housing costs, household
+income, and transportation characteristics will support the
+financial opportunity and quality-of-life dimensions of the
+project.
+
+### What One Row Represents
+
+One row represents a metropolitan or micropolitan statistical
+area for the 2024 ACS reference year.
+
+### API Authentication
+
+The Census API key is stored securely in a local .Renviron file
+and is excluded from the public GitHub repository through
+.gitignore.
+
+```{r acs-setup}
+library(httr2)
+library(jsonlite)
+
+# Load the API key if it is not already available
+if (!nzchar(Sys.getenv("CENSUS_API_KEY"))) {
+  readRenviron("../.Renviron")
+}
+
+# Verify that the API key is available
+stopifnot(nzchar(Sys.getenv("CENSUS_API_KEY")))
+```
+
+### Data Acquisition
+
+The initial API feasibility test returned HTTP 204 because
+Cleveland's previous CBSA code (17460) was used.
+
+After updating the identifier to 17410, the API successfully
+returned Cleveland's 2024 population and median gross rent.
+
+The request was subsequently expanded to retrieve all available
+metropolitan and micropolitan statistical areas.
+
+```{r acs-acquisition}
+acs_url <- "https://api.census.gov/data/2024/acs/acs1"
+
+# Specify the requested Census variables
+acs_variables <- c(
+  "NAME",
+  "B01003_001E",
+  "B19013_001E",
+  "B19013_001M",
+  "B25064_001E",
+  "B25064_001M",
+  "B25077_001E",
+  "B25077_001M",
+  "B25071_001E",
+  "B25071_001M",
+  "B08301_001E",
+  "B08301_010E",
+  "B08301_021E"
+)
+
+# Construct the API request
+acs_request <- request(acs_url) |>
+  req_url_query(
+    get = paste(acs_variables, collapse = ","),
+    `for` = paste0(
+      "metropolitan statistical area/",
+      "micropolitan statistical area:*"
+    ),
+    key = Sys.getenv("CENSUS_API_KEY")
+  )
+
+# Send the request
+acs_response <- req_perform(acs_request)
+
+# Verify successful retrieval
+resp_status(acs_response)
+stopifnot(resp_status(acs_response) == 200)
+```
+
+### Convert the API Response
+
+```{r acs-conversion}
+# Convert the JSON response into a matrix
+acs_matrix <- resp_body_json(
+  acs_response,
+  simplifyVector = TRUE
+)
+
+# Convert the observations into a data frame
+acs_raw <- as.data.frame(
+  acs_matrix[-1, , drop = FALSE],
+  stringsAsFactors = FALSE
+)
+
+# Assign the variable names
+names(acs_raw) <- acs_matrix[1, ]
+```
+
+### Save the Raw Data
+
+```{r acs-save}
+# Preserve the original API response
+writeBin(
+  resp_body_raw(acs_response),
+  "../data/raw/acs_2024_cbsa.json"
+)
+
+# Save the tabular dataset
+write.csv(
+  acs_raw,
+  "../data/raw/acs_2024_cbsa.csv",
+  row.names = FALSE
+)
+```
+
+### Initial Data Inspection
+
+```{r acs-inspection}
+# Inspect dataset dimensions
+dim(acs_raw)
+
+# Inspect variable names
+names(acs_raw)
+
+# Preview the observations
+head(acs_raw)
+
+# Count missing values by variable
+colSums(is.na(acs_raw))
+```
+
+### Preliminary Data Quality Observations
+
+The initial API response contained 535 observations and 14
+variables, including both metropolitan and micropolitan
+statistical areas.
+
+Some transportation variables contain missing values.
+Additionally, geographic names and identifiers require
+standardization before integration with other datasets.
+
+Missing values, geographic filtering, numeric conversions,
+and the selection of the final 50 metropolitan areas will
+be addressed in 02_clean.Rmd.
+
+
+
+## Source 3: BEA Regional Price Parities (RPP) (File Download With R)
+
+### Source Overview
+
+- Provider: U.S. Bureau of Economic Analysis (BEA)
+- Dataset: Regional Price Parities by Metropolitan Statistical Area (MARPP)
+- Available Years: 2008 through 2024
+- Selected Reference Year: 2024
+- Acquisition Method: Programmatic file download using R
+- Geographic Level: Metropolitan Statistical Areas
+- Source URL: https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area/
+- Download URL: https://apps.bea.gov/regional/zip/MARPP.zip
+
+### Purpose
+
+While occupational wages provide valuable insights into the
+financial opportunities available across metropolitan areas,
+a higher salary does not necessarily translate into greater
+purchasing power.
+
+I selected this dataset to account for regional differences
+in the cost of living and to develop a more comprehensive
+understanding of the financial opportunities available to
+aspiring business analytics professionals.
+
+Regional Price Parities will allow me to compare occupational
+wages across metropolitan areas while accounting for differences
+in regional price levels.
+
+### What One Row Represents
+
+One statistical observation represents a geographic area and
+a specific regional price category, with annual estimates
+provided in separate columns from 2008 through 2024.
+
+### Data Acquisition
+
+Unlike the BLS occupational dataset, which required a manual
+download due to an HTTP 403 Forbidden error, I was able to
+successfully acquire the BEA dataset directly through R.
+
+The downloaded ZIP archive contains multiple statistical
+tables. For the purpose of this project, I selected the MARPP
+dataset because it allows for comparisons of price levels
+across metropolitan areas within the same reference year.
+
+```{r bea-acquisition}
+library(readr)
+library(dplyr)
+
+# Define the source URL and local file paths
+bea_url <- "https://apps.bea.gov/regional/zip/MARPP.zip"
+
+bea_zip <- "../data/raw/MARPP.zip"
+
+bea_folder <- "../data/raw/bea_marpp"
+
+# Download the ZIP archive if it is not already available
+if (!file.exists(bea_zip)) {
+  download.file(
+    url = bea_url,
+    destfile = bea_zip,
+    mode = "wb"
+  )
+}
+
+# Inspect the contents of the ZIP archive
+unzip(bea_zip, list = TRUE)
+
+# Create a folder for the extracted files
+dir.create(
+  bea_folder,
+  showWarnings = FALSE
+)
+
+# Identify the Regional Price Parities CSV
+bea_csv <- file.path(
+  bea_folder,
+  "MARPP_MSA_2008_2024.csv"
+)
+
+# Extract the archive if necessary
+if (!file.exists(bea_csv)) {
+  unzip(
+    zipfile = bea_zip,
+    exdir = bea_folder
+  )
+}
+
+# Verify that the required CSV is available
+stopifnot(file.exists(bea_csv))
+
+# Import the original dataset
+bea_raw <- read_csv(
+  bea_csv,
+  col_types = cols(
+    .default = col_character()
+  )
+)
+```
+
+### Initial Data Inspection
+
+```{r bea-inspection}
+# Inspect the dimensions and variables
+dim(bea_raw)
+
+names(bea_raw)
+
+head(bea_raw)
+
+# Investigate the CSV parsing issues
+problems(bea_raw)
+
+# Inspect the final observations
+tail(bea_raw, 15)
+
+# Distinguish statistical observations from metadata
+table(bea_raw$TableName, useNA = "ifany")
+```
+
+### Available Regional Price Categories
+
+```{r bea-price-categories}
+bea_raw |>
+  filter(TableName == "MARPP") |>
+  distinct(LineCode, Description, Unit) |>
+  arrange(LineCode)
+```
+
+The dataset contains five categories of regional prices:
+all items, goods, housing services, utilities, and other
+services.
+
+The overall Regional Price Parity index will be particularly
+important for comparing purchasing-power-adjusted occupational
+wages across our selected metropolitan areas.
+
+### Preliminary Geographic Compatibility
+
+```{r bea-geography-check}
+bea_raw |>
+  filter(GeoFIPS == "17410") |>
+  select(
+    GeoFIPS,
+    GeoName,
+    LineCode,
+    Description,
+    `2024`
+  )
+```
+
+Cleveland, Ohio is represented by the geographic identifier
+17410 in the BEA dataset. This is consistent with the identifier
+observed in both the BLS occupational dataset and the Census
+ACS dataset.
+
+This preliminary verification provides confidence in the
+potential integration of the three datasets using standardized
+geographic identifiers.
+
+### Preliminary Data Quality Observations
+
+The imported dataset contains 1,949 rows and 25 columns.
+
+During the initial import, R identified four parsing issues.
+Upon further investigation, I discovered that the final four
+rows contain publication notes and other supporting information
+rather than actual statistical observations.
+
+There are 1,945 statistical observations and four metadata rows.
+
+To preserve the integrity of the original source, I retained
+the original CSV without modifying its contents. The removal
+of metadata rows, selection of the 2024 reference year, numeric
+conversions, and additional transformations will be addressed
+in 02_clean.Rmd.
+
+
+## Source 4: BLS Local Area Unemployment Statistics (LAUS) (Web Scraping from Local HTML)
+
+### Source Overview
+
+- Provider: U.S. Bureau of Labor Statistics (BLS)
+- Dataset: Unemployment Rates for Metropolitan Areas
+- Available Years: 2021 through 2025
+- Selected Reference Year: 2024
+- Acquisition Method: Web scraping from a locally saved HTML document
+- Geographic Level: Metropolitan Statistical Areas
+- Source URL: https://www.bls.gov/lau/metro-annual-unemployment-rates.htm
+
+### Purpose
+
+While the occupational employment and wage statistics provide
+valuable insights into the career opportunities available across
+metropolitan areas, I also wanted to develop a better understanding
+of the overall economic and labor market conditions within these
+communities.
+
+I selected the LAUS dataset to incorporate metropolitan unemployment
+rates into the analysis. By including this additional perspective,
+I hope to provide aspiring business analytics professionals with a
+more comprehensive understanding of the economic environments in
+which they may begin their careers.
+
+It is important to acknowledge that these unemployment rates represent
+the overall labor market rather than unemployment specifically among
+business analytics professionals or recent college graduates.
+
+### What One Row Represents
+
+One statistical observation represents a geographic area, with
+annual unemployment rates provided in separate columns from
+2021 through 2025.
+
+### Data Acquisition Considerations
+
+My initial approach to acquiring this dataset was to directly scrape
+the unemployment statistics from the official BLS website using
+the rvest package.
+
+Unfortunately, my initial HTML request was unsuccessful. I made
+an additional request using the httr2 package to investigate the
+issue and received an HTTP 403 Forbidden response.
+
+I subsequently reviewed the website's robots.txt file and did not
+identify an explicit restriction for the relevant directory.
+However, given that my programmatic request was denied, I decided
+not to make further attempts to access the webpage directly
+through R.
+
+Since I was interested in practicing the HTML extraction techniques
+covered throughout ISA 401, I manually saved a copy of the official
+webpage in my raw data folder and used R to programmatically extract
+the statistical table from the saved HTML document.
+
+This approach allowed me to practice web scraping while maintaining
+the reliability of the original data and respecting the website's
+access restrictions.
+
+### HTML Document Acquisition
+
+```{r laus-acquisition}
+library(rvest)
+library(dplyr)
+library(readr)
+
+# Identify the original data source
+laus_url <- paste0(
+  "https://www.bls.gov/lau/",
+  "metro-annual-unemployment-rates.htm"
+)
+
+# Identify the locally saved HTML document
+laus_html <- "../data/raw/laus_metro_annual.html"
+
+# Confirm that the HTML document is available
+stopifnot(file.exists(laus_html))
+
+# Read and parse the HTML document
+laus_page <- read_html(laus_html)
+```
+
+### HTML Table Extraction
+
+```{r laus-extraction}
+# Identify the HTML table elements
+laus_tables <- laus_page |>
+  html_elements("table")
+
+# Examine the number of identified tables
+length(laus_tables)
+
+# Convert the HTML tables into R data frames
+laus_table_data <- laus_tables |>
+  html_table(convert = FALSE)
+
+# Examine the dimensions of the extracted tables
+lapply(laus_table_data, dim)
+
+# Examine the column names
+lapply(laus_table_data, names)
+
+# Confirm that one table was identified
+stopifnot(length(laus_table_data) == 1)
+
+# Extract the unemployment statistics
+laus_raw <- laus_table_data[[1]]
+```
+
+### Initial Data Inspection
+
+```{r laus-inspection}
+# Examine dataset dimensions
+dim(laus_raw)
+
+# Examine available variables
+names(laus_raw)
+
+# Preview the first observations
+head(laus_raw)
+
+# Examine the final observations
+tail(laus_raw, 10)
+```
+
+### Preliminary Geographic Investigation
+
+```{r laus-geography-check}
+# Investigate geographic records associated with the
+# three metropolitan areas of interest in Ohio
+laus_raw |>
+  filter(
+    grepl("Cleveland|Cincinnati|Columbus", `Area title`)
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+Unlike the previous three data sources, the extracted unemployment
+table does not provide standardized CBSA identifiers.
+
+Therefore, additional geographic standardization will be necessary
+before integrating this dataset with the other metropolitan
+statistics.
+
+### Save the Extracted Data
+
+```{r laus-save}
+# Save the extracted statistical table
+write_csv(
+  laus_raw,
+  "../data/raw/laus_metro_annual.csv"
+)
+```
+
+### Preliminary Data Quality Observations
+
+The initial HTML extraction successfully identified one statistical
+table containing 391 rows and six columns.
+
+The dataset provides annual unemployment rates for five years,
+with geographic names serving as the primary geographic identifiers.
+
+For the purpose of maintaining consistency with the other data
+sources, I will primarily focus on the 2024 unemployment rates.
+
+The original HTML document and the extracted CSV dataset have both
+been retained in the raw data directory. Geographic standardization,
+the investigation of missing values, and the selection of relevant
+observations will be addressed in 02_clean.Rmd.
+
+
+## Source 5: O*NET OnLine Occupational Directory (Live Web Scraping)
+
+### Source Overview
+
+- Provider: National Center for O*NET Development
+- Dataset: O*NET OnLine Occupational Directory
+- Acquisition Date: December 6, 2026
+- Acquisition Method: Live web scraping
+- Level of Analysis: National occupational classification
+- Source URL: https://www.onetonline.org/find/all
+
+### Purpose
+
+Aside from identifying metropolitan areas that provide attractive
+employment opportunities and financial benefits, I also wanted to
+incorporate a professional development perspective into this project.
+
+I selected the O*NET occupational directory to develop a better
+understanding of the typical education, experience, and training
+required for the career pathways included in my analysis.
+
+The Job Zone classifications will provide additional context for
+aspiring business analytics professionals as they consider their
+career opportunities and professional preparation.
+
+Unlike the previous four data sources, this dataset provides
+information at the national occupational level rather than the
+metropolitan level.
+
+### What One Row Represents
+
+One observation represents an individual O*NET occupational
+classification, including its occupational code, occupation
+title, and Job Zone classification.
+
+### Data Acquisition
+
+Following the difficulties I experienced when attempting to
+directly scrape the BLS website, I wanted to further practice
+the live web scraping techniques covered throughout ISA 401.
+
+For this source, I utilized the httr2 package to retrieve the
+HTML content directly from the O*NET OnLine website.
+
+Unlike my previous experience with the BLS website, the HTTP
+request was successful and returned an HTTP 200 response.
+
+I subsequently utilized the rvest package to identify and
+extract the occupational table from the HTML document.
+
+```{r onet-acquisition}
+library(httr2)
+library(rvest)
+library(dplyr)
+library(readr)
+
+# Define the original source URL
+onet_url <- "https://www.onetonline.org/find/all"
+
+# Define the local HTML file path
+onet_html <- "../data/raw/onet_occupations.html"
+
+# Retrieve the live webpage if a saved copy is unavailable
+if (!file.exists(onet_html)) {
+
+  onet_response <- request(onet_url) |>
+    req_timeout(20) |>
+    req_perform()
+
+  # Verify successful retrieval
+  resp_status(onet_response)
+
+  stopifnot(resp_status(onet_response) == 200)
+
+  # Preserve the original HTML response
+  writeBin(
+    resp_body_raw(onet_response),
+    onet_html
+  )
+}
+
+# Read the acquired HTML document
+onet_page <- read_html(onet_html)
+```
+
+### HTML Table Extraction
+
+```{r onet-extraction}
+# Identify the HTML table elements
+onet_tables <- onet_page |>
+  html_elements("table")
+
+# Examine the number of identified tables
+length(onet_tables)
+
+# Convert HTML tables into R data frames
+onet_table_data <- onet_tables |>
+  html_table(convert = FALSE)
+
+# Examine the dimensions and variables
+lapply(onet_table_data, dim)
+
+lapply(onet_table_data, names)
+
+# Confirm that one table was identified
+stopifnot(length(onet_table_data) == 1)
+
+# Extract the occupational directory
+onet_raw <- onet_table_data[[1]]
+```
+
+### Initial Data Inspection
+
+```{r onet-inspection}
+# Examine dataset dimensions
+dim(onet_raw)
+
+# Examine available variables
+names(onet_raw)
+
+# Preview the first observations
+head(onet_raw)
+
+# Examine the distribution of Job Zones
+table(onet_raw$`Job Zone`, useNA = "ifany")
+```
+
+### Preliminary Occupational Compatibility
+
+```{r onet-occupation-check}
+# Investigate the occupational classifications
+# relevant to this project
+
+onet_raw |>
+  filter(
+    Code %in% c(
+      "15-2051.00",
+      "15-2031.00",
+      "13-1111.00",
+      "13-1161.00",
+      "15-1211.00",
+      "15-2051.01"
+    )
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+The preliminary investigation confirmed that all six relevant
+O*NET occupational classifications are available in the
+occupational directory.
+
+Five of these classifications belong to Job Zone 4, while
+Operations Research Analysts belongs to Job Zone 5.
+
+However, the occupational identifiers provided by O*NET are
+more detailed than those provided by the BLS occupational
+employment and wage dataset.
+
+Additional standardization will therefore be necessary to
+ensure that the two datasets can be integrated without
+duplicating occupational employment and wage estimates.
+
+### Save the Extracted Data
+
+```{r onet-save}
+# Save the extracted occupational directory
+write_csv(
+  onet_raw,
+  "../data/raw/onet_occupations.csv"
+)
+```
+
+### Preliminary Data Quality Observations
+
+The initial HTML extraction successfully identified one
+occupational table containing 1,016 observations and three
+variables.
+
+During the initial inspection, I noticed that some occupation
+titles contain additional text associated with their Bright
+Outlook classifications.
+
+Furthermore, the occupational code formats differ slightly
+from those provided by the BLS.
+
+These observations will be addressed during the data cleaning
+stage to ensure consistency across the datasets.
+
+The original HTML response and extracted CSV dataset have
+both been retained in the raw data directory for reproducibility.
+
+The O*NET information reflects the occupational directory
+available on the acquisition date rather than the 2024
+reference year used for the metropolitan statistical datasets.
 
 ## Save the raw data
 
-Write each source to `../data/raw/`.
+Throughout the data acquisition process, I retained the original
+source files and extracted datasets in the data/raw/ directory.
+
+Each source was saved individually throughout the previous sections
+to preserve the original information and ensure reproducibility.
+
+Before proceeding to the data cleaning stage, I wanted to verify
+that all five data sources were successfully acquired and that the
+required files were available.
+
+```{r raw-data-verification}
+# Identify the required raw data files
+raw_files <- c(
+  "../data/raw/oesm24ma.zip",
+  "../data/raw/oesm24ma/MSA_M2024_dl.xlsx",
+  "../data/raw/acs_2024_cbsa.json",
+  "../data/raw/acs_2024_cbsa.csv",
+  "../data/raw/MARPP.zip",
+  "../data/raw/bea_marpp/MARPP_MSA_2008_2024.csv",
+  "../data/raw/laus_metro_annual.html",
+  "../data/raw/laus_metro_annual.csv",
+  "../data/raw/onet_occupations.html",
+  "../data/raw/onet_occupations.csv"
+)
+
+# Verify the availability of each file
+raw_data_check <- data.frame(
+  File = raw_files,
+  Available = file.exists(raw_files)
+)
+
+knitr::kable(raw_data_check)
+
+# Confirm that all required files are available
+stopifnot(all(file.exists(raw_files)))
+```
+
+With all five data sources successfully acquired, the next stage
+of this project will focus on cleaning, standardizing, and
+transforming the individual datasets in preparation for data
+integration. 
