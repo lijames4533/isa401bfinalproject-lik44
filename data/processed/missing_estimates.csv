@@ -1,0 +1,19 @@
+cbsa,metro_name,soc_code,occupation,variable
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,annual_mean_wage
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,mean_wage_rse_pct
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,annual_wage_p10
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,annual_wage_p25
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,annual_median_wage
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,annual_wage_p75
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,annual_wage_p90
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,price_adjusted_median_wage
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,price_adjusted_wage_p25
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,rent_to_median_wage_pct
+41620,"Salt Lake City-Murray, UT",13-1111,Management Analysts,annual_wage_p90
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,employment
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,employment_rse_pct
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,jobs_per_1000
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,location_quotient
+41940,"San Jose-Sunnyvale-Santa Clara, CA",13-1111,Management Analysts,annual_wage_p90
+41940,"San Jose-Sunnyvale-Santa Clara, CA",15-1211,Computer Systems Analysts,annual_wage_p90
+41940,"San Jose-Sunnyvale-Santa Clara, CA",15-2051,Data Scientists,annual_wage_p90

@@ -1,0 +1,13 @@
+Rule,Violations,Status
+V01: Valid identifiers,0,Pass
+V02: Unique metropolitan-occupation pairs,0,Pass
+V03: Complete and correct coverage,0,Pass
+V04: Nonnegative employment estimates,0,Pass
+V05: Positive available wages,0,Pass
+V06: Positive regional price indices,0,Pass
+V07: Valid percentage estimates,0,Pass
+V08: Correct wage percentile ordering,0,Pass
+V09: Valid O*NET classifications,0,Pass
+V10: Correct adjusted wage calculations,0,Pass
+V11: Correct housing calculations,0,Pass
+V12: Documented missing estimates,0,Pass

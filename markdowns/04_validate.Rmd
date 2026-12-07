@@ -7,15 +7,2967 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 11,
+  fig.height = 6.5,
+  dpi = 130,
+  out.width = "100%",
+  fig.align = "center"
+)
 ```
+
+## Overview of Data Validation and Analysis
+
+Following the successful acquisition, cleaning, and
+integration of five individual data sources, I proceeded
+with validating and analyzing the final analytical dataset.
+
+The primary objective of this stage was to ensure that
+the resulting dataset was structurally consistent,
+mathematically accurate, and suitable for addressing
+the original research question.
+
+Rather than exclusively evaluating nominal occupational
+compensation, I wanted to investigate the relationships
+and trade-offs between employment opportunities,
+purchasing power, housing affordability, occupational
+concentration, and metropolitan living conditions.
+
+The findings from this stage will establish the
+analytical foundation for the subsequent Tableau
+visualizations and executive presentation.
+
+
+### Import the Final Analytical Dataset
+
+```{r validation-packages}
+library(tidyverse)
+```
+
+```{r validation-import}
+final_dataset <- read_csv(
+  "../data/processed/final_dataset.csv",
+  col_types = cols(
+    cbsa = col_character(),
+    soc_code = col_character(),
+    onet_code = col_character()
+  )
+)
+
+metro_reference <- read_csv(
+  "../data/processed/metro_reference.csv",
+  col_types = cols(
+    cbsa = col_character()
+  )
+)
+
+oews_reporting_flags <- read_csv(
+  "../data/processed/oews_reporting_flags.csv",
+  col_types = cols(
+    cbsa = col_character(),
+    soc_code = col_character()
+  )
+)
+```
+
+I imported the final analytical dataset generated
+during the previous integration stage.
+
+Additionally, I imported the metropolitan reference
+table and original BLS reporting flags to independently
+verify geographic coverage and documented missing
+estimates.
+
+
+### Initial Inspection of the Final Dataset
+
+```{r validation-initial-inspection}
+dim(final_dataset)
+
+n_distinct(final_dataset$cbsa)
+
+n_distinct(final_dataset$soc_code)
+
+sum(is.na(final_dataset))
+
+glimpse(final_dataset)
+```
+
+The final analytical dataset contained 250 observations
+and 47 variables, representing 50 metropolitan areas
+and five occupational classifications.
+
+Each observation represented a unique combination
+of a metropolitan area and an occupational
+classification.
+
 
 ## Validation rules
 
+### Establish the Validation Framework
+
+To ensure the reliability of the final analytical
+dataset, I established twelve validation rules.
+
+These rules investigated the structural integrity,
+geographic and occupational coverage, quantitative
+consistency, mathematical accuracy, and documentation
+of missing estimates within the integrated dataset.
+
+| Rule | Validation requirement |
+|---|---|
+| V01 | Geographic and occupational identifiers are present and correctly formatted. |
+| V02 | Metropolitan and occupational combinations are unique. |
+| V03 | All expected metropolitan and occupational combinations are represented. |
+| V04 | Available employment and occupational concentration estimates are nonnegative. |
+| V05 | Available occupational wage estimates are positive. |
+| V06 | Regional price indices are present and positive. |
+| V07 | Metropolitan percentage estimates are between 0 and 100. |
+| V08 | Available occupational wage percentiles follow the correct ordering. |
+| V09 | O*NET occupational classifications are consistent with the selected occupational scope. |
+| V10 | Purchasing-power-adjusted occupational wages are calculated correctly. |
+| V11 | Annual gross rent and rent-to-wage percentages are calculated correctly. |
+| V12 | Missing estimates correspond to documented source limitations. |
+
+An important consideration throughout the validation
+process was the distinction between invalid observations
+and legitimate limitations associated with the original
+data sources.
+
+For instance, an unavailable occupational wage estimate
+does not necessarily represent an error introduced
+during data cleaning or integration.
+
+Therefore, I investigated whether missing estimates
+could be traced back to the original data rather than
+automatically treating every missing value as a
+validation failure.
+
+
+### V01: Validate Geographic and Occupational Identifiers
+
+The primary geographic identifier is the five-digit
+Core Based Statistical Area identifier.
+
+The primary occupational identifier follows the
+Standard Occupational Classification format.
+
+I investigated whether any identifiers were missing
+or inconsistent with their anticipated formats.
+
+```{r validation-identifiers}
+invalid_keys <- final_dataset |>
+  filter(
+    is.na(cbsa) |
+    is.na(soc_code) |
+    !str_detect(cbsa, "^[0-9]{5}$") |
+    !str_detect(soc_code, "^[0-9]{2}-[0-9]{4}$")
+  )
+
+invalid_keys
+```
+
+No invalid geographic or occupational identifiers
+were identified.
+
+
+### V02: Validate Unique Metropolitan and Occupational Combinations
+
+Given that each observation represents one metropolitan
+area and one occupational classification, I investigated
+whether any combinations appeared more than once.
+
+```{r validation-duplicates}
+duplicate_records <- final_dataset |>
+  count(cbsa, soc_code) |>
+  filter(n > 1)
+
+duplicate_records
+```
+
+No duplicate metropolitan and occupational combinations
+were identified.
+
+
+### V03: Validate Geographic and Occupational Coverage
+
+I subsequently created a reference table containing
+all anticipated combinations of the 50 selected
+metropolitan areas and five occupational classifications.
+
+```{r validation-expected-combinations}
+target_soc <- c(
+  "15-2051",
+  "15-2031",
+  "13-1111",
+  "13-1161",
+  "15-1211"
+)
+
+expected_combinations <- expand_grid(
+  cbsa = metro_reference$cbsa,
+  soc_code = target_soc
+)
+
+dim(expected_combinations)
+```
+
+I utilized anti joins to investigate whether any
+anticipated combinations were missing from the
+final analytical dataset.
+
+I also investigated whether any unexpected combinations
+were introduced during the integration process.
+
+```{r validation-geographic-coverage}
+missing_combinations <- expected_combinations |>
+  anti_join(
+    final_dataset,
+    by = c("cbsa", "soc_code")
+  )
+
+unexpected_combinations <- final_dataset |>
+  distinct(cbsa, soc_code) |>
+  anti_join(
+    expected_combinations,
+    by = c("cbsa", "soc_code")
+  )
+
+missing_combinations
+
+unexpected_combinations
+```
+
+All 250 anticipated metropolitan and occupational
+combinations were represented.
+
+No unexpected combinations were identified.
+
+
+### V04: Validate Employment and Occupational Concentration Estimates
+
+Occupational employment, employment relative standard
+errors, jobs per 1,000 jobs, and location quotients
+should not contain negative estimates.
+
+```{r validation-employment}
+invalid_employment <- final_dataset |>
+  filter(
+    employment < 0 |
+    employment_rse_pct < 0 |
+    jobs_per_1000 < 0 |
+    location_quotient < 0
+  )
+
+invalid_employment
+```
+
+No negative employment or occupational concentration
+estimates were identified.
+
+Unavailable estimates were investigated separately
+during the missing-value reconciliation process.
+
+
+### V05: Validate Occupational Wage Estimates
+
+All available occupational wage estimates should
+represent positive monetary values.
+
+```{r validation-wages}
+wage_columns <- c(
+  "annual_mean_wage",
+  "annual_wage_p10",
+  "annual_wage_p25",
+  "annual_median_wage",
+  "annual_wage_p75",
+  "annual_wage_p90"
+)
+
+invalid_wages <- final_dataset |>
+  filter(
+    if_any(
+      all_of(wage_columns),
+      ~ !is.na(.x) & .x <= 0
+    )
+  )
+
+invalid_wages
+```
+
+No nonpositive occupational wage estimates were
+identified among the available estimates.
+
+
+### V06: Validate Regional Price Indices
+
+Regional Price Parity indices represent regional
+price levels relative to the national benchmark.
+
+Therefore, these indices should be present and
+positive.
+
+```{r validation-regional-prices}
+invalid_rpp <- final_dataset |>
+  filter(
+    if_any(
+      starts_with("rpp_"),
+      ~ is.na(.x) | .x <= 0
+    )
+  )
+
+invalid_rpp
+```
+
+No missing or nonpositive regional price indices
+were identified.
+
+
+### V07: Validate Metropolitan Percentage Estimates
+
+I investigated whether the unemployment rate,
+public transportation percentage, work-from-home
+percentage, and median household rent-burden
+percentage contained invalid values.
+
+These measurements should be between 0 and 100.
+
+```{r validation-percentages}
+percentage_columns <- c(
+  "unemployment_rate",
+  "public_transit_pct",
+  "work_from_home_pct",
+  "median_rent_burden_pct"
+)
+
+invalid_percentages <- final_dataset |>
+  filter(
+    if_any(
+      all_of(percentage_columns),
+      ~ is.na(.x) | .x < 0 | .x > 100
+    )
+  )
+
+invalid_percentages
+```
+
+No invalid metropolitan percentage estimates
+were identified.
+
+I deliberately excluded the calculated rent-to-wage
+percentage from this particular rule because housing
+expenses could theoretically exceed an individual's
+annual occupational wage.
+
+A rent-to-wage percentage above 100 would therefore
+not automatically represent a mathematically
+impossible value.
+
+
+### V08: Validate Occupational Wage Percentile Ordering
+
+The available occupational wage percentiles should
+follow the following relationship:
+
+$$
+P_{10} \leq P_{25} \leq P_{50}
+\leq P_{75} \leq P_{90}
+$$
+
+I investigated the ordering of the available
+percentiles within each metropolitan and
+occupational observation.
+
+```{r validation-percentile-ordering}
+percentile_columns <- c(
+  "annual_wage_p10",
+  "annual_wage_p25",
+  "annual_median_wage",
+  "annual_wage_p75",
+  "annual_wage_p90"
+)
+
+invalid_percentile_order <- final_dataset |>
+  rowwise() |>
+  mutate(
+    invalid_order = any(
+      diff(
+        na.omit(
+          c_across(all_of(percentile_columns))
+        )
+      ) < 0
+    )
+  ) |>
+  ungroup() |>
+  filter(invalid_order)
+
+invalid_percentile_order
+```
+
+I excluded unavailable percentile estimates from
+the ordering comparison rather than treating them
+as zero.
+
+No inconsistencies were identified among the
+available occupational wage percentiles.
+
+Observations containing unavailable percentiles
+remain subject to the separate missing-estimate
+validation rule.
+
+
+### V09: Validate O*NET Occupational Classifications
+
+The five primary occupational classifications
+selected during the cleaning process were associated
+with Job Zones 4 and 5.
+
+Additionally, each selected O*NET occupational
+identifier should correspond to the associated
+BLS SOC identifier.
+
+```{r validation-onet}
+invalid_onet <- final_dataset |>
+  filter(
+    is.na(job_zone) |
+    !job_zone %in% c(4, 5) |
+    is.na(bright_outlook) |
+    is.na(onet_code) |
+    onet_code != paste0(soc_code, ".00")
+  )
+
+invalid_onet
+```
+
+No invalid O*NET occupational identifiers or
+occupational preparation classifications were
+identified under the established rule.
+
+
+### V10: Validate Purchasing-Power-Adjusted Wages
+
+During the previous integration stage, I calculated
+two additional wage measurements by adjusting
+occupational compensation for regional price
+differences.
+
+To verify the accuracy of these variables, I
+independently recalculated their anticipated
+values and compared them with the existing
+calculated variables.
+
+I also established a small comparison tolerance
+to account for minor differences associated
+with numerical precision.
+
+```{r validation-comparison-function}
+same_estimate <- function(actual, expected) {
+  (is.na(actual) & is.na(expected)) |
+    coalesce(
+      near(
+        actual,
+        expected,
+        tol = 0.000001
+      ),
+      FALSE
+    )
+}
+```
+
+```{r validation-adjusted-wages}
+invalid_adjusted_wages <- final_dataset |>
+  filter(
+    !same_estimate(
+      price_adjusted_median_wage,
+      annual_median_wage /
+        (rpp_all_items / 100)
+    ) |
+    !same_estimate(
+      price_adjusted_wage_p25,
+      annual_wage_p25 /
+        (rpp_all_items / 100)
+    )
+  )
+
+invalid_adjusted_wages
+```
+
+No mathematical inconsistencies were identified
+within either of the two purchasing-power-adjusted
+wage variables.
+
+The calculated variables also appropriately
+retained missing values when the original wage
+estimates were unavailable.
+
+
+### V11: Validate Housing Affordability Calculations
+
+I subsequently verified the calculations associated
+with annualized metropolitan gross rent and the
+rent-to-median-wage percentage.
+
+```{r validation-housing-calculations}
+invalid_housing_calculations <- final_dataset |>
+  filter(
+    !same_estimate(
+      annual_gross_rent,
+      median_gross_rent * 12
+    ) |
+    !same_estimate(
+      rent_to_median_wage_pct,
+      ifelse(
+        annual_median_wage > 0,
+        (median_gross_rent * 12) /
+          annual_median_wage * 100,
+        NA_real_
+      )
+    )
+  )
+
+invalid_housing_calculations
+```
+
+No mathematical inconsistencies were identified
+within the two housing affordability variables.
+
+Therefore, all four additional analytical variables
+created during the previous integration stage
+passed their respective mathematical validation
+checks.
+
+
+### V12: Validate Documented Missing Estimates
+
+#### Identify Missing Estimates
+
+During the previous data integration stage,
+I identified 18 missing cells within the
+final analytical dataset.
+
+Rather than exclusively reporting the number
+of missing cells, I wanted to investigate
+their specific geographic, occupational, and
+statistical origins.
+
+```{r validation-missing-estimates}
+missing_estimates <- final_dataset |>
+  mutate(
+    across(
+      -c(
+        cbsa,
+        soc_code,
+        metro_name,
+        occupation
+      ),
+      as.character
+    )
+  ) |>
+  pivot_longer(
+    cols = -c(
+      cbsa,
+      soc_code,
+      metro_name,
+      occupation
+    ),
+    names_to = "variable",
+    values_to = "value"
+  ) |>
+  filter(is.na(value)) |>
+  select(
+    cbsa,
+    metro_name,
+    soc_code,
+    occupation,
+    variable
+  )
+
+knitr::kable(missing_estimates)
+
+nrow(missing_estimates)
+```
+
+
+#### Investigate Original BLS Reporting Flags
+
+During the original BLS cleaning process, I
+preserved the special reporting symbols associated
+with unavailable or threshold-limited statistical
+estimates.
+
+```{r validation-original-flags}
+flag_summary <- oews_reporting_flags |>
+  count(
+    original_value,
+    name = "estimate_cells"
+  )
+
+knitr::kable(flag_summary)
+
+nrow(oews_reporting_flags)
+```
+
+The original BLS reporting flag table contained
+15 estimate cells:
+
+- Seven cells containing the "*" reporting symbol.
+- Four cells containing the "**" reporting symbol.
+- Four cells containing the "#" reporting symbol.
+
+These symbols were retained separately during the
+cleaning process to preserve the original reporting
+limitations associated with the statistical estimates.
+
+The "#" values represented threshold-limited wage
+estimates rather than exact numerical wage values.
+
+
+#### Standardize the Original BLS Variable Names
+
+The reporting flag table retained the original
+variable names utilized by the BLS dataset.
+
+To compare these reporting flags with the final
+analytical dataset, I translated the original
+variable names into their corresponding standardized
+variable names.
+
+```{r validation-flag-variable-names}
+expected_original_missing <- oews_reporting_flags |>
+  transmute(
+    cbsa,
+    soc_code,
+    variable = recode(
+      variable,
+      TOT_EMP = "employment",
+      EMP_PRSE = "employment_rse_pct",
+      JOBS_1000 = "jobs_per_1000",
+      LOC_QUOTIENT = "location_quotient",
+      A_MEAN = "annual_mean_wage",
+      MEAN_PRSE = "mean_wage_rse_pct",
+      A_PCT10 = "annual_wage_p10",
+      A_PCT25 = "annual_wage_p25",
+      A_MEDIAN = "annual_median_wage",
+      A_PCT75 = "annual_wage_p75",
+      A_PCT90 = "annual_wage_p90"
+    )
+  )
+
+nrow(expected_original_missing)
+```
+
+
+#### Investigate Inherited Missing Estimates
+
+In addition to the 15 original BLS missing
+estimate cells, I identified three missing
+cells within the calculated analytical variables.
+
+These missing estimates were inherited from
+the original unavailable occupational wage
+estimates.
+
+```{r validation-derived-missing}
+expected_derived_missing <- bind_rows(
+  expected_original_missing |>
+    filter(
+      variable == "annual_median_wage"
+    ) |>
+    mutate(
+      variable = "price_adjusted_median_wage"
+    ),
+
+  expected_original_missing |>
+    filter(
+      variable == "annual_median_wage"
+    ) |>
+    mutate(
+      variable = "rent_to_median_wage_pct"
+    ),
+
+  expected_original_missing |>
+    filter(
+      variable == "annual_wage_p25"
+    ) |>
+    mutate(
+      variable = "price_adjusted_wage_p25"
+    )
+)
+
+expected_missing <- bind_rows(
+  expected_original_missing,
+  expected_derived_missing
+)
+
+knitr::kable(expected_derived_missing)
+
+nrow(expected_missing)
+```
+
+
+#### Reconcile Expected and Observed Missing Values
+
+I utilized anti joins to investigate whether
+any unexpected missing estimates were introduced
+during data cleaning, integration, or feature
+engineering.
+
+I also investigated whether any estimates that
+were expected to be missing had unexpectedly
+been assigned available values.
+
+```{r validation-missing-reconciliation}
+unexpected_missing <- missing_estimates |>
+  anti_join(
+    expected_missing,
+    by = c(
+      "cbsa",
+      "soc_code",
+      "variable"
+    )
+  )
+
+unexpected_available <- expected_missing |>
+  anti_join(
+    missing_estimates,
+    by = c(
+      "cbsa",
+      "soc_code",
+      "variable"
+    )
+  )
+
+unexpected_missing
+
+unexpected_available
+```
+
+No unexpected missing estimates were identified.
+
+Additionally, no unexpectedly available estimates
+were identified.
+
+This confirmed that all 18 missing cells within
+the final analytical dataset could be accounted
+for through documented limitations associated
+with the original BLS estimates and their
+dependent analytical variables.
+
+
 ## Validation table
 
-The rows that break each rule.
+### Summary of Validation Results
+
+Following the completion of the twelve validation
+procedures, I created a summary table to
+document the number of identified violations
+associated with each validation rule.
+
+```{r validation-summary-table}
+validation_summary <- tibble(
+  Rule = c(
+    "V01: Valid identifiers",
+    "V02: Unique metropolitan-occupation pairs",
+    "V03: Complete and correct coverage",
+    "V04: Nonnegative employment estimates",
+    "V05: Positive available wages",
+    "V06: Positive regional price indices",
+    "V07: Valid percentage estimates",
+    "V08: Correct wage percentile ordering",
+    "V09: Valid O*NET classifications",
+    "V10: Correct adjusted wage calculations",
+    "V11: Correct housing calculations",
+    "V12: Documented missing estimates"
+  ),
+
+  Violations = c(
+    nrow(invalid_keys),
+    nrow(duplicate_records),
+    nrow(missing_combinations) +
+      nrow(unexpected_combinations),
+    nrow(invalid_employment),
+    nrow(invalid_wages),
+    nrow(invalid_rpp),
+    nrow(invalid_percentages),
+    nrow(invalid_percentile_order),
+    nrow(invalid_onet),
+    nrow(invalid_adjusted_wages),
+    nrow(invalid_housing_calculations),
+    nrow(unexpected_missing) +
+      nrow(unexpected_available)
+  )
+) |>
+  mutate(
+    Status = ifelse(
+      Violations == 0,
+      "Pass",
+      "Investigate"
+    )
+  )
+
+knitr::kable(validation_summary)
+```
+
+All twelve implemented validation rules passed
+without identifying any unexpected violations.
+
+Depending on the individual rule, a violation
+represents an invalid observation, duplicate
+identifier combination, coverage discrepancy,
+or unexpected missing estimate.
+
+The validation results established that the
+dataset was consistent with the implemented
+structural and mathematical requirements.
+
+
+### Detailed Validation Violations
+
+In addition to summarizing the number of
+violations, I created a detailed validation
+table identifying the observations associated
+with each validation rule.
+
+```{r validation-identify-function}
+identify_violations <- function(data, rule) {
+  data |>
+    mutate(validation_rule = rule) |>
+    relocate(validation_rule)
+}
+```
+
+```{r validation-detailed-table}
+validation_violations <- bind_rows(
+  identify_violations(
+    invalid_keys, "V01"
+  ),
+  identify_violations(
+    duplicate_records, "V02"
+  ),
+  identify_violations(
+    missing_combinations,
+    "V03: Missing combination"
+  ),
+  identify_violations(
+    unexpected_combinations,
+    "V03: Unexpected combination"
+  ),
+  identify_violations(
+    invalid_employment, "V04"
+  ),
+  identify_violations(
+    invalid_wages, "V05"
+  ),
+  identify_violations(
+    invalid_rpp, "V06"
+  ),
+  identify_violations(
+    invalid_percentages, "V07"
+  ),
+  identify_violations(
+    invalid_percentile_order, "V08"
+  ),
+  identify_violations(
+    invalid_onet, "V09"
+  ),
+  identify_violations(
+    invalid_adjusted_wages, "V10"
+  ),
+  identify_violations(
+    invalid_housing_calculations, "V11"
+  ),
+  identify_violations(
+    unexpected_missing,
+    "V12: Unexpected missing estimate"
+  ),
+  identify_violations(
+    unexpected_available,
+    "V12: Unexpected available estimate"
+  )
+)
+
+dim(validation_violations)
+
+print(
+  validation_violations,
+  n = Inf,
+  width = Inf
+)
+```
+
+The detailed validation table contained zero
+observations and 51 defined variables.
+
+While the table retained the structure necessary
+to document individual violations, no observations
+were identified as violating the implemented
+validation rules.
+
+
+### Investigate the Distribution of Missing Estimates
+
+Although all twelve validation rules passed,
+I wanted to provide additional transparency
+regarding the documented missing estimates.
+
+```{r validation-missing-distribution}
+missing_distribution <- missing_estimates |>
+  count(
+    metro_name,
+    occupation,
+    name = "missing_cells",
+    sort = TRUE
+  )
+
+knitr::kable(missing_distribution)
+```
+
+The 18 missing cells were concentrated within
+six metropolitan and occupational combinations
+across three metropolitan areas.
+
+The Management Analysts observation associated
+with Atlanta contained seven original unavailable
+wage-related estimates and three inherited
+missing analytical values.
+
+The Data Scientists observation associated
+with Salt Lake City contained four unavailable
+employment-related estimates.
+
+Additionally, four threshold-limited 90th-percentile
+wage estimates were associated with Management
+Analysts in Salt Lake City and three occupations
+in San Jose.
+
+These missing values were deliberately retained
+rather than replaced with zero, averages, or
+other potentially misleading numerical estimates.
+
+
+### Investigate the St. Louis Geographic Boundary Exception
+
+During the previous LAUS cleaning process,
+I identified a geographic boundary exception
+associated with the St. Louis metropolitan area.
+
+The original BLS LAUS table indicated that
+the boundaries of this observation did not
+reflect the official OMB geographic definition.
+
+```{r validation-boundary-exception}
+boundary_exceptions <- final_dataset |>
+  filter(laus_boundary_exception) |>
+  distinct(
+    cbsa,
+    metro_name,
+    laus_metro_name,
+    unemployment_rate
+  )
+
+knitr::kable(boundary_exceptions)
+```
+
+The published unemployment rate associated with
+St. Louis was 3.7 percent.
+
+I retained this estimate for contextual purposes
+and preserved the geographic boundary exception
+indicator within the final analytical dataset.
+
+Although this indicator appeared within five
+occupational observations, it represented one
+unique metropolitan geographic exception.
+
+Therefore, the St. Louis unemployment estimate
+should be interpreted with additional caution
+when conducting geographic comparisons.
+
+
+### Overall Dataset Completeness
+
+```{r validation-completeness}
+total_cells <- nrow(final_dataset) *
+  ncol(final_dataset)
+
+missing_cells <- sum(is.na(final_dataset))
+
+available_cells <- total_cells - missing_cells
+
+completeness_pct <- available_cells /
+  total_cells * 100
+
+validation_overview <- tibble(
+  Measurement = c(
+    "Metropolitan areas",
+    "Occupational classifications",
+    "Observations",
+    "Variables",
+    "Total data cells",
+    "Available data cells",
+    "Original missing estimate cells",
+    "Inherited missing estimate cells",
+    "Total missing cells",
+    "Dataset completeness (%)",
+    "Validation rules evaluated",
+    "Validation rules passed",
+    "Unexpected validation violations",
+    "Known geographic boundary exceptions"
+  ),
+
+  Value = c(
+    n_distinct(final_dataset$cbsa),
+    n_distinct(final_dataset$soc_code),
+    nrow(final_dataset),
+    ncol(final_dataset),
+    total_cells,
+    available_cells,
+    nrow(expected_original_missing),
+    nrow(expected_derived_missing),
+    missing_cells,
+    round(completeness_pct, 2),
+    nrow(validation_summary),
+    sum(validation_summary$Status == "Pass"),
+    sum(validation_summary$Violations),
+    nrow(boundary_exceptions)
+  )
+)
+
+knitr::kable(
+  validation_overview,
+  digits = 2
+)
+```
+
+The resulting dataset contained 11,732 available
+cells out of 11,750 total cells, corresponding
+to approximately 99.85 percent completeness.
+
+All 18 missing cells were associated with
+documented source limitations.
+
+While the completeness measurement provides
+a useful overview of the dataset, it does not
+independently establish the accuracy or
+representativeness of every available estimate.
+
+The results of the implemented validation rules
+and the documented analytical limitations should
+also be considered.
+
 
 ## Descriptive summaries
 
-Summary statistics, data quality checks, and exploratory charts.
+### Purpose of Descriptive Analysis
+
+Following the completion of the validation
+procedures, I proceeded with investigating
+the characteristics of the integrated dataset.
+
+The descriptive analysis focused on four
+primary dimensions of metropolitan career
+opportunities:
+
+- Employment opportunities and occupational concentration.
+- Occupational compensation and purchasing power.
+- Housing affordability and metropolitan living conditions.
+- Occupational preparation and national outlook.
+
+The objective was not to establish a single
+universally optimal metropolitan area.
+
+Instead, I wanted to identify meaningful
+differences and trade-offs that could support
+more informed career and relocation decisions.
+
+
+### Establish Consistent Visualization Formatting
+
+To maintain consistency throughout the exploratory
+visualizations, I established a common formatting
+approach utilizing ggplot2.
+
+I utilized horizontal bar charts where appropriate
+to accommodate lengthy geographic and occupational
+names without requiring angled axis labels.
+
+Additionally, I created shortened occupational
+labels for visualization purposes.
+
+These labels were utilized exclusively within
+the exploratory visualization data and did not
+modify the original analytical dataset.
+
+```{r descriptive-visualization-formatting}
+theme_set(
+  theme_minimal(base_size = 12) +
+    theme(
+      plot.title = element_text(
+        face = "bold",
+        size = 15
+      ),
+      plot.subtitle = element_text(
+        size = 10,
+        margin = margin(b = 12)
+      ),
+      axis.text.x = element_text(
+        angle = 0
+      ),
+      axis.text.y = element_text(
+        angle = 0
+      ),
+      panel.grid.minor = element_blank(),
+      legend.position = "bottom",
+      legend.title = element_text(
+        face = "bold"
+      ),
+      plot.margin = margin(
+        15, 20, 15, 15
+      )
+    )
+)
+
+occupation_colors <- c(
+  "Computer Systems Analysts" = "#4477AA",
+  "Data Scientists" = "#228833",
+  "Management Analysts" = "#AA3377",
+  "Market Research Analysts" = "#CC6677",
+  "Operations Research Analysts" = "#AA7733"
+)
+
+plot_data <- final_dataset |>
+  mutate(
+    occupation_short = recode(
+      occupation,
+      "Market Research Analysts and Marketing Specialists" =
+        "Market Research Analysts"
+    )
+  )
+
+wrap_labels <- function(x) {
+  str_wrap(x, width = 32)
+}
+```
+
+
+### Occupational Descriptive Statistics
+
+I began by summarizing occupational employment,
+compensation, and housing affordability across
+the five selected occupational classifications.
+
+```{r descriptive-occupation-summary}
+occupation_summary <- final_dataset |>
+  group_by(occupation) |>
+  summarise(
+    metros = n_distinct(cbsa),
+
+    metros_with_employment = sum(
+      !is.na(employment)
+    ),
+
+    metros_with_wages = sum(
+      !is.na(annual_median_wage)
+    ),
+
+    total_reported_employment = sum(
+      employment,
+      na.rm = TRUE
+    ),
+
+    median_of_metro_wages = median(
+      annual_median_wage,
+      na.rm = TRUE
+    ),
+
+    median_of_adjusted_wages = median(
+      price_adjusted_median_wage,
+      na.rm = TRUE
+    ),
+
+    median_adjusted_p25 = median(
+      price_adjusted_wage_p25,
+      na.rm = TRUE
+    ),
+
+    median_rent_to_wage_pct = median(
+      rent_to_median_wage_pct,
+      na.rm = TRUE
+    ),
+
+    .groups = "drop"
+  )
+
+print(
+  occupation_summary,
+  n = Inf,
+  width = Inf
+)
+```
+
+#### Occupational Employment Summary
+
+```{r descriptive-occupation-employment-table}
+occupation_summary |>
+  transmute(
+    Occupation = occupation,
+    Metros = metros,
+    `Metros with employment` = metros_with_employment,
+    `Metros with wages` = metros_with_wages,
+    `Reported employment` = scales::comma(
+      total_reported_employment
+    )
+  ) |>
+  knitr::kable()
+```
+
+Management Analysts represented the largest
+reported employment market among the five
+selected occupational classifications, with
+approximately 620,660 estimated positions.
+
+Market Research Analysts and Marketing Specialists
+represented the second-largest reported employment
+market, with approximately 567,060 estimated
+positions.
+
+Data Scientists accounted for approximately
+159,710 reported positions.
+
+However, the employment estimate associated
+with Data Scientists in Salt Lake City was
+unavailable.
+
+Therefore, the Data Scientists employment
+total represented the available estimates
+from 49 of the 50 metropolitan areas.
+
+These measurements represent existing
+occupational employment rather than the
+number of available job openings.
+
+
+#### Occupational Compensation and Affordability Summary
+
+```{r descriptive-occupation-wage-table}
+occupation_summary |>
+  transmute(
+    Occupation = occupation,
+    `Median nominal wage` = scales::dollar(
+      median_of_metro_wages,
+      accuracy = 1
+    ),
+    `Median adjusted wage` = scales::dollar(
+      median_of_adjusted_wages,
+      accuracy = 1
+    ),
+    `Median adjusted P25` = scales::dollar(
+      median_adjusted_p25,
+      accuracy = 1
+    ),
+    `Median rent-to-wage ratio` = paste0(
+      round(median_rent_to_wage_pct, 1),
+      "%"
+    )
+  ) |>
+  knitr::kable()
+```
+
+Despite representing a smaller reported employment
+market, Data Scientists had the highest median
+of metropolitan purchasing-power-adjusted median
+wages, at approximately $106,577.
+
+Computer Systems Analysts had the second-highest
+corresponding adjusted median wage, at approximately
+$104,013.
+
+Interestingly, Computer Systems Analysts had the
+highest median of metropolitan adjusted
+25th-percentile wages, at approximately $83,307,
+compared with approximately $81,508 for Data
+Scientists.
+
+These findings demonstrated that occupational
+employment market size did not necessarily
+correspond to higher compensation.
+
+It is important to acknowledge that these
+measurements represent unweighted summaries
+of metropolitan wage estimates rather than
+national occupational wage estimates.
+
+
+### Metropolitan Descriptive Statistics
+
+The integrated dataset contained five occupational
+observations associated with each metropolitan
+area.
+
+Therefore, metropolitan-level variables were
+repeated across multiple observations.
+
+To avoid unnecessarily repeating metropolitan
+measurements, I established a separate descriptive
+summary containing one observation per
+metropolitan area.
+
+```{r descriptive-metropolitan-summary}
+metro_summary <- final_dataset |>
+  distinct(
+    cbsa,
+    metro_name,
+    population,
+    population_rank,
+    median_household_income,
+    median_gross_rent,
+    annual_gross_rent,
+    median_rent_burden_pct,
+    unemployment_rate,
+    rpp_all_items,
+    rpp_housing,
+    public_transit_pct,
+    work_from_home_pct,
+    laus_boundary_exception
+  )
+
+dim(metro_summary)
+
+n_distinct(metro_summary$cbsa)
+
+summary(metro_summary)
+```
+
+The resulting metropolitan summary contained
+50 observations and 14 variables.
+
+
+### Summary of Metropolitan Living Conditions
+
+```{r descriptive-metropolitan-statistics}
+metro_statistics <- metro_summary |>
+  select(
+    population,
+    median_household_income,
+    median_gross_rent,
+    annual_gross_rent,
+    median_rent_burden_pct,
+    unemployment_rate,
+    rpp_all_items,
+    rpp_housing,
+    public_transit_pct,
+    work_from_home_pct
+  ) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "Measurement",
+    values_to = "Value"
+  ) |>
+  group_by(Measurement) |>
+  summarise(
+    Minimum = min(Value, na.rm = TRUE),
+    Median = median(Value, na.rm = TRUE),
+    Mean = mean(Value, na.rm = TRUE),
+    Maximum = max(Value, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+knitr::kable(
+  metro_statistics,
+  digits = 2
+)
+```
+
+Monthly metropolitan median gross rent ranged
+from approximately $1,083 to $2,827.
+
+The median of the 50 metropolitan median gross
+rent estimates was approximately $1,610 per
+month.
+
+Additionally, the overall Regional Price
+Parity indices ranged from approximately
+90.41 to 115.61.
+
+Housing-related Regional Price Parity indices
+varied considerably more, ranging from
+approximately 71.85 to 211.90.
+
+These findings demonstrated that metropolitan
+housing costs and broader regional price
+levels varied considerably across the selected
+geographic areas.
+
+The median metropolitan unemployment rate
+was 3.8 percent.
+
+However, the unemployment rates associated
+with individual metropolitan areas ranged
+from 2.8 to 7.8 percent.
+
+The St. Louis geographic boundary exception
+remains a consideration when interpreting
+these unemployment statistics.
+
+
+### Occupational Preparation and Outlook
+
+In addition to investigating metropolitan
+employment and compensation, I wanted to
+provide national occupational context through
+the O*NET occupational directory.
+
+```{r descriptive-onet-summary}
+onet_summary <- final_dataset |>
+  distinct(
+    soc_code,
+    occupation,
+    job_zone,
+    bright_outlook
+  )
+
+knitr::kable(onet_summary)
+```
+
+```{r descriptive-job-zone-summary}
+onet_summary |>
+  count(
+    job_zone,
+    name = "Occupations"
+  ) |>
+  knitr::kable()
+```
+
+Four of the five selected occupational
+classifications were associated with Job
+Zone 4, which represents considerable
+occupational preparation.
+
+Operations Research Analysts were the only
+selected occupational classification
+associated with Job Zone 5, which represents
+extensive occupational preparation.
+
+Additionally, all five selected occupational
+classifications were designated as Bright
+Outlook occupations in the acquired O*NET
+directory snapshot.
+
+These classifications provide useful national
+occupational context.
+
+However, they do not differentiate metropolitan
+areas because the O*NET characteristics
+were associated with occupational
+classifications rather than geographic
+locations.
+
+
+### Exploratory Visualization 1: Largest Employment Markets
+
+#### Investigate Established Employment Markets
+
+The first exploratory visualization investigated
+the metropolitan areas with the largest
+reported employment markets for Data Scientists.
+
+I selected Data Scientists as a focal occupation
+because of its direct relevance to individuals
+pursuing careers in business analytics and
+data science.
+
+```{r descriptive-top-employment}
+top_employment <- final_dataset |>
+  filter(
+    soc_code == "15-2051",
+    !is.na(employment)
+  ) |>
+  arrange(
+    desc(employment)
+  ) |>
+  slice_head(n = 10)
+
+top_employment |>
+  select(
+    metro_name,
+    employment,
+    location_quotient
+  ) |>
+  knitr::kable(digits = 2)
+```
+
+```{r visualization-employment, fig.height=7}
+ggplot(
+  top_employment,
+  aes(
+    x = reorder(metro_name, employment),
+    y = employment
+  )
+) +
+  geom_col(
+    fill = "#4477AA",
+    width = 0.7
+  ) +
+  coord_flip() +
+  scale_x_discrete(
+    labels = wrap_labels
+  ) +
+  scale_y_continuous(
+    labels = scales::comma,
+    expand = expansion(
+      mult = c(0, 0.08)
+    )
+  ) +
+  labs(
+    title = "Largest Employment Markets for Data Scientists",
+    subtitle = "Top 10 among selected metropolitan areas, 2024",
+    x = NULL,
+    y = "Estimated occupational employment",
+    caption = "Source: BLS OEWS, May 2024"
+  )
+```
+
+#### Interpretation
+
+New York represented the largest reported
+employment market for Data Scientists,
+with approximately 19,810 estimated
+positions.
+
+Los Angeles and San Francisco followed,
+with approximately 10,030 and 9,350
+estimated positions, respectively.
+
+However, the largest employment market
+did not necessarily correspond to the
+greatest occupational concentration.
+
+For example, San Jose had approximately
+6,570 reported Data Scientist positions
+but a location quotient of 3.82.
+
+New York had substantially greater
+reported employment but a location
+quotient of 1.40.
+
+This comparison demonstrated the distinction
+between the absolute size of an occupational
+employment market and its relative
+specialization.
+
+
+### Exploratory Visualization 2: Nominal and Adjusted Compensation
+
+#### Investigate the Impact of Regional Prices
+
+The second exploratory visualization
+investigated whether metropolitan areas
+offering the highest nominal compensation
+continued to offer the greatest purchasing
+power after accounting for regional
+price differences.
+
+```{r descriptive-wage-comparison}
+wage_comparison <- final_dataset |>
+  filter(
+    soc_code == "15-2051",
+    !is.na(annual_median_wage),
+    !is.na(price_adjusted_median_wage)
+  ) |>
+  mutate(
+    nominal_rank = min_rank(
+      desc(annual_median_wage)
+    ),
+    adjusted_rank = min_rank(
+      desc(price_adjusted_median_wage)
+    ),
+    rank_improvement = nominal_rank -
+      adjusted_rank
+  )
+```
+
+A positive ranking improvement indicates
+that a metropolitan area obtained a
+more favorable compensation ranking after
+accounting for regional price differences.
+
+A negative ranking improvement indicates
+that a metropolitan area obtained a
+less favorable compensation ranking.
+
+
+#### Highest Purchasing-Power-Adjusted Wages
+
+```{r descriptive-adjusted-wage-rankings}
+wage_comparison |>
+  arrange(
+    desc(price_adjusted_median_wage)
+  ) |>
+  slice_head(n = 10) |>
+  select(
+    metro_name,
+    annual_median_wage,
+    price_adjusted_median_wage,
+    nominal_rank,
+    adjusted_rank,
+    rank_improvement
+  ) |>
+  knitr::kable(digits = 0)
+```
+
+```{r descriptive-wage-plot-data}
+wage_plot_data <- wage_comparison |>
+  arrange(
+    desc(price_adjusted_median_wage)
+  ) |>
+  slice_head(n = 10) |>
+  mutate(
+    metro_name = reorder(
+      metro_name,
+      price_adjusted_median_wage
+    )
+  ) |>
+  select(
+    metro_name,
+    annual_median_wage,
+    price_adjusted_median_wage
+  ) |>
+  pivot_longer(
+    cols = -metro_name,
+    names_to = "wage_type",
+    values_to = "wage"
+  ) |>
+  mutate(
+    wage_type = recode(
+      wage_type,
+      annual_median_wage = "Nominal wage",
+      price_adjusted_median_wage = "Adjusted wage"
+    ),
+    wage_type = factor(
+      wage_type,
+      levels = c(
+        "Nominal wage",
+        "Adjusted wage"
+      )
+    )
+  )
+```
+
+```{r visualization-adjusted-wages, fig.height=8}
+ggplot(
+  wage_plot_data,
+  aes(
+    x = metro_name,
+    y = wage,
+    fill = wage_type
+  )
+) +
+  geom_col(
+    position = "dodge",
+    width = 0.75
+  ) +
+  coord_flip() +
+  scale_x_discrete(
+    labels = wrap_labels
+  ) +
+  scale_y_continuous(
+    labels = scales::label_dollar(
+      scale = 0.001,
+      suffix = "K"
+    ),
+    breaks = seq(0, 200000, 40000)
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Nominal wage" = "#4477AA",
+      "Adjusted wage" = "#228833"
+    )
+  ) +
+  labs(
+    title = "Beyond the Paycheck",
+    subtitle = paste(
+      "Data Scientists:",
+      "Top 10 metros by adjusted median wage"
+    ),
+    x = NULL,
+    y = "Annual median wage",
+    fill = NULL,
+    caption = "Sources: BLS OEWS and BEA RPP, 2024"
+  ) +
+  theme(
+    panel.grid.major.y = element_blank()
+  )
+```
+
+
+#### Metropolitan Areas Gaining Positions
+
+```{r descriptive-ranking-improvements}
+ranking_improvements <- wage_comparison |>
+  arrange(
+    desc(rank_improvement)
+  ) |>
+  select(
+    metro_name,
+    rpp_all_items,
+    nominal_rank,
+    adjusted_rank,
+    rank_improvement
+  ) |>
+  slice_head(n = 10)
+
+knitr::kable(
+  ranking_improvements,
+  digits = 2
+)
+```
+
+
+#### Metropolitan Areas Losing Positions
+
+```{r descriptive-ranking-declines}
+ranking_declines <- wage_comparison |>
+  arrange(
+    rank_improvement
+  ) |>
+  select(
+    metro_name,
+    rpp_all_items,
+    nominal_rank,
+    adjusted_rank,
+    rank_improvement
+  ) |>
+  slice_head(n = 10)
+
+knitr::kable(
+  ranking_declines,
+  digits = 2
+)
+```
+
+
+#### Interpretation
+
+San Jose, San Francisco, and Seattle
+retained the three highest compensation
+rankings for Data Scientists after
+accounting for regional price differences.
+
+San Jose had a nominal median annual wage
+of $173,160 and a purchasing-power-adjusted
+median annual wage of approximately $156,815.
+
+Interestingly, Charlotte and Nashville
+improved to fourth and fifth place,
+respectively, after the regional price
+adjustment.
+
+Memphis experienced the largest ranking
+improvement, moving from 34th to 20th place.
+
+Birmingham experienced the second-largest
+improvement, moving from 40th to 27th place.
+
+Conversely, Miami experienced the largest
+ranking decline, moving from 16th to 34th
+place.
+
+Riverside and Denver also experienced
+substantial ranking declines.
+
+These findings demonstrated that nominal
+compensation alone did not necessarily
+provide a complete representation of
+metropolitan financial opportunities.
+
+However, the results also demonstrated that
+relatively expensive metropolitan areas
+could continue to offer attractive
+purchasing power when their occupational
+wages were sufficiently high.
+
+
+### Exploratory Visualization 3: Adjusted 25th-Percentile Compensation
+
+#### Investigate Lower-End Occupational Compensation
+
+Given that the primary audience of this
+project includes graduating college
+students, I wanted to investigate the
+lower portion of the occupational wage
+distribution.
+
+Rather than exclusively comparing median
+occupational wages, I utilized the
+purchasing-power-adjusted 25th-percentile
+wage estimates.
+
+```{r visualization-adjusted-p25, fig.height=5.5}
+plot_data |>
+  filter(
+    !is.na(price_adjusted_wage_p25)
+  ) |>
+  ggplot(
+    aes(
+      x = reorder(
+        occupation_short,
+        price_adjusted_wage_p25
+      ),
+      y = price_adjusted_wage_p25
+    )
+  ) +
+  geom_boxplot(
+    fill = "#A8C5DF",
+    color = "#365F82",
+    width = 0.55,
+    outlier.alpha = 0.6
+  ) +
+  coord_flip() +
+  scale_x_discrete(
+    labels = wrap_labels
+  ) +
+  scale_y_continuous(
+    labels = scales::label_dollar(
+      scale = 0.001,
+      suffix = "K"
+    )
+  ) +
+  labs(
+    title = "Lower-End Occupational Compensation",
+    subtitle = paste(
+      "Adjusted 25th-percentile wage",
+      "distributions across selected metros"
+    ),
+    x = NULL,
+    y = "Price-adjusted annual wage",
+    caption = "Sources: BLS OEWS and BEA RPP, 2024"
+  )
+```
+
+#### Interpretation
+
+Computer Systems Analysts had the highest
+median of metropolitan adjusted
+25th-percentile wages among the selected
+occupational classifications.
+
+The corresponding median was approximately
+$83,307.
+
+Data Scientists followed with approximately
+$81,508, while Management Analysts had
+approximately $75,211.
+
+Market Research Analysts and Marketing
+Specialists had the lowest corresponding
+median, at approximately $55,519.
+
+Interestingly, although Data Scientists
+had the highest median of metropolitan
+adjusted median wages, Computer Systems
+Analysts performed slightly better when
+comparing the adjusted 25th-percentile
+wage summaries.
+
+This demonstrated the importance of
+considering multiple portions of the
+occupational wage distribution when
+evaluating potential career pathways.
+
+Nevertheless, the 25th-percentile wage
+should not be interpreted as a guaranteed
+starting salary because the original
+wage estimates were not specifically
+restricted to recent graduates.
+
+
+### Exploratory Visualization 4: Housing Affordability and Purchasing Power
+
+#### Investigate Financial Trade-offs
+
+The fourth exploratory visualization
+investigated the relationship between
+purchasing-power-adjusted compensation
+and housing expenses relative to
+occupational wages.
+
+```{r visualization-housing-affordability, fig.height=7}
+plot_data |>
+  filter(
+    !is.na(price_adjusted_median_wage),
+    !is.na(rent_to_median_wage_pct)
+  ) |>
+  ggplot(
+    aes(
+      x = rent_to_median_wage_pct,
+      y = price_adjusted_median_wage,
+      color = occupation_short
+    )
+  ) +
+  geom_point(
+    size = 2.6,
+    alpha = 0.75
+  ) +
+  scale_color_manual(
+    values = occupation_colors
+  ) +
+  scale_x_continuous(
+    labels = scales::label_number(
+      suffix = "%"
+    )
+  ) +
+  scale_y_continuous(
+    labels = scales::label_dollar(
+      scale = 0.001,
+      suffix = "K"
+    )
+  ) +
+  guides(
+    color = guide_legend(
+      nrow = 2,
+      byrow = TRUE
+    )
+  ) +
+  labs(
+    title = "Housing Affordability and Purchasing Power",
+    subtitle = paste(
+      "Financial trade-offs across metropolitan",
+      "areas and occupational classifications"
+    ),
+    x = "Annual gross rent as a percentage of median wage",
+    y = "Price-adjusted median annual wage",
+    color = NULL,
+    caption = "Sources: Census ACS, BLS OEWS, and BEA RPP, 2024"
+  )
+```
+
+#### Interpretation
+
+This visualization provided a simultaneous
+comparison of two financial dimensions
+of metropolitan career opportunities.
+
+Observations located toward the upper-left
+portion of the visualization represented
+combinations of relatively high adjusted
+occupational compensation and relatively
+low rent-to-wage percentages.
+
+Conversely, observations with lower adjusted
+compensation and higher rent-to-wage
+percentages represented comparatively
+less favorable financial conditions under
+these two measurements.
+
+Across the five selected occupational
+classifications, Data Scientists had
+the lowest median metropolitan
+rent-to-wage percentage, at approximately
+16.9 percent.
+
+Market Research Analysts and Marketing
+Specialists had the highest corresponding
+median, at approximately 25 percent.
+
+These findings demonstrated that housing
+affordability depended not only on
+metropolitan housing costs but also on
+the compensation associated with the
+selected occupational classification.
+
+However, both calculated measurements
+depend on occupational wages.
+
+Therefore, the visualization should be
+interpreted as a descriptive comparison
+of financial trade-offs rather than
+evidence of a causal relationship.
+
+
+### Exploratory Visualization 5: Occupational Concentration and Purchasing Power
+
+#### Compare Occupational Specialization and Compensation
+
+The fifth exploratory visualization
+incorporated three individual measurements:
+
+- Occupational location quotient.
+- Purchasing-power-adjusted median annual wage.
+- Reported occupational employment.
+
+The location quotient provided information
+regarding the relative concentration of
+an occupation within a metropolitan area
+compared with the national employment
+structure.
+
+A location quotient above one indicates
+a greater relative concentration of the
+occupation than the national benchmark.
+
+```{r visualization-employment-concentration, fig.height=10}
+plot_data |>
+  filter(
+    !is.na(location_quotient),
+    !is.na(price_adjusted_median_wage),
+    !is.na(employment)
+  ) |>
+  ggplot(
+    aes(
+      x = location_quotient,
+      y = price_adjusted_median_wage,
+      size = employment,
+      color = occupation_short
+    )
+  ) +
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = "gray45"
+  ) +
+  geom_point(
+    alpha = 0.65
+  ) +
+  facet_wrap(
+    ~ occupation_short,
+    ncol = 2,
+    labeller = label_wrap_gen(
+      width = 30
+    )
+  ) +
+  scale_color_manual(
+    values = occupation_colors
+  ) +
+  scale_size_area(
+    max_size = 9,
+    labels = scales::comma
+  ) +
+  scale_y_continuous(
+    labels = scales::label_dollar(
+      scale = 0.001,
+      suffix = "K"
+    )
+  ) +
+  guides(
+    color = "none"
+  ) +
+  labs(
+    title = "Occupational Concentration and Purchasing Power",
+    subtitle = paste(
+      "Location quotient of 1 represents",
+      "the national concentration benchmark"
+    ),
+    x = "Location quotient",
+    y = "Price-adjusted median annual wage",
+    size = "Employment",
+    caption = "Sources: BLS OEWS and BEA RPP, 2024"
+  ) +
+  theme(
+    strip.text = element_text(
+      face = "bold",
+      size = 10
+    ),
+    panel.spacing = grid::unit(
+      1.5,
+      "lines"
+    )
+  )
+```
+
+#### Interpretation
+
+This visualization incorporated the absolute
+size of occupational employment markets,
+their relative specialization, and their
+purchasing-power-adjusted compensation.
+
+San Jose provided a particularly
+interesting example within the Data
+Scientists occupational classification.
+
+The metropolitan area had a location
+quotient of 3.82, approximately 6,570
+reported Data Scientist positions, and
+the highest purchasing-power-adjusted
+median wage among the selected
+metropolitan areas.
+
+New York, in contrast, represented a
+substantially larger reported employment
+market but a lower degree of occupational
+specialization.
+
+This demonstrated that metropolitan areas
+could offer different types of career
+advantages.
+
+Some metropolitan areas offered larger
+established employment markets, while
+others demonstrated greater relative
+occupational concentration or more
+attractive purchasing power.
+
+The location quotient should not be
+interpreted as a direct measure of
+available job openings or the probability
+of securing employment.
+
+
+### Exploratory Visualization 6: Transportation and Work-from-Home Patterns
+
+#### Investigate Metropolitan Commuting Characteristics
+
+In addition to financial and employment
+opportunities, I wanted to investigate
+metropolitan characteristics that could
+provide additional context regarding
+living and commuting conditions.
+
+I utilized the 50-observation metropolitan
+summary to avoid repeating metropolitan
+measurements across the five selected
+occupational classifications.
+
+```{r descriptive-transportation-plot-data}
+transportation_plot_data <- metro_summary |>
+  mutate(
+    metro_group = case_when(
+      cbsa == "17410" ~ "Cleveland",
+      cbsa == "17140" ~ "Cincinnati",
+      cbsa == "18140" ~ "Columbus",
+      TRUE ~ "Other metropolitan areas"
+    )
+  )
+```
+
+```{r visualization-transportation, fig.height=6.5}
+ggplot(
+  transportation_plot_data,
+  aes(
+    x = public_transit_pct,
+    y = work_from_home_pct,
+    color = metro_group
+  )
+) +
+  geom_point(
+    size = 3.2,
+    alpha = 0.8
+  ) +
+  scale_color_manual(
+    values = c(
+      "Other metropolitan areas" = "#929292",
+      "Cincinnati" = "#4477AA",
+      "Cleveland" = "#228833",
+      "Columbus" = "#AA3377"
+    ),
+    breaks = c(
+      "Cincinnati",
+      "Cleveland",
+      "Columbus",
+      "Other metropolitan areas"
+    )
+  ) +
+  scale_x_continuous(
+    labels = scales::label_number(
+      suffix = "%"
+    )
+  ) +
+  scale_y_continuous(
+    labels = scales::label_number(
+      suffix = "%"
+    )
+  ) +
+  guides(
+    color = guide_legend(
+      nrow = 2,
+      byrow = TRUE
+    )
+  ) +
+  labs(
+    title = "Transportation and Work-from-Home Patterns",
+    subtitle = paste(
+      "Comparison of 50 metropolitan areas",
+      "with the three Ohio metros highlighted"
+    ),
+    x = "Workers commuting by public transportation",
+    y = "Workers working from home",
+    color = NULL,
+    caption = "Source: Census ACS, 2024"
+  )
+```
+
+#### Interpretation
+
+The median public transportation usage
+percentage across the selected metropolitan
+areas was approximately 1.63 percent.
+
+However, the individual metropolitan
+percentages ranged from approximately
+0.26 to 27.21 percent.
+
+The median metropolitan work-from-home
+percentage was approximately 15.03 percent.
+
+Individual metropolitan work-from-home
+percentages ranged from approximately
+8.42 to 23.46 percent.
+
+These findings demonstrated considerable
+variation in commuting behavior across
+the selected metropolitan areas.
+
+Such differences may provide useful
+context for individuals considering
+transportation preferences and potential
+living arrangements.
+
+However, these measurements describe
+reported commuting behavior across the
+metropolitan workforce.
+
+They do not specifically measure remote
+work opportunities or public transportation
+accessibility for the five selected
+occupational classifications.
+
+
+### Exploratory Visualization 7: Career Opportunities in Ohio
+
+#### Compare Cincinnati, Cleveland, and Columbus
+
+Given that the primary audience of this
+project includes Miami University students,
+I wanted to provide a more geographically
+relevant comparison of the three selected
+Ohio metropolitan areas.
+
+```{r descriptive-ohio-comparison}
+ohio_comparison <- plot_data |>
+  filter(
+    cbsa %in% c(
+      "17410",
+      "17140",
+      "18140"
+    )
+  ) |>
+  mutate(
+    city = case_when(
+      cbsa == "17410" ~ "Cleveland",
+      cbsa == "17140" ~ "Cincinnati",
+      cbsa == "18140" ~ "Columbus"
+    ),
+    city = factor(
+      city,
+      levels = c(
+        "Cincinnati",
+        "Cleveland",
+        "Columbus"
+      )
+    )
+  )
+```
+
+```{r descriptive-ohio-wage-table}
+ohio_comparison |>
+  select(
+    city,
+    occupation,
+    annual_median_wage,
+    price_adjusted_median_wage,
+    rent_to_median_wage_pct
+  ) |>
+  arrange(
+    occupation,
+    city
+  ) |>
+  knitr::kable(
+    digits = 1
+  )
+```
+
+```{r visualization-ohio-comparison, fig.height=7}
+ggplot(
+  ohio_comparison,
+  aes(
+    x = occupation_short,
+    y = price_adjusted_median_wage,
+    fill = city
+  )
+) +
+  geom_col(
+    position = "dodge",
+    width = 0.75
+  ) +
+  coord_flip() +
+  scale_x_discrete(
+    labels = wrap_labels
+  ) +
+  scale_y_continuous(
+    labels = scales::label_dollar(
+      scale = 0.001,
+      suffix = "K"
+    ),
+    breaks = seq(0, 120000, 20000)
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Cincinnati" = "#4477AA",
+      "Cleveland" = "#228833",
+      "Columbus" = "#AA3377"
+    )
+  ) +
+  labs(
+    title = "Exploring Career Opportunities in Ohio",
+    subtitle = paste(
+      "Purchasing-power-adjusted median wages",
+      "across five occupational classifications"
+    ),
+    x = NULL,
+    y = "Price-adjusted median annual wage",
+    fill = NULL,
+    caption = "Sources: BLS OEWS and BEA RPP, 2024"
+  ) +
+  theme(
+    panel.grid.major.y = element_blank()
+  )
+```
+
+
+#### Compare Metropolitan Housing and Economic Conditions
+
+```{r descriptive-ohio-metropolitan-table}
+metro_summary |>
+  filter(
+    cbsa %in% c(
+      "17410",
+      "17140",
+      "18140"
+    )
+  ) |>
+  select(
+    metro_name,
+    median_gross_rent,
+    rpp_all_items,
+    rpp_housing,
+    unemployment_rate,
+    public_transit_pct,
+    work_from_home_pct
+  ) |>
+  arrange(
+    metro_name
+  ) |>
+  knitr::kable(
+    digits = 2
+  )
+```
+
+
+#### Investigate Ohio Compensation Ranking Improvements
+
+```{r descriptive-ohio-rankings}
+wage_comparison |>
+  filter(
+    cbsa %in% c(
+      "17410",
+      "17140",
+      "18140"
+    )
+  ) |>
+  select(
+    metro_name,
+    nominal_rank,
+    adjusted_rank,
+    rank_improvement
+  ) |>
+  arrange(
+    adjusted_rank
+  ) |>
+  knitr::kable()
+```
+
+
+#### Interpretation
+
+Cincinnati had the highest
+purchasing-power-adjusted median wages
+among the three selected Ohio metropolitan
+areas for Computer Systems Analysts
+and Management Analysts.
+
+Columbus had the highest corresponding
+adjusted median wages for Data Scientists,
+Market Research Analysts and Marketing
+Specialists, and Operations Research
+Analysts.
+
+Cleveland had the lowest metropolitan
+median monthly gross rent among the
+three metropolitan areas, at $1,087.
+
+Cincinnati had a corresponding median
+gross rent of $1,203, while Columbus
+had a median gross rent of $1,359.
+
+Cleveland also had the lowest
+rent-to-median-wage percentage for
+three of the five selected occupational
+classifications.
+
+Interestingly, all three metropolitan
+areas improved their compensation rankings
+for Data Scientists after accounting
+for regional price differences.
+
+Columbus improved by eight positions,
+moving from 36th to 28th place.
+
+Cincinnati improved by five positions,
+moving from 38th to 33rd place.
+
+Cleveland also improved by five
+positions, moving from 43rd to 38th
+place.
+
+These findings demonstrated that the
+financial attractiveness of metropolitan
+areas within Ohio became more favorable
+when regional purchasing power was
+incorporated into the analysis.
+
+However, the three Ohio metropolitan
+areas did not consistently outperform
+one another across every financial or
+employment measurement.
+
+Therefore, the most appropriate
+metropolitan area may vary depending
+on the selected occupation and the
+individual's financial and professional
+priorities.
+
+
+## Key findings and analytical limitations
+
+### Finding 1: Employment Market Size and Compensation Represent Different Advantages
+
+Management Analysts and Market Research
+Analysts and Marketing Specialists
+represented the two largest reported
+employment markets among the five
+selected occupational classifications.
+
+However, Data Scientists and Computer
+Systems Analysts demonstrated more
+attractive metropolitan adjusted wage
+summaries.
+
+These findings indicated that the size
+of an established occupational employment
+market should not be considered the
+sole indicator of financial opportunity.
+
+Similarly, the comparison between
+New York and San Jose demonstrated
+that absolute occupational employment
+and relative occupational concentration
+provide different perspectives on
+metropolitan career opportunities.
+
+
+### Finding 2: Regional Prices Can Substantially Change Compensation Rankings
+
+One of the most significant findings
+of this project was the extent to
+which regional price adjustments
+influenced metropolitan compensation
+rankings.
+
+Memphis and Birmingham experienced
+substantial ranking improvements
+after regional price differences
+were incorporated.
+
+Conversely, Miami, Riverside, and
+Denver experienced substantial
+ranking declines.
+
+These findings reinforced the original
+motivation for this project.
+
+Nominal occupational compensation
+provides an important perspective on
+career opportunities, but it does
+not independently establish the
+purchasing power associated with
+that compensation.
+
+
+### Finding 3: Expensive Metropolitan Areas Can Remain Financially Attractive
+
+Although several relatively affordable
+metropolitan areas improved their
+compensation rankings, the results
+did not demonstrate that lower-cost
+metropolitan areas were universally
+superior.
+
+San Jose, San Francisco, and Seattle
+retained the three highest adjusted
+median wage rankings for Data
+Scientists.
+
+This demonstrated that relatively
+high nominal wages could continue
+to provide attractive purchasing
+power even after accounting for
+higher regional price levels.
+
+Therefore, individuals should evaluate
+both compensation and regional
+prices rather than automatically
+favoring either high-paying or
+low-cost metropolitan areas.
+
+
+### Finding 4: Housing Affordability Depends on Both Geography and Occupation
+
+Metropolitan median gross rent varied
+considerably across the 50 selected
+metropolitan areas.
+
+However, the calculated rent-to-wage
+percentages also demonstrated that
+housing affordability was influenced
+by occupational compensation.
+
+Data Scientists had the lowest
+median metropolitan rent-to-wage
+percentage among the five selected
+occupational classifications.
+
+Market Research Analysts and Marketing
+Specialists had the highest corresponding
+median.
+
+These findings demonstrated the
+importance of evaluating metropolitan
+housing costs alongside compensation
+associated with the specific career
+pathway being considered.
+
+
+### Finding 5: Ohio Metropolitan Areas Offer Distinct Financial Trade-offs
+
+The comparison of Cincinnati, Cleveland,
+and Columbus demonstrated that even
+metropolitan areas located within
+the same state could provide
+substantially different financial
+and employment opportunities.
+
+Columbus and Cincinnati led the
+adjusted compensation comparisons
+for different occupational
+classifications.
+
+Meanwhile, Cleveland offered the
+lowest median metropolitan gross
+rent.
+
+All three metropolitan areas
+improved their compensation rankings
+for Data Scientists after accounting
+for regional price differences.
+
+These findings were particularly
+relevant to Miami University
+students who may be considering
+career opportunities within Ohio
+following graduation.
+
+
+### Analytical Limitations
+
+Although all twelve implemented
+validation rules passed, several
+limitations should be acknowledged
+when interpreting the analytical
+findings.
+
+#### Geographic and Occupational Scope
+
+The project was restricted to the
+50 largest metropolitan areas by
+2024 ACS population estimates and
+five occupational classifications
+associated with business analytics.
+
+Therefore, the findings should not
+automatically be generalized to
+smaller metropolitan areas, rural
+communities, or occupational
+classifications outside the selected
+scope.
+
+
+#### Unavailable and Threshold-Limited Estimates
+
+The original BLS dataset contained
+15 unavailable or threshold-limited
+estimate cells.
+
+An additional three missing cells
+were inherited during the calculation
+of analytical variables.
+
+These estimates were deliberately
+retained as missing values rather
+than replaced with potentially
+misleading numerical assumptions.
+
+The affected observations should
+be considered when comparing the
+coverage of employment and wage
+summaries.
+
+
+#### Geographic Boundary Compatibility
+
+The original BLS LAUS data identified
+a geographic boundary exception
+associated with St. Louis.
+
+Although the associated unemployment
+estimate was retained for contextual
+purposes, its geographic definition
+may not be fully comparable with
+the metropolitan definitions
+utilized by the other data sources.
+
+
+#### Reference Year Differences
+
+The metropolitan employment, wage,
+housing, regional price, and
+unemployment datasets primarily
+represented 2024 estimates.
+
+However, the O*NET occupational
+directory was acquired on
+December 6, 2026.
+
+Therefore, the occupational preparation
+and Bright Outlook classifications
+should be interpreted as national
+occupational context rather than
+strictly contemporaneous 2024
+metropolitan observations.
+
+
+#### Employment Estimates and Job Availability
+
+The BLS occupational employment
+estimates represented existing
+occupational employment.
+
+They did not represent the number
+of currently available job openings,
+future employment opportunities,
+or the probability of securing
+employment.
+
+Similarly, the location quotient
+represented relative occupational
+concentration rather than direct
+labor market demand.
+
+
+#### Occupational Wage Percentiles
+
+The occupational wage estimates
+were not specifically restricted
+to individuals entering their
+careers.
+
+Although the 25th-percentile wage
+provided useful compensation context
+for individuals exploring career
+opportunities, it should not be
+interpreted as a guaranteed or
+representative starting salary.
+
+
+#### Purchasing Power and Individual Expenses
+
+The purchasing-power-adjusted wage
+measurements utilized overall
+Regional Price Parity indices.
+
+These indices describe general
+regional price differences rather
+than the specific consumption
+patterns of individual households.
+
+Furthermore, the calculated
+rent-to-wage percentage compared
+metropolitan median gross rent
+with individual occupational
+compensation.
+
+It did not account for individual
+housing arrangements, taxes,
+household composition, transportation
+expenses, student loan obligations,
+or other personal expenditures.
+
+
+#### Interpretation of Metropolitan Summaries
+
+The occupational wage summaries
+represented unweighted summaries
+of metropolitan wage estimates
+rather than national occupational
+wage estimates.
+
+Similarly, the metropolitan descriptive
+statistics assigned equal importance
+to each of the 50 selected
+metropolitan areas rather than
+weighting the observations by
+population or workforce size.
+
+
+#### Statistical Uncertainty
+
+Several original ACS and BLS
+estimates were associated with
+margins of error or relative
+standard errors.
+
+Although these uncertainty-related
+variables were retained within the
+integrated dataset, I did not
+conduct formal statistical
+significance testing.
+
+Consequently, relatively small
+differences between individual
+metropolitan estimates should
+not automatically be interpreted
+as statistically meaningful
+differences.
+
+
+#### Interpretation of Descriptive Relationships
+
+The analytical procedures utilized
+throughout this project primarily
+focused on descriptive statistics
+and exploratory visualizations.
+
+The identified relationships and
+differences should not be interpreted
+as evidence of causal relationships.
+
+Additionally, I deliberately avoided
+creating a universal metropolitan
+ranking based on arbitrarily weighted
+financial, employment, and living
+condition measurements.
+
+The relative importance of these
+individual measurements may vary
+depending on an individual's
+personal and professional priorities.
+
+
+### Implications for the Tableau Visualizations
+
+The descriptive analysis established
+several potential directions for
+the subsequent Tableau storyboard.
+
+The comparison between nominal
+and purchasing-power-adjusted wages
+provided a central analytical
+direction for communicating the
+importance of evaluating career
+opportunities beyond nominal
+compensation.
+
+Additionally, the comparisons of
+occupational employment, location
+quotients, housing affordability,
+and the three Ohio metropolitan
+areas provided opportunities to
+communicate the different trade-offs
+associated with potential career
+destinations.
+
+Interactive occupational and
+geographic filters will allow
+users to investigate the dimensions
+that are most relevant to their
+individual career preferences.
+
+When developing the Tableau
+visualizations, I will also need
+to account for the different
+levels of observation represented
+within the integrated dataset.
+
+Metropolitan-level variables should
+not be unnecessarily aggregated
+across repeated occupational
+observations.
+
+Similarly, national occupational
+attributes should not be interpreted
+as geographically varying
+measurements.
+
+
+## Save validation outputs
+
+Following the completion of the
+validation and descriptive analysis
+procedures, I saved three supporting
+validation tables within the
+processed data directory.
+
+These files provide additional
+transparency regarding the implemented
+validation rules, identified
+violations, and documented missing
+estimates.
+
+```{r validation-save-outputs}
+write_csv(
+  validation_summary,
+  "../data/processed/validation_summary.csv"
+)
+
+write_csv(
+  validation_violations,
+  "../data/processed/validation_violations.csv"
+)
+
+write_csv(
+  missing_estimates,
+  "../data/processed/missing_estimates.csv"
+)
+```
+
+
+### Verify Supporting File Availability
+
+```{r validation-verify-output-files}
+validation_files <- c(
+  "../data/processed/validation_summary.csv",
+  "../data/processed/validation_violations.csv",
+  "../data/processed/missing_estimates.csv"
+)
+
+validation_file_check <- tibble(
+  File = validation_files,
+  Available = file.exists(
+    validation_files
+  )
+)
+
+knitr::kable(validation_file_check)
+
+stopifnot(
+  all(file.exists(validation_files))
+)
+```
+
+
+### Final Validation and Analysis Summary
+
+```{r validation-final-verification}
+final_review <- tibble(
+  Measurement = c(
+    "Metropolitan areas",
+    "Occupational classifications",
+    "Analytical observations",
+    "Analytical variables",
+    "Validation rules evaluated",
+    "Validation rules passed",
+    "Unexpected validation violations",
+    "Documented missing cells",
+    "Known geographic boundary exceptions"
+  ),
+
+  Result = c(
+    n_distinct(final_dataset$cbsa),
+    n_distinct(final_dataset$soc_code),
+    nrow(final_dataset),
+    ncol(final_dataset),
+    nrow(validation_summary),
+    sum(validation_summary$Status == "Pass"),
+    sum(validation_summary$Violations),
+    nrow(missing_estimates),
+    nrow(boundary_exceptions)
+  )
+)
+
+knitr::kable(final_review)
+```
+
+Following the completion of the
+validation procedures, all twelve
+implemented validation rules passed
+without identifying any unexpected
+violations.
+
+The final analytical dataset
+retained 250 observations and
+47 variables, representing 50
+metropolitan areas and five
+occupational classifications.
+
+Additionally, I conducted descriptive
+analyses and developed seven
+exploratory visualizations to
+investigate employment opportunities,
+occupational compensation,
+purchasing power, housing affordability,
+and metropolitan living conditions.
+
+The findings demonstrated that
+different metropolitan areas and
+occupational classifications offered
+different combinations of financial
+and professional advantages.
+
+I utilized AI assistance during
+portions of the implementation,
+validation, analysis,
+and documentation process. 
+
+I reviewed the implemented procedures,
+Console outputs, and generated
+visualizations to evaluate their
+consistency with the original
+research question and analytical
+objectives.
+
+Overall, the completion of this
+stage established the final
+analytical foundation for the
+subsequent Tableau storyboard
+and executive presentation.
+
+Rather than exclusively identifying
+the metropolitan areas offering
+the highest nominal compensation,
+this project provides a more
+comprehensive perspective on
+the opportunities and trade-offs
+associated with launching a
+career in business analytics.
