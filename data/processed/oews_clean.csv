@@ -1,0 +1,251 @@
+cbsa,oews_metro_name,soc_code,occupation,employment,employment_rse_pct,jobs_per_1000,location_quotient,annual_mean_wage,mean_wage_rse_pct,annual_wage_p10,annual_wage_p25,annual_median_wage,annual_wage_p75,annual_wage_p90
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,29880,6,10.405,1.79,NA,NA,NA,NA,NA,NA,NA
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1161,Market Research Analysts and Marketing Specialists,18020,4.4,6.274,1.12,88290,3,39900,55560,79230,110740,149680
+12060,"Atlanta-Sandy Springs-Roswell, GA",15-1211,Computer Systems Analysts,8750,2.6,3.047,0.94,112220,1,66080,82760,108570,132960,162050
+12060,"Atlanta-Sandy Springs-Roswell, GA",15-2031,Operations Research Analysts,3300,4.5,1.15,1.65,82840,2,50000,58000,74880,101870,133330
+12060,"Atlanta-Sandy Springs-Roswell, GA",15-2051,Data Scientists,5940,4.5,2.068,1.37,114960,1,66870,83220,104480,137760,168010
+12420,"Austin-Round Rock-San Marcos, TX",13-1111,Management Analysts,8130,13.5,6.453,1.11,106740,3.9,64070,66900,102530,124000,170450
+12420,"Austin-Round Rock-San Marcos, TX",13-1161,Market Research Analysts and Marketing Specialists,7790,5.3,6.178,1.11,88270,2.1,46820,59700,79370,103010,144300
+12420,"Austin-Round Rock-San Marcos, TX",15-1211,Computer Systems Analysts,8310,7.1,6.598,2.04,111430,1.5,68540,82090,101550,133710,167290
+12420,"Austin-Round Rock-San Marcos, TX",15-2031,Operations Research Analysts,1510,8.3,1.2,1.72,93150,2.4,57240,70000,83990,107540,137630
+12420,"Austin-Round Rock-San Marcos, TX",15-2051,Data Scientists,3100,4.8,2.462,1.63,124780,1.5,72450,86390,122440,157300,181930
+12580,"Baltimore-Columbia-Towson, MD",13-1111,Management Analysts,8520,5.1,6.355,1.1,121240,1.3,75230,93180,121870,141540,168880
+12580,"Baltimore-Columbia-Towson, MD",13-1161,Market Research Analysts and Marketing Specialists,5630,4.9,4.198,0.75,78020,2.4,37850,53000,70050,95260,129280
+12580,"Baltimore-Columbia-Towson, MD",15-1211,Computer Systems Analysts,6090,6.2,4.54,1.41,116550,2.2,64730,81010,105920,144210,170780
+12580,"Baltimore-Columbia-Towson, MD",15-2031,Operations Research Analysts,1530,10.9,1.142,1.63,106990,6.8,47010,68550,100100,148680,178530
+12580,"Baltimore-Columbia-Towson, MD",15-2051,Data Scientists,1310,16.1,0.975,0.64,139810,7.8,76630,97710,123090,158180,199020
+13820,"Birmingham, AL",13-1111,Management Analysts,1130,7.5,2.188,0.38,106060,6.3,62900,76900,96100,115140,156370
+13820,"Birmingham, AL",13-1161,Market Research Analysts and Marketing Specialists,2710,4.8,5.226,0.94,70750,2.3,35020,47190,61270,81280,114890
+13820,"Birmingham, AL",15-1211,Computer Systems Analysts,1730,6.6,3.34,1.03,103360,4.2,64720,78080,100800,123590,140470
+13820,"Birmingham, AL",15-2031,Operations Research Analysts,90,7.4,0.164,0.24,95000,2.2,52740,64850,98270,127950,135650
+13820,"Birmingham, AL",15-2051,Data Scientists,440,15.8,0.859,0.57,97460,6.6,60640,66740,96590,120000,149990
+14460,"Boston-Cambridge-Newton, MA-NH",13-1111,Management Analysts,26530,8.2,9.799,1.69,149850,2.2,81280,101230,134580,169320,215560
+14460,"Boston-Cambridge-Newton, MA-NH",13-1161,Market Research Analysts and Marketing Specialists,30540,3.2,11.279,2.02,100900,1.7,53470,72130,95930,130200,162020
+14460,"Boston-Cambridge-Newton, MA-NH",15-1211,Computer Systems Analysts,14160,4.4,5.231,1.62,126830,2.1,79580,98430,123550,151960,171700
+14460,"Boston-Cambridge-Newton, MA-NH",15-2031,Operations Research Analysts,4110,9.6,1.519,2.17,100520,2,67490,78400,92470,121170,148200
+14460,"Boston-Cambridge-Newton, MA-NH",15-2051,Data Scientists,8220,7.3,3.036,2.01,138180,1.7,80740,102400,131830,166710,200390
+16740,"Charlotte-Concord-Gastonia, NC-SC",13-1111,Management Analysts,7960,9.9,5.94,1.02,116890,3.4,63110,79690,104760,133630,171590
+16740,"Charlotte-Concord-Gastonia, NC-SC",13-1161,Market Research Analysts and Marketing Specialists,8940,3.5,6.667,1.19,88320,2.2,43200,59990,78870,106670,142180
+16740,"Charlotte-Concord-Gastonia, NC-SC",15-1211,Computer Systems Analysts,9290,2.9,6.932,2.15,119600,2.4,69220,88940,110020,133600,166060
+16740,"Charlotte-Concord-Gastonia, NC-SC",15-2031,Operations Research Analysts,1340,2.6,0.996,1.42,103780,0.7,60150,78290,101750,126100,132380
+16740,"Charlotte-Concord-Gastonia, NC-SC",15-2051,Data Scientists,3870,3.9,2.885,1.91,130100,1.5,72270,99860,131110,161530,183760
+16980,"Chicago-Naperville-Elgin, IL-IN",13-1111,Management Analysts,36300,7.9,8.114,1.4,127990,2.5,64240,82860,120140,162330,200610
+16980,"Chicago-Naperville-Elgin, IL-IN",13-1161,Market Research Analysts and Marketing Specialists,27750,4.7,6.202,1.11,82980,1.2,45680,59390,76380,100090,134690
+16980,"Chicago-Naperville-Elgin, IL-IN",15-1211,Computer Systems Analysts,15940,7.8,3.562,1.1,100020,3.1,57730,74520,99510,125910,141360
+16980,"Chicago-Naperville-Elgin, IL-IN",15-2031,Operations Research Analysts,3560,8.2,0.795,1.14,105300,3.9,61110,76600,99890,126600,165660
+16980,"Chicago-Naperville-Elgin, IL-IN",15-2051,Data Scientists,5840,6.3,1.306,0.86,119790,1.3,65590,82150,112640,147130,175390
+17140,"Cincinnati, OH-KY-IN",13-1111,Management Analysts,5100,5.1,4.666,0.8,98900,2.4,54680,68580,88910,122170,143800
+17140,"Cincinnati, OH-KY-IN",13-1161,Market Research Analysts and Marketing Specialists,5460,3,4.997,0.89,80570,1.8,38420,50850,70410,100150,134990
+17140,"Cincinnati, OH-KY-IN",15-1211,Computer Systems Analysts,3220,6,2.949,0.91,109150,2.5,61280,79090,101270,133440,166930
+17140,"Cincinnati, OH-KY-IN",15-2031,Operations Research Analysts,500,13,0.461,0.66,108170,3.6,62780,79370,105840,129440,151550
+17140,"Cincinnati, OH-KY-IN",15-2051,Data Scientists,1510,5.4,1.385,0.91,102360,1.9,61680,76590,99350,127240,157280
+17410,"Cleveland, OH",13-1111,Management Analysts,4820,3.1,4.645,0.8,93400,1.5,46540,62630,80220,115020,139170
+17410,"Cleveland, OH",13-1161,Market Research Analysts and Marketing Specialists,5210,4,5.023,0.9,75560,1.1,39840,51560,70160,93430,122260
+17410,"Cleveland, OH",15-1211,Computer Systems Analysts,2980,17.3,2.871,0.89,98850,5.5,58830,76950,97190,122130,144010
+17410,"Cleveland, OH",15-2031,Operations Research Analysts,550,15.6,0.527,0.75,86890,5,57770,62560,78640,105500,129900
+17410,"Cleveland, OH",15-2051,Data Scientists,1160,4.6,1.114,0.74,100200,2.1,57130,75060,96470,124370,145510
+18140,"Columbus, OH",13-1111,Management Analysts,8070,2.2,7.435,1.28,91920,1.2,55420,65310,80740,105710,136550
+18140,"Columbus, OH",13-1161,Market Research Analysts and Marketing Specialists,5770,3.7,5.319,0.95,79910,1.3,40730,53350,73570,100340,129220
+18140,"Columbus, OH",15-1211,Computer Systems Analysts,3780,11.5,3.483,1.08,103290,5.7,63200,77360,100700,128490,148650
+18140,"Columbus, OH",15-2031,Operations Research Analysts,700,5.9,0.644,0.92,106020,1.9,60560,78900,109440,128430,132530
+18140,"Columbus, OH",15-2051,Data Scientists,1160,8.9,1.065,0.7,103190,5.5,47230,69950,100480,129550,164260
+19100,"Dallas-Fort Worth-Arlington, TX",13-1111,Management Analysts,17630,5.8,4.403,0.76,110510,2.9,64000,76790,99740,131060,171150
+19100,"Dallas-Fort Worth-Arlington, TX",13-1161,Market Research Analysts and Marketing Specialists,21230,13.8,5.302,0.95,79310,4.5,42850,55910,68000,97800,134740
+19100,"Dallas-Fort Worth-Arlington, TX",15-1211,Computer Systems Analysts,17280,5.8,4.317,1.34,120350,2.4,71780,86060,117040,140190,168380
+19100,"Dallas-Fort Worth-Arlington, TX",15-2031,Operations Research Analysts,5010,7.3,1.251,1.79,111010,2.8,61470,78350,102140,132680,193670
+19100,"Dallas-Fort Worth-Arlington, TX",15-2051,Data Scientists,8630,5.1,2.155,1.42,119130,1.7,64630,84710,120840,140840,172160
+19740,"Denver-Aurora-Centennial, CO",13-1111,Management Analysts,11260,22.7,6.956,1.2,117120,4.3,62230,80660,104660,141230,188980
+19740,"Denver-Aurora-Centennial, CO",13-1161,Market Research Analysts and Marketing Specialists,18890,14.1,11.669,2.09,96410,2.6,51030,67490,80670,121030,164120
+19740,"Denver-Aurora-Centennial, CO",15-1211,Computer Systems Analysts,4510,7,2.788,0.86,125600,1.9,80220,99210,122950,146150,173320
+19740,"Denver-Aurora-Centennial, CO",15-2031,Operations Research Analysts,600,9.1,0.373,0.53,104150,3.7,61840,65200,102710,129150,158580
+19740,"Denver-Aurora-Centennial, CO",15-2051,Data Scientists,4940,8.4,3.051,2.02,115540,3.9,67330,87160,105380,131050,169220
+19820,"Detroit-Warren-Dearborn, MI",13-1111,Management Analysts,6650,6.8,3.481,0.6,104080,2.9,60700,75640,98200,124980,165770
+19820,"Detroit-Warren-Dearborn, MI",13-1161,Market Research Analysts and Marketing Specialists,10970,4.7,5.745,1.03,82160,1.8,42410,53970,75780,102070,130380
+19820,"Detroit-Warren-Dearborn, MI",15-1211,Computer Systems Analysts,8630,3.6,4.522,1.4,105970,1.2,65860,83700,104360,127390,133680
+19820,"Detroit-Warren-Dearborn, MI",15-2031,Operations Research Analysts,600,12.6,0.312,0.45,98750,4.3,63340,73810,89460,113440,148240
+19820,"Detroit-Warren-Dearborn, MI",15-2051,Data Scientists,2810,6.1,1.474,0.97,108050,2.4,59860,78900,103710,131120,163010
+23420,"Fresno, CA",13-1111,Management Analysts,1910,5.9,4.053,0.7,90360,1.7,56700,66880,81040,103250,130220
+23420,"Fresno, CA",13-1161,Market Research Analysts and Marketing Specialists,1100,3.7,2.338,0.42,73820,1.3,40270,50130,64830,88460,120280
+23420,"Fresno, CA",15-1211,Computer Systems Analysts,580,4.1,1.234,0.38,100710,1,64930,79050,100130,120110,131840
+23420,"Fresno, CA",15-2031,Operations Research Analysts,160,17.3,0.348,0.5,91500,2.5,62330,70600,82770,116830,120540
+23420,"Fresno, CA",15-2051,Data Scientists,180,7.5,0.381,0.25,101390,3,53260,66800,89680,127990,161910
+24340,"Grand Rapids-Wyoming-Kentwood, MI",13-1111,Management Analysts,1400,8.3,2.502,0.43,91980,4.8,55770,64880,81070,104230,142950
+24340,"Grand Rapids-Wyoming-Kentwood, MI",13-1161,Market Research Analysts and Marketing Specialists,3090,3.7,5.499,0.98,69320,1.4,38880,48440,63510,82100,104360
+24340,"Grand Rapids-Wyoming-Kentwood, MI",15-1211,Computer Systems Analysts,1290,4.1,2.292,0.71,95170,1.4,61760,75790,94600,113210,126340
+24340,"Grand Rapids-Wyoming-Kentwood, MI",15-2031,Operations Research Analysts,90,12.6,0.156,0.22,89610,7.1,63340,72950,81710,96480,123800
+24340,"Grand Rapids-Wyoming-Kentwood, MI",15-2051,Data Scientists,520,6.9,0.926,0.61,96690,1.9,57440,69630,91590,119410,139750
+25540,"Hartford-West Hartford-East Hartford, CT",13-1111,Management Analysts,4020,9,6.79,1.17,114810,2.7,66490,81230,102940,133360,170660
+25540,"Hartford-West Hartford-East Hartford, CT",13-1161,Market Research Analysts and Marketing Specialists,2720,5.3,4.595,0.82,81360,1.3,45490,57800,75720,99320,127580
+25540,"Hartford-West Hartford-East Hartford, CT",15-1211,Computer Systems Analysts,3110,3.6,5.252,1.63,106710,1.3,72910,88880,105600,125040,136620
+25540,"Hartford-West Hartford-East Hartford, CT",15-2031,Operations Research Analysts,560,12.5,0.95,1.36,96700,2.9,63870,77760,100820,114090,128290
+25540,"Hartford-West Hartford-East Hartford, CT",15-2051,Data Scientists,560,10.3,0.945,0.62,122630,1.8,79770,103790,115700,140740,171340
+26420,"Houston-Pasadena-The Woodlands, TX",13-1111,Management Analysts,8940,14.3,2.754,0.48,109230,3.3,61660,77690,98620,127840,166060
+26420,"Houston-Pasadena-The Woodlands, TX",13-1161,Market Research Analysts and Marketing Specialists,13020,6.1,4.01,0.72,67100,3.1,25290,43530,60900,81170,111120
+26420,"Houston-Pasadena-The Woodlands, TX",15-1211,Computer Systems Analysts,9500,11.1,2.926,0.91,117430,2.5,67710,84980,114260,134870,169810
+26420,"Houston-Pasadena-The Woodlands, TX",15-2031,Operations Research Analysts,2240,13.4,0.691,0.99,106810,5.3,47270,64900,97900,132740,193620
+26420,"Houston-Pasadena-The Woodlands, TX",15-2051,Data Scientists,4900,8.7,1.508,1,111440,1.7,59040,80250,100420,132380,164300
+26900,"Indianapolis-Carmel-Greenwood, IN",13-1111,Management Analysts,5410,7.8,4.934,0.85,103360,4.1,55450,66760,93770,121740,162850
+26900,"Indianapolis-Carmel-Greenwood, IN",13-1161,Market Research Analysts and Marketing Specialists,6370,5.7,5.808,1.04,75140,1.7,42350,51590,65700,90030,121710
+26900,"Indianapolis-Carmel-Greenwood, IN",15-1211,Computer Systems Analysts,5170,5.4,4.709,1.46,105400,4.3,63930,78350,99500,125740,149050
+26900,"Indianapolis-Carmel-Greenwood, IN",15-2031,Operations Research Analysts,820,7.6,0.745,1.07,94540,2,58310,67520,83690,110360,135550
+26900,"Indianapolis-Carmel-Greenwood, IN",15-2051,Data Scientists,1430,9.7,1.306,0.86,95800,5.4,57900,73610,90750,120230,136650
+27260,"Jacksonville, FL",13-1111,Management Analysts,6510,6.9,8.603,1.48,96570,2.3,52960,64590,82220,113730,162260
+27260,"Jacksonville, FL",13-1161,Market Research Analysts and Marketing Specialists,3740,7.9,4.947,0.89,81520,2.7,43460,55340,72650,101140,131520
+27260,"Jacksonville, FL",15-1211,Computer Systems Analysts,3020,3.1,3.995,1.24,104850,1.2,62250,78640,100900,130170,146610
+27260,"Jacksonville, FL",15-2031,Operations Research Analysts,1000,6.9,1.329,1.9,85340,2.6,46320,60190,78310,105180,128940
+27260,"Jacksonville, FL",15-2051,Data Scientists,780,5.6,1.032,0.68,108860,3,59380,72660,102680,131480,162030
+28140,"Kansas City, MO-KS",13-1111,Management Analysts,5070,17.3,4.632,0.8,102210,3.4,58280,74280,97140,122530,143580
+28140,"Kansas City, MO-KS",13-1161,Market Research Analysts and Marketing Specialists,6890,3,6.299,1.13,75740,2.1,40880,51370,65070,93180,126920
+28140,"Kansas City, MO-KS",15-1211,Computer Systems Analysts,4290,6,3.928,1.22,101790,2.9,57710,77270,99860,129390,145720
+28140,"Kansas City, MO-KS",15-2031,Operations Research Analysts,510,36.2,0.467,0.67,90380,4,47590,59270,83320,119640,142060
+28140,"Kansas City, MO-KS",15-2051,Data Scientists,920,12.5,0.841,0.56,99590,4.1,52690,68340,96540,128730,154780
+29820,"Las Vegas-Henderson-North Las Vegas, NV",13-1111,Management Analysts,3690,11.9,3.295,0.57,112350,4.1,59990,76050,99470,164990,164990
+29820,"Las Vegas-Henderson-North Las Vegas, NV",13-1161,Market Research Analysts and Marketing Specialists,4350,6.6,3.882,0.7,73440,4.4,36560,47460,62590,96060,120780
+29820,"Las Vegas-Henderson-North Las Vegas, NV",15-1211,Computer Systems Analysts,1930,12.4,1.723,0.53,98970,3.2,58910,78570,102160,114860,131700
+29820,"Las Vegas-Henderson-North Las Vegas, NV",15-2031,Operations Research Analysts,240,35.8,0.213,0.3,97180,6,62100,76170,82640,123670,146740
+29820,"Las Vegas-Henderson-North Las Vegas, NV",15-2051,Data Scientists,890,8.3,0.792,0.52,98540,2.7,53180,67740,93220,122100,149970
+31080,"Los Angeles-Long Beach-Anaheim, CA",13-1111,Management Analysts,39750,6.9,6.411,1.11,126340,3.8,57500,79750,107470,164440,193720
+31080,"Los Angeles-Long Beach-Anaheim, CA",13-1161,Market Research Analysts and Marketing Specialists,37140,3.5,5.99,1.07,93280,1.8,47190,61840,79620,116890,154320
+31080,"Los Angeles-Long Beach-Anaheim, CA",15-1211,Computer Systems Analysts,15260,4.3,2.461,0.76,124220,0.9,76760,98520,126520,142310,168210
+31080,"Los Angeles-Long Beach-Anaheim, CA",15-2031,Operations Research Analysts,3550,7.4,0.572,0.82,101330,1.6,62090,72790,88150,120180,161650
+31080,"Los Angeles-Long Beach-Anaheim, CA",15-2051,Data Scientists,10030,3.4,1.617,1.07,130550,1.4,66550,82830,124270,163900,198830
+31140,"Louisville/Jefferson County, KY-IN",13-1111,Management Analysts,1960,10.8,2.851,0.49,94850,2.8,59240,71590,88000,114080,130350
+31140,"Louisville/Jefferson County, KY-IN",13-1161,Market Research Analysts and Marketing Specialists,2480,7,3.616,0.65,70770,2.3,41090,50710,62460,83080,103410
+31140,"Louisville/Jefferson County, KY-IN",15-1211,Computer Systems Analysts,1860,15.2,2.707,0.84,95130,6.4,42820,61610,86970,119820,163280
+31140,"Louisville/Jefferson County, KY-IN",15-2031,Operations Research Analysts,390,14.4,0.569,0.81,87430,2,61990,64490,81190,99160,115640
+31140,"Louisville/Jefferson County, KY-IN",15-2051,Data Scientists,760,9.6,1.107,0.73,104840,3.2,58180,70180,96480,129830,162820
+32820,"Memphis, TN-MS-AR",13-1111,Management Analysts,1780,7.3,2.874,0.5,94900,4.4,54040,70470,86940,107240,137260
+32820,"Memphis, TN-MS-AR",13-1161,Market Research Analysts and Marketing Specialists,2000,3.6,3.222,0.58,74510,2.4,41600,51860,65720,89600,118400
+32820,"Memphis, TN-MS-AR",15-1211,Computer Systems Analysts,1490,8,2.397,0.74,100630,2.9,59900,75910,97490,120990,152720
+32820,"Memphis, TN-MS-AR",15-2031,Operations Research Analysts,180,20.9,0.295,0.42,93640,5.1,49330,64660,86100,121270,138490
+32820,"Memphis, TN-MS-AR",15-2051,Data Scientists,250,16.7,0.397,0.26,101870,3.8,51790,77310,101760,129540,151500
+33100,"Miami-Fort Lauderdale-West Palm Beach, FL",13-1111,Management Analysts,21480,16.6,7.719,1.33,107670,8.3,51770,70620,97700,128160,183400
+33100,"Miami-Fort Lauderdale-West Palm Beach, FL",13-1161,Market Research Analysts and Marketing Specialists,14930,6,5.367,0.96,86970,3.6,45910,59140,80160,105140,134990
+33100,"Miami-Fort Lauderdale-West Palm Beach, FL",15-1211,Computer Systems Analysts,7510,4.6,2.699,0.84,114120,3.3,62420,80610,103260,133390,169280
+33100,"Miami-Fort Lauderdale-West Palm Beach, FL",15-2031,Operations Research Analysts,1760,7.7,0.633,0.91,80220,4,45790,50940,75510,97830,128110
+33100,"Miami-Fort Lauderdale-West Palm Beach, FL",15-2051,Data Scientists,2250,9.7,0.807,0.53,119400,4.1,60690,81270,118820,140060,193530
+33340,"Milwaukee-Waukesha, WI",13-1111,Management Analysts,3090,6.6,3.767,0.65,116560,2.6,69320,81990,105180,132290,172120
+33340,"Milwaukee-Waukesha, WI",13-1161,Market Research Analysts and Marketing Specialists,5200,4.1,6.349,1.14,76870,1.5,45490,57460,72430,87320,116150
+33340,"Milwaukee-Waukesha, WI",15-1211,Computer Systems Analysts,2070,10.6,2.529,0.78,105070,1.6,70680,84060,101180,123130,131440
+33340,"Milwaukee-Waukesha, WI",15-2031,Operations Research Analysts,1330,5.3,1.626,2.33,81230,2,51020,63580,76980,94670,121400
+33340,"Milwaukee-Waukesha, WI",15-2051,Data Scientists,1220,5.9,1.494,0.99,110910,2.2,76320,83910,104140,127670,166360
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",13-1111,Management Analysts,18030,3.2,9.334,1.61,113610,4.5,63910,77010,97390,127750,169540
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",13-1161,Market Research Analysts and Marketing Specialists,18960,3.4,9.818,1.76,94290,1.1,49940,64020,85850,126570,144250
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",15-1211,Computer Systems Analysts,8360,2.7,4.33,1.34,111540,0.6,75980,87850,108680,132460,145500
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",15-2031,Operations Research Analysts,1160,7.9,0.599,0.86,98430,1.8,60490,76780,92840,109780,135030
+33460,"Minneapolis-St. Paul-Bloomington, MN-WI",15-2051,Data Scientists,2870,8,1.487,0.98,119860,3.4,60070,89920,119860,144200,171260
+34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",13-1111,Management Analysts,5770,11.8,5.262,0.91,105590,6.4,64290,77160,102080,124090,170490
+34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",13-1161,Market Research Analysts and Marketing Specialists,5290,8.1,4.822,0.86,74890,2.6,43200,54240,66750,87560,127220
+34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",15-1211,Computer Systems Analysts,4550,9.1,4.149,1.28,89360,5.9,59990,59990,81160,106860,131330
+34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",15-2031,Operations Research Analysts,590,17.8,0.542,0.78,77730,7.4,50330,57090,57720,97840,128290
+34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",15-2051,Data Scientists,1490,8.8,1.363,0.9,123580,5.5,67890,86320,127770,138730,190000
+35620,"New York-Newark-Jersey City, NY-NJ",13-1111,Management Analysts,63220,2.8,6.752,1.16,129500,1.9,66770,84660,110950,162220,206590
+35620,"New York-Newark-Jersey City, NY-NJ",13-1161,Market Research Analysts and Marketing Specialists,75190,2.1,8.03,1.44,102680,0.8,58100,72600,97360,128600,164070
+35620,"New York-Newark-Jersey City, NY-NJ",15-1211,Computer Systems Analysts,25320,8,2.704,0.84,127470,4.7,75680,96660,127150,159510,177280
+35620,"New York-Newark-Jersey City, NY-NJ",15-2031,Operations Research Analysts,6350,14.2,0.678,0.97,121230,2.7,62800,79990,118320,144000,180330
+35620,"New York-Newark-Jersey City, NY-NJ",15-2051,Data Scientists,19810,3.8,2.116,1.4,139810,2.4,73920,91990,130710,169420,213130
+36420,"Oklahoma City, OK",13-1111,Management Analysts,2460,9.3,3.672,0.63,94120,3.1,59950,72550,87050,107240,133330
+36420,"Oklahoma City, OK",13-1161,Market Research Analysts and Marketing Specialists,3900,5.9,5.827,1.04,65280,4.6,20800,35600,53310,82430,138750
+36420,"Oklahoma City, OK",15-1211,Computer Systems Analysts,1280,10,1.915,0.59,97920,4.6,59910,73570,91920,123300,147480
+36420,"Oklahoma City, OK",15-2031,Operations Research Analysts,1350,1.2,2.011,2.88,61840,0.9,40360,52030,59970,64130,89200
+36420,"Oklahoma City, OK",15-2051,Data Scientists,840,10.3,1.259,0.83,94210,3.9,54240,67060,85470,115990,146190
+36740,"Orlando-Kissimmee-Sanford, FL",13-1111,Management Analysts,7280,6.3,5.211,0.9,95720,6.1,47710,63390,83130,116600,153760
+36740,"Orlando-Kissimmee-Sanford, FL",13-1161,Market Research Analysts and Marketing Specialists,7410,7.4,5.299,0.95,83440,2.1,40060,54630,75520,101410,136990
+36740,"Orlando-Kissimmee-Sanford, FL",15-1211,Computer Systems Analysts,4650,15,3.328,1.03,103320,2.2,60340,76090,99690,124310,155840
+36740,"Orlando-Kissimmee-Sanford, FL",15-2031,Operations Research Analysts,920,8.3,0.655,0.94,89410,3.7,46490,59820,78430,108270,136510
+36740,"Orlando-Kissimmee-Sanford, FL",15-2051,Data Scientists,1430,12.6,1.024,0.68,115880,3.1,57870,77110,101680,140400,205000
+37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",13-1111,Management Analysts,12810,5.3,4.466,0.77,107330,3.9,50840,76560,101150,125150,159290
+37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",13-1161,Market Research Analysts and Marketing Specialists,17200,7.7,5.997,1.07,84060,3.2,43550,58960,76950,101040,135670
+37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",15-1211,Computer Systems Analysts,8380,4.5,2.92,0.9,107150,1.4,61990,78840,101760,131530,153350
+37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",15-2031,Operations Research Analysts,1650,10,0.575,0.82,100380,2.1,60360,73590,98540,126360,147260
+37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",15-2051,Data Scientists,5640,4.8,1.967,1.3,118310,1,68330,82580,107030,146240,174240
+38060,"Phoenix-Mesa-Chandler, AZ",13-1111,Management Analysts,14540,9.1,6.207,1.07,122710,14.1,50820,66720,90810,125640,176320
+38060,"Phoenix-Mesa-Chandler, AZ",13-1161,Market Research Analysts and Marketing Specialists,14210,4.8,6.065,1.09,78070,2.5,38690,49130,69120,94380,133390
+38060,"Phoenix-Mesa-Chandler, AZ",15-1211,Computer Systems Analysts,8280,8.4,3.533,1.09,106940,4.1,62920,81400,102280,129420,159360
+38060,"Phoenix-Mesa-Chandler, AZ",15-2031,Operations Research Analysts,1860,12.1,0.795,1.14,87170,3.9,52680,65000,84220,101760,128860
+38060,"Phoenix-Mesa-Chandler, AZ",15-2051,Data Scientists,3210,16,1.371,0.91,115910,3,70040,85480,109230,136960,168450
+38300,"Pittsburgh, PA",13-1111,Management Analysts,4380,5.9,3.952,0.68,95580,3.6,59770,67030,89060,110170,134180
+38300,"Pittsburgh, PA",13-1161,Market Research Analysts and Marketing Specialists,5300,4.5,4.781,0.86,70150,2.5,34570,48380,62400,81550,112840
+38300,"Pittsburgh, PA",15-1211,Computer Systems Analysts,3460,4.4,3.118,0.97,97750,1.6,62570,78730,95820,118890,134110
+38300,"Pittsburgh, PA",15-2031,Operations Research Analysts,610,3.5,0.549,0.79,77240,1.2,51340,56930,62490,99720,119510
+38300,"Pittsburgh, PA",15-2051,Data Scientists,1890,8.2,1.708,1.13,102390,1.8,60800,73450,96370,127520,157600
+38900,"Portland-Vancouver-Hillsboro, OR-WA",13-1111,Management Analysts,6260,5.9,5.16,0.89,117090,3.8,73700,83740,105380,128530,163300
+38900,"Portland-Vancouver-Hillsboro, OR-WA",13-1161,Market Research Analysts and Marketing Specialists,9700,6.8,7.988,1.43,96980,2.5,52370,67430,87950,126790,152480
+38900,"Portland-Vancouver-Hillsboro, OR-WA",15-1211,Computer Systems Analysts,3760,8.6,3.101,0.96,125470,2.4,81740,97120,122300,135930,182940
+38900,"Portland-Vancouver-Hillsboro, OR-WA",15-2031,Operations Research Analysts,2080,5.6,1.713,2.45,106390,1.7,68990,79460,100310,127100,157860
+38900,"Portland-Vancouver-Hillsboro, OR-WA",15-2051,Data Scientists,2090,16.2,1.726,1.14,128330,4.4,68870,97690,114390,162220,200310
+39300,"Providence-Warwick, RI-MA",13-1111,Management Analysts,3180,10.1,4.495,0.78,105060,3.6,65680,80990,93320,119650,154250
+39300,"Providence-Warwick, RI-MA",13-1161,Market Research Analysts and Marketing Specialists,4490,5.9,6.354,1.14,81300,2.7,38490,58610,77630,101670,126840
+39300,"Providence-Warwick, RI-MA",15-1211,Computer Systems Analysts,1830,12.4,2.597,0.8,119490,1.8,74390,91580,109950,135920,168770
+39300,"Providence-Warwick, RI-MA",15-2031,Operations Research Analysts,340,17.8,0.481,0.69,102750,17.3,59500,59920,80760,127620,199990
+39300,"Providence-Warwick, RI-MA",15-2051,Data Scientists,1200,13.2,1.699,1.12,120270,3.8,69990,88100,116890,143900,181460
+39580,"Raleigh-Cary, NC",13-1111,Management Analysts,4750,10.7,6.561,1.13,101150,6,50390,70590,84120,128660,169410
+39580,"Raleigh-Cary, NC",13-1161,Market Research Analysts and Marketing Specialists,6780,5.1,9.365,1.68,88520,3,48610,58090,79600,106070,142840
+39580,"Raleigh-Cary, NC",15-1211,Computer Systems Analysts,4780,16.5,6.605,2.05,109740,4.9,70630,84750,105610,130460,158390
+39580,"Raleigh-Cary, NC",15-2031,Operations Research Analysts,250,9.5,0.345,0.49,91750,2.3,57230,68530,81240,111950,132670
+39580,"Raleigh-Cary, NC",15-2051,Data Scientists,1940,11.2,2.677,1.77,112710,5.1,52640,76450,102690,137830,174770
+40060,"Richmond, VA",13-1111,Management Analysts,6370,3.1,9.75,1.68,100940,3.5,60170,73480,93950,122430,160320
+40060,"Richmond, VA",13-1161,Market Research Analysts and Marketing Specialists,4100,7.3,6.277,1.12,95450,3.8,45140,59140,81240,129640,162550
+40060,"Richmond, VA",15-1211,Computer Systems Analysts,2710,4.1,4.144,1.28,106650,1.4,68670,81270,102020,127060,159630
+40060,"Richmond, VA",15-2031,Operations Research Analysts,1070,2.3,1.637,2.34,100960,0.9,52220,61510,106420,127870,157270
+40060,"Richmond, VA",15-2051,Data Scientists,880,5.8,1.35,0.89,127090,1.6,70870,96060,117020,153730,206540
+40140,"Riverside-San Bernardino-Ontario, CA",13-1111,Management Analysts,5800,8.6,3.42,0.59,102230,2.8,57050,71010,92680,110670,154770
+40140,"Riverside-San Bernardino-Ontario, CA",13-1161,Market Research Analysts and Marketing Specialists,4980,4.6,2.935,0.53,85640,2.3,43150,52300,71690,103820,153690
+40140,"Riverside-San Bernardino-Ontario, CA",15-1211,Computer Systems Analysts,2210,7.2,1.306,0.4,116200,0.9,76820,94000,109880,131340,158820
+40140,"Riverside-San Bernardino-Ontario, CA",15-2031,Operations Research Analysts,410,12.6,0.239,0.34,93050,3.2,51430,67380,85270,110630,135200
+40140,"Riverside-San Bernardino-Ontario, CA",15-2051,Data Scientists,840,5.1,0.495,0.33,119020,1.7,56070,76340,105590,153610,174150
+40900,"Sacramento-Roseville-Folsom, CA",13-1111,Management Analysts,25050,1.5,23.491,4.05,86510,0.9,59530,68200,82180,91370,112300
+40900,"Sacramento-Roseville-Folsom, CA",13-1161,Market Research Analysts and Marketing Specialists,3680,3.6,3.454,0.62,89290,1.1,45790,60280,79440,106490,143580
+40900,"Sacramento-Roseville-Folsom, CA",15-1211,Computer Systems Analysts,2930,7.8,2.751,0.85,119550,1.2,79130,98370,122310,133330,162450
+40900,"Sacramento-Roseville-Folsom, CA",15-2031,Operations Research Analysts,510,5.4,0.482,0.69,96590,1.3,64210,76190,91180,108650,135810
+40900,"Sacramento-Roseville-Folsom, CA",15-2051,Data Scientists,2510,6.1,2.352,1.55,108580,3.2,73450,82890,98460,118810,157960
+41180,"St. Louis, MO-IL",13-1111,Management Analysts,6250,4.7,4.665,0.8,120680,4.4,62240,78690,102540,133760,166280
+41180,"St. Louis, MO-IL",13-1161,Market Research Analysts and Marketing Specialists,6730,6.2,5.021,0.9,77790,2.6,41700,51860,67210,93230,130530
+41180,"St. Louis, MO-IL",15-1211,Computer Systems Analysts,3960,8.5,2.954,0.91,97540,3.4,45360,65210,98330,127080,146670
+41180,"St. Louis, MO-IL",15-2031,Operations Research Analysts,1560,4.9,1.165,1.67,67780,1.6,46340,46570,52370,72630,123530
+41180,"St. Louis, MO-IL",15-2051,Data Scientists,2660,16,1.988,1.31,98640,4.7,56330,61910,90330,129300,159830
+41620,"Salt Lake City-Murray, UT",13-1111,Management Analysts,4330,13.5,5.304,0.91,155530,21.7,19190,56690,82970,132600,NA
+41620,"Salt Lake City-Murray, UT",13-1161,Market Research Analysts and Marketing Specialists,7480,5.4,9.154,1.64,76000,2.9,37640,48720,71080,94450,129200
+41620,"Salt Lake City-Murray, UT",15-1211,Computer Systems Analysts,1940,4.9,2.37,0.73,94660,1.3,59970,77900,91160,108330,129180
+41620,"Salt Lake City-Murray, UT",15-2031,Operations Research Analysts,740,5.9,0.903,1.29,85820,2.8,50970,64680,82230,100260,123150
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,NA,NA,NA,NA,124870,4.4,59990,84700,122370,173370,173370
+41700,"San Antonio-New Braunfels, TX",13-1111,Management Analysts,4900,4.9,4.395,0.76,101080,4.6,60820,68910,92620,115360,136350
+41700,"San Antonio-New Braunfels, TX",13-1161,Market Research Analysts and Marketing Specialists,4470,13,4.012,0.72,71670,3.7,36230,47330,64130,84600,122780
+41700,"San Antonio-New Braunfels, TX",15-1211,Computer Systems Analysts,2970,4,2.662,0.82,107180,2.5,63120,79910,100150,129240,153580
+41700,"San Antonio-New Braunfels, TX",15-2031,Operations Research Analysts,1220,23.6,1.098,1.57,83690,10,56090,56090,69990,104640,129230
+41700,"San Antonio-New Braunfels, TX",15-2051,Data Scientists,1440,6.2,1.289,0.85,113290,1.7,62980,81080,107850,134440,164900
+41740,"San Diego-Chula Vista-Carlsbad, CA",13-1111,Management Analysts,9040,8.8,5.895,1.02,118040,3.1,66180,81760,102340,133240,177110
+41740,"San Diego-Chula Vista-Carlsbad, CA",13-1161,Market Research Analysts and Marketing Specialists,7730,8.9,5.039,0.9,94230,3.9,45810,60740,79460,112150,154430
+41740,"San Diego-Chula Vista-Carlsbad, CA",15-1211,Computer Systems Analysts,4790,5.8,3.121,0.97,120230,1.3,74430,97050,113190,137000,168420
+41740,"San Diego-Chula Vista-Carlsbad, CA",15-2031,Operations Research Analysts,1270,7.7,0.827,1.18,102230,1.7,64530,75170,90490,123210,160020
+41740,"San Diego-Chula Vista-Carlsbad, CA",15-2051,Data Scientists,2550,4.3,1.661,1.1,131190,1.5,69920,82590,127200,163600,205700
+41860,"San Francisco-Oakland-Fremont, CA",13-1111,Management Analysts,24790,2.9,10.306,1.78,141310,1.6,68200,91950,128120,167410,216710
+41860,"San Francisco-Oakland-Fremont, CA",13-1161,Market Research Analysts and Marketing Specialists,23560,2.6,9.794,1.75,129130,1.6,58940,79900,124840,170580,208070
+41860,"San Francisco-Oakland-Fremont, CA",15-1211,Computer Systems Analysts,10950,7.7,4.55,1.41,149600,2.1,91620,116200,145440,172390,209390
+41860,"San Francisco-Oakland-Fremont, CA",15-2031,Operations Research Analysts,2350,6.8,0.975,1.4,124750,1.8,74860,83320,110000,154140,199440
+41860,"San Francisco-Oakland-Fremont, CA",15-2051,Data Scientists,9350,4.5,3.888,2.57,164690,2,91410,128100,166300,201280,227300
+41940,"San Jose-Sunnyvale-Santa Clara, CA",13-1111,Management Analysts,9940,4.8,8.762,1.51,163740,3.5,86920,107670,141150,179840,NA
+41940,"San Jose-Sunnyvale-Santa Clara, CA",13-1161,Market Research Analysts and Marketing Specialists,12240,4.1,10.783,1.93,146850,4.5,50660,82760,139140,201980,221110
+41940,"San Jose-Sunnyvale-Santa Clara, CA",15-1211,Computer Systems Analysts,8510,5,7.5,2.32,161480,1.7,84700,123850,160800,194700,NA
+41940,"San Jose-Sunnyvale-Santa Clara, CA",15-2031,Operations Research Analysts,1060,8,0.932,1.33,125900,1.9,78250,92600,112550,157560,196770
+41940,"San Jose-Sunnyvale-Santa Clara, CA",15-2051,Data Scientists,6570,3,5.787,3.82,225590,1.2,107470,146970,173160,217920,NA
+42660,"Seattle-Tacoma-Bellevue, WA",13-1111,Management Analysts,17770,7,8.533,1.47,133240,2.2,79670,100870,129900,164940,204820
+42660,"Seattle-Tacoma-Bellevue, WA",13-1161,Market Research Analysts and Marketing Specialists,19720,3.8,9.467,1.7,112920,1.3,59520,78530,102390,137320,172980
+42660,"Seattle-Tacoma-Bellevue, WA",15-1211,Computer Systems Analysts,13940,8.7,6.695,2.07,138380,2.9,81980,104280,132580,162680,204170
+42660,"Seattle-Tacoma-Bellevue, WA",15-2031,Operations Research Analysts,1990,10.1,0.954,1.36,111030,5,66100,78090,107360,137310,166690
+42660,"Seattle-Tacoma-Bellevue, WA",15-2051,Data Scientists,6100,13.7,2.928,1.93,163640,5.4,93790,104400,157290,182170,226830
+45300,"Tampa-St. Petersburg-Clearwater, FL",13-1111,Management Analysts,10520,10,7.294,1.26,98670,5.8,53240,65480,92250,124150,153620
+45300,"Tampa-St. Petersburg-Clearwater, FL",13-1161,Market Research Analysts and Marketing Specialists,8740,4.9,6.059,1.08,80410,2.4,41590,57370,77290,95960,131020
+45300,"Tampa-St. Petersburg-Clearwater, FL",15-1211,Computer Systems Analysts,7350,5.9,5.099,1.58,111270,1.1,64480,82180,102120,130480,157170
+45300,"Tampa-St. Petersburg-Clearwater, FL",15-2031,Operations Research Analysts,1570,5.7,1.086,1.55,86900,1.7,50160,62340,81550,101770,126760
+45300,"Tampa-St. Petersburg-Clearwater, FL",15-2051,Data Scientists,1640,7.3,1.14,0.75,117400,2.1,59410,82960,112310,132290,162980
+47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",13-1111,Management Analysts,7330,4.8,9.71,1.67,105100,4.2,60800,75680,98690,122430,153530
+47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",13-1161,Market Research Analysts and Marketing Specialists,3120,7.4,4.127,0.74,75750,2.4,37960,49290,64940,90670,126920
+47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",15-1211,Computer Systems Analysts,2490,9.5,3.301,1.02,106060,3.8,66400,80220,100770,124650,159240
+47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",15-2031,Operations Research Analysts,520,13.7,0.685,0.98,110080,3.4,62930,77010,109860,136270,161080
+47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",15-2051,Data Scientists,610,8.9,0.802,0.53,111010,2.8,63300,79970,106850,129350,165500
+47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",13-1111,Management Analysts,68900,3.1,22.092,3.81,131060,21.5,77930,99100,125820,149500,177650
+47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",13-1161,Market Research Analysts and Marketing Specialists,20140,3.7,6.457,1.16,97910,1.7,50780,64990,84640,121100,160330
+47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",15-1211,Computer Systems Analysts,17720,5.4,5.683,1.76,129700,2.2,78540,96400,126170,162040,196900
+47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",15-2031,Operations Research Analysts,7610,6.9,2.439,3.49,125490,2.2,65110,85030,124090,162610,191880
+47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",15-2051,Data Scientists,8530,5.6,2.735,1.81,143670,2.2,84780,100110,135190,182240,208600

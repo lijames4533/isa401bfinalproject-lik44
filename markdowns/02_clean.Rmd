@@ -1,3 +1,4 @@
+
 ---
 title: "02 Clean and Transform"
 output:
@@ -10,14 +11,1870 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
+## Overview of Data Cleaning and Standardization
+
+Following the successful acquisition of five data sources, I wanted to establish a consistent foundation for integrating the individual datasets.
+
+Since each data source provided information in a slightly different format, additional cleaning and standardization were necessary before the datasets could be accurately integrated.
+
+The cleaning process primarily focused on geographic and occupational classifications, variable standardization, data type conversions, missing values, duplicate records, and the selection of information relevant to the research question.
+
+Throughout this process, I retained the original source files in the raw data directory and saved the cleaned datasets separately in the processed data directory.
+
+
 ## Read the raw data
 
-Read from `../data/raw/`.
+I imported the previously acquired datasets from the raw data directory rather than repeatedly retrieving the information from the original providers.
+
+This allowed me to maintain consistency with the original data acquisition process and preserve the acquired information for reproducibility.
+
+```{r cleaning-packages}
+library(tidyverse)
+library(readxl)
+```
+
+Each dataset was imported and inspected individually throughout the following cleaning sections.
+
 
 ## Clean each source
 
-Types, formats, missing values, duplicates.
+### Source 2: U.S. Census American Community Survey (ACS)
+
+#### Purpose of Cleaning
+
+I decided to begin the data cleaning process with the Census dataset because the population estimates would determine the metropolitan areas included throughout the project.
+
+For the purpose of this analysis, I selected the 50 largest metropolitan statistical areas in the United States based on their 2024 population estimates.
+
+Given my personal interest in the economic and career opportunities available throughout Ohio, I also wanted to ensure that Cleveland, Cincinnati, and Columbus were represented in the final geographic selection.
+
+
+#### Import the Raw Data
+
+```{r acs-clean-import}
+acs_raw <- read_csv(
+  "../data/raw/acs_2024_cbsa.csv",
+  col_types = cols(.default = col_character())
+)
+
+dim(acs_raw)
+names(acs_raw)
+head(acs_raw)
+```
+
+The original Census dataset contained 535 observations and 14 variables, including both metropolitan and micropolitan statistical areas.
+
+
+#### Variable Standardization
+
+The original Census dataset utilized standardized variable identifiers that were not particularly intuitive for interpretation and visualization.
+
+Therefore, I renamed the variables to provide more meaningful descriptions of the information represented.
+
+```{r acs-clean-standardization}
+acs_clean <- acs_raw |>
+  rename(
+    cbsa = `metropolitan statistical area/micropolitan statistical area`,
+    metro_name = NAME,
+    population = B01003_001E,
+    median_household_income = B19013_001E,
+    household_income_moe = B19013_001M,
+    median_gross_rent = B25064_001E,
+    gross_rent_moe = B25064_001M,
+    median_home_value = B25077_001E,
+    home_value_moe = B25077_001M,
+    median_rent_burden_pct = B25071_001E,
+    rent_burden_moe = B25071_001M,
+    total_workers = B08301_001E,
+    public_transit_workers = B08301_010E,
+    work_from_home_workers = B08301_021E
+  ) |>
+  mutate(
+    across(
+      -c(cbsa, metro_name),
+      as.numeric
+    )
+  )
+
+str(acs_clean)
+```
+
+I retained the geographic identifiers and metropolitan names as character values while converting the quantitative variables into numeric values.
+
+
+#### Missing and Invalid Values
+
+```{r acs-clean-missing}
+# Investigate missing values
+colSums(is.na(acs_clean))
+
+# Investigate negative numerical values
+acs_clean |>
+  summarise(
+    across(
+      where(is.numeric),
+      ~ sum(.x < 0, na.rm = TRUE)
+    )
+  )
+
+# Standardize negative reporting values as missing
+acs_clean <- acs_clean |>
+  mutate(
+    across(
+      where(is.numeric),
+      ~ ifelse(.x < 0, NA_real_, .x)
+    )
+  )
+```
+
+The Census Bureau may utilize negative numerical values as special reporting codes for unavailable estimates.
+
+Since negative values were not meaningful for the quantitative measures selected for this project, I standardized them as missing values rather than treating them as actual statistical observations.
+
+
+#### Geographic Selection and Population Ranking
+
+To maintain a consistent geographic scope, I excluded micropolitan areas and geographic areas in Puerto Rico.
+
+I also removed the additional Metro Area suffix from the geographic names to support the subsequent data integration process.
+
+```{r acs-clean-geography}
+acs_metro <- acs_clean |>
+  filter(
+    grepl(" Metro Area$", metro_name),
+    !grepl(", PR Metro Area$", metro_name),
+    !is.na(population),
+    population > 0
+  ) |>
+  mutate(
+    metro_name = sub(" Metro Area$", "", metro_name)
+  )
+
+acs_ranked <- acs_metro |>
+  arrange(desc(population), cbsa) |>
+  mutate(
+    population_rank = row_number()
+  )
+
+dim(acs_metro)
+
+acs_ranked |>
+  select(
+    population_rank,
+    cbsa,
+    metro_name,
+    population
+  ) |>
+  head(50) |>
+  print(n = 50, width = Inf)
+```
+
+The remaining metropolitan areas were ranked from largest to smallest according to their 2024 population estimates.
+
+
+#### Selection of the 50 Largest Metropolitan Areas
+
+Given my personal interest in the career and economic opportunities available throughout Ohio, I initially wanted to guarantee the inclusion of Cleveland, Cincinnati, and Columbus.
+
+```{r acs-clean-selection}
+ohio_priority <- c(
+  "17410",
+  "17140",
+  "18140"
+)
+
+# Investigate the population rankings of the three Ohio MSAs
+acs_ranked |>
+  filter(cbsa %in% ohio_priority) |>
+  select(
+    population_rank,
+    cbsa,
+    metro_name,
+    population
+  )
+
+# Select the 50 largest metropolitan areas
+acs_top50 <- acs_ranked |>
+  slice_head(n = 50)
+
+# Verify the final geographic selection
+nrow(acs_top50)
+
+n_distinct(acs_top50$cbsa)
+
+all(ohio_priority %in% acs_top50$cbsa)
+
+stopifnot(
+  nrow(acs_top50) == 50,
+  n_distinct(acs_top50$cbsa) == 50,
+  all(ohio_priority %in% acs_top50$cbsa)
+)
+```
+
+Upon examining the population rankings, I discovered that all three metropolitan areas were already among the 50 largest metropolitan areas in the United States.
+
+Therefore, no additional adjustments to the original population-based selection were necessary.
+
+
+#### Transportation Variables
+
+While the original Census dataset provided the number of individuals utilizing public transportation or working from home, metropolitan areas varied considerably in population size.
+
+To develop a more meaningful comparison, I calculated the percentage of workers utilizing public transportation and the percentage of workers working from home.
+
+```{r acs-clean-transportation}
+acs_top50 <- acs_top50 |>
+  mutate(
+    public_transit_pct = ifelse(
+      total_workers > 0,
+      public_transit_workers / total_workers * 100,
+      NA_real_
+    ),
+    work_from_home_pct = ifelse(
+      total_workers > 0,
+      work_from_home_workers / total_workers * 100,
+      NA_real_
+    )
+  )
+```
+
+These percentages represent workers' reported means of transportation to work rather than the availability of remote employment opportunities.
+
+
+#### Final Data Inspection
+
+```{r acs-clean-inspection}
+dim(acs_top50)
+names(acs_top50)
+head(acs_top50)
+
+colSums(is.na(acs_top50))
+```
+
+Although I identified missing transportation estimates during the initial data acquisition process, I was pleased to discover that none of these missing values remained after narrowing the dataset to the 50 largest metropolitan areas.
+
+The cleaned Census dataset contained 50 observations and 17 variables, with no missing values.
+
+Therefore, no additional missing-value treatment or imputation was necessary within the selected sample.
+
+
+#### Metropolitan Reference Table
+
+To maintain a consistent geographic foundation throughout the remaining datasets, I created a separate metropolitan reference table containing the selected CBSA identifiers, metropolitan names, population estimates, and population rankings.
+
+```{r acs-clean-reference}
+metro_reference <- acs_top50 |>
+  select(
+    cbsa,
+    metro_name,
+    population,
+    population_rank
+  )
+
+dim(metro_reference)
+
+print(metro_reference, n = 50, width = Inf)
+```
+
+The metropolitan reference table serves as the geographic foundation for the remaining data sources and ensures that the same 50 metropolitan areas are consistently represented throughout the project.
+
+
+### Source 1: BLS Occupational Employment and Wage Statistics (OEWS)
+
+#### Purpose of Cleaning
+
+Following the establishment of the 50 metropolitan areas, I proceeded with cleaning the Occupational Employment and Wage Statistics dataset.
+
+Since this dataset serves as the primary foundation for evaluating occupational employment and compensation, I wanted to ensure that the selected occupational estimates were consistent with the geographic scope established through the Census dataset.
+
+The cleaning process primarily focused on geographic and occupational selection, variable standardization, special reporting values, and the verification of occupational coverage across the selected metropolitan areas.
+
+
+#### Import the Raw Data
+
+```{r bls-import}
+bls_raw <- read_excel(
+  "../data/raw/oesm24ma/MSA_M2024_dl.xlsx",
+  col_types = "text"
+)
+
+bls_file_descriptions <- read_excel(
+  "../data/raw/oesm24ma/file_descriptions.xlsx",
+  col_types = "text"
+)
+
+dim(bls_raw)
+names(bls_raw)
+head(bls_raw)
+
+head(bls_file_descriptions)
+```
+
+The original metropolitan workbook contained 150,176 observations and 32 variables.
+
+Similar to the Census dataset, I initially retained all variables as character values to preserve geographic identifiers, occupational codes, and special reporting symbols.
+
+I also reviewed the accompanying BLS documentation workbook to confirm that the selected workbook contained the May 2024 metropolitan occupational employment and wage estimates.
+
+
+#### Occupational Selection
+
+For the purpose of maintaining relevance to the business analytics profession, I selected the following five occupational classifications:
+
+- Data Scientists (15-2051)
+- Operations Research Analysts (15-2031)
+- Management Analysts (13-1111)
+- Market Research Analysts and Marketing Specialists (13-1161)
+- Computer Systems Analysts (15-1211)
+
+```{r bls-occupation-selection}
+target_soc <- c(
+  "15-2051",
+  "15-2031",
+  "13-1111",
+  "13-1161",
+  "15-1211"
+)
+```
+
+While Business Intelligence Analysts is particularly relevant to the research question, its more detailed O*NET occupational classification, 15-2051.01, belongs to the broader BLS occupational classification 15-2051.
+
+Therefore, I did not create a separate BLS occupational record for Business Intelligence Analysts, as doing so would duplicate the associated employment and wage estimates.
+
+
+#### Geographic and Reporting Classification Selection
+
+Before filtering the dataset, I investigated the geographic, industry, ownership, and occupational reporting classifications available within the original workbook.
+
+```{r bls-classification-inspection}
+bls_observed_classifications <- tibble(
+  field = c(
+    "AREA_TYPE",
+    "NAICS",
+    "OWN_CODE",
+    "O_GROUP"
+  ),
+  observed_values = c(
+    paste(sort(unique(bls_raw$AREA_TYPE)), collapse = ", "),
+    paste(sort(unique(bls_raw$NAICS)), collapse = ", "),
+    paste(sort(unique(bls_raw$OWN_CODE)), collapse = ", "),
+    paste(sort(unique(bls_raw$O_GROUP)), collapse = ", ")
+  )
+)
+
+bls_observed_classifications
+```
+
+I subsequently selected metropolitan statistical areas, cross-industry estimates, combined ownership categories, and detailed occupational classifications.
+
+The metropolitan reference table was utilized to maintain consistency with the previously cleaned Census dataset.
+
+```{r bls-filter}
+bls_scope <- bls_raw |>
+  filter(
+    AREA_TYPE == "4",
+    NAICS == "000000",
+    OWN_CODE == "1235",
+    O_GROUP == "detailed",
+    AREA %in% metro_reference$cbsa,
+    OCC_CODE %in% target_soc
+  )
+
+dim(bls_scope)
+
+selected_occupations <- bls_scope |>
+  distinct(
+    soc_code = OCC_CODE,
+    occupation = OCC_TITLE
+  ) |>
+  arrange(soc_code)
+
+selected_occupations
+```
+
+After applying the geographic and occupational filters, the resulting dataset contained 250 observations.
+
+This was consistent with the anticipated combination of 50 metropolitan areas and five occupational classifications.
+
+
+#### Investigate Special Reporting Values
+
+During the cleaning process, I identified special reporting symbols within some of the quantitative estimate fields.
+
+Rather than treating these symbols as actual numerical values, I created a separate reporting flag table to preserve the original information.
+
+```{r bls-reporting-flags}
+numeric_raw_columns <- c(
+  "TOT_EMP",
+  "EMP_PRSE",
+  "JOBS_1000",
+  "LOC_QUOTIENT",
+  "A_MEAN",
+  "MEAN_PRSE",
+  "A_PCT10",
+  "A_PCT25",
+  "A_MEDIAN",
+  "A_PCT75",
+  "A_PCT90"
+)
+
+oews_reporting_flags <- bls_scope |>
+  select(
+    cbsa = AREA,
+    oews_metro_name = AREA_TITLE,
+    soc_code = OCC_CODE,
+    occupation = OCC_TITLE,
+    all_of(numeric_raw_columns)
+  ) |>
+  pivot_longer(
+    cols = all_of(numeric_raw_columns),
+    names_to = "variable",
+    values_to = "original_value"
+  ) |>
+  mutate(
+    original_value = str_trim(original_value)
+  ) |>
+  filter(
+    !is.na(original_value),
+    is.na(suppressWarnings(as.numeric(original_value)))
+  )
+
+oews_flag_counts <- oews_reporting_flags |>
+  count(variable, original_value, sort = TRUE)
+
+oews_flag_counts
+
+print(oews_reporting_flags, n = Inf, width = Inf)
+```
+
+The BLS dataset utilizes special reporting symbols to communicate limitations associated with certain statistical estimates, including unavailable and threshold-limited values.
+
+I retained these original symbols in a separate reporting flag dataset to ensure that the information was not lost during numeric conversion.
+
+The initial investigation identified 15 flagged estimate cells within the selected dataset.
+
+
+#### Variable Selection and Standardization
+
+Since the original dataset contained 32 variables, I selected the variables that were particularly relevant to the employment and financial dimensions of the research question.
+
+I also renamed the variables to maintain consistency with the Census dataset and make the information easier to interpret throughout the subsequent analysis.
+
+```{r bls-standardize}
+oews_clean <- bls_scope |>
+  select(
+    cbsa = AREA,
+    oews_metro_name = AREA_TITLE,
+    soc_code = OCC_CODE,
+    occupation = OCC_TITLE,
+    employment = TOT_EMP,
+    employment_rse_pct = EMP_PRSE,
+    jobs_per_1000 = JOBS_1000,
+    location_quotient = LOC_QUOTIENT,
+    annual_mean_wage = A_MEAN,
+    mean_wage_rse_pct = MEAN_PRSE,
+    annual_wage_p10 = A_PCT10,
+    annual_wage_p25 = A_PCT25,
+    annual_median_wage = A_MEDIAN,
+    annual_wage_p75 = A_PCT75,
+    annual_wage_p90 = A_PCT90
+  ) |>
+  mutate(
+    across(
+      c(
+        employment,
+        employment_rse_pct,
+        jobs_per_1000,
+        location_quotient,
+        annual_mean_wage,
+        mean_wage_rse_pct,
+        annual_wage_p10,
+        annual_wage_p25,
+        annual_median_wage,
+        annual_wage_p75,
+        annual_wage_p90
+      ),
+      ~ suppressWarnings(as.numeric(str_trim(.x)))
+    )
+  )
+
+str(oews_clean)
+
+head(oews_clean)
+```
+
+I converted the quantitative variables into numeric values while retaining geographic and occupational identifiers as character values.
+
+Special reporting symbols that could not be represented as exact numerical estimates were converted into missing values. I did not replace these values with zero or utilize statistical imputation.
+
+The original reporting symbols were preserved in the separate reporting flag table.
+
+
+#### Employment and Wage Considerations
+
+In addition to mean and median annual wage estimates, I retained several wage percentiles to develop a more comprehensive understanding of the compensation distributions associated with the selected occupations.
+
+While the lower wage percentiles may provide valuable context for graduating college students, these estimates do not necessarily represent actual starting salaries.
+
+I also retained occupational employment, jobs per 1,000 jobs, and location quotient to evaluate the size and relative concentration of the selected occupations across metropolitan areas.
+
+The employment estimates represent existing occupational employment rather than current job openings.
+
+Location quotient measures the relative concentration of an occupation within a metropolitan area compared with its national concentration.
+
+
+#### Investigate Duplicate Records
+
+To ensure that each observation represented a unique combination of a metropolitan area and an occupational classification, I investigated potential duplicate records.
+
+```{r bls-duplicate-check}
+oews_duplicate_pairs <- bls_scope |>
+  count(AREA, OCC_CODE) |>
+  filter(n > 1)
+
+oews_duplicate_pairs
+
+stopifnot(nrow(oews_duplicate_pairs) == 0)
+```
+
+No duplicate metropolitan and occupational combinations were identified within the selected dataset.
+
+
+#### Investigate Occupational and Metropolitan Coverage
+
+Given the selection of 50 metropolitan areas and five occupational classifications, I anticipated a total of 250 unique metropolitan and occupational combinations.
+
+To verify the completeness of these combinations, I created a reference table containing all expected combinations and compared it with the actual observations available within the BLS dataset.
+
+```{r bls-coverage-check}
+expected_combinations <- expand_grid(
+  cbsa = metro_reference$cbsa,
+  soc_code = target_soc
+)
+
+observed_combinations <- oews_clean |>
+  select(cbsa, soc_code) |>
+  distinct()
+
+oews_missing_combinations <- expected_combinations |>
+  anti_join(
+    observed_combinations,
+    by = c("cbsa", "soc_code")
+  )
+
+oews_missing_combinations
+
+# Examine coverage across occupational classifications
+oews_coverage_by_soc <- oews_clean |>
+  count(soc_code)
+
+oews_coverage_by_soc
+
+# Examine coverage across metropolitan areas
+oews_coverage_by_metro <- oews_clean |>
+  count(cbsa)
+
+print(oews_coverage_by_metro, n = 50)
+
+n_distinct(oews_clean$cbsa)
+n_distinct(oews_clean$soc_code)
+dim(oews_clean)
+```
+
+I was pleased to discover that all 250 anticipated metropolitan and occupational combinations were represented within the selected BLS dataset.
+
+The cleaned dataset contained 50 unique metropolitan areas and five unique occupational classifications, with no missing combinations.
+
+However, the presence of all 250 combinations did not necessarily indicate that every individual statistical estimate was available.
+
+
+#### Investigate Missing Values
+
+```{r bls-missing-values}
+oews_missing_counts <- tibble(
+  variable = names(oews_clean),
+  missing_n = colSums(is.na(oews_clean))
+)
+
+oews_missing_counts
+
+oews_flag_counts
+```
+
+Following the numeric conversion process, I identified 15 missing estimate cells within the cleaned dataset.
+
+Ten quantitative variables each contained one missing value, while the 90th-percentile annual wage variable contained five missing values.
+
+No missing values were identified within the geographic identifiers, occupational identifiers, or descriptive text fields.
+
+Since these missing values originated from limitations associated with the published statistical estimates, I retained them as missing values rather than introducing additional assumptions through imputation.
+
+
+#### Preliminary Investigation of Ohio Metropolitan Areas
+
+Given my personal interest in the economic and career opportunities available throughout Ohio, I conducted a preliminary investigation of employment, median annual wages, and occupational concentration within Cleveland, Cincinnati, and Columbus.
+
+```{r bls-ohio-check}
+ohio_preliminary <- oews_clean |>
+  filter(cbsa %in% ohio_priority) |>
+  select(
+    cbsa,
+    oews_metro_name,
+    soc_code,
+    occupation,
+    employment,
+    annual_median_wage,
+    location_quotient
+  ) |>
+  arrange(cbsa, soc_code)
+
+print(ohio_preliminary, n = Inf, width = Inf)
+```
+
+
+#### Final Inspection of the Cleaned BLS Dataset
+
+```{r bls-final-inspection}
+dim(oews_clean)
+names(oews_clean)
+head(oews_clean)
+
+summary(oews_clean)
+
+stopifnot(
+  nrow(oews_clean) == 250,
+  n_distinct(oews_clean$cbsa) == 50,
+  n_distinct(oews_clean$soc_code) == 5,
+  nrow(oews_duplicate_pairs) == 0,
+  nrow(oews_missing_combinations) == 0
+)
+```
+
+Following the cleaning and standardization process, the original BLS dataset was reduced from 150,176 observations and 32 variables to 250 observations and 15 variables.
+
+The resulting dataset retained all five occupational classifications across the 50 selected metropolitan areas and established the occupational foundation for the subsequent data integration process.
+
+
+### Source 3: BEA Regional Price Parities (RPP)
+
+#### Purpose of Cleaning
+
+Following the cleaning of the Census and BLS occupational datasets, I proceeded with cleaning the Regional Price Parities dataset.
+
+Since one of the primary objectives of this project was to investigate career opportunities beyond nominal wages, I wanted to account for regional differences in the cost of living across the selected metropolitan areas.
+
+The cleaning process primarily focused on removing unnecessary metadata, selecting the 2024 price estimates, standardizing the price categories, and restructuring the dataset in preparation for data integration.
+
+
+#### Import the Raw Data
+
+```{r bea-clean-import}
+bea_raw <- read_csv(
+  "../data/raw/bea_marpp/MARPP_MSA_2008_2024.csv",
+  col_types = cols(.default = col_character())
+)
+
+dim(bea_raw)
+names(bea_raw)
+head(bea_raw)
+```
+
+The original BEA dataset contained 1,949 observations and 25 variables, including annual regional price estimates from 2008 through 2024.
+
+
+#### Remove Metadata Rows
+
+During the initial acquisition process, I discovered that the final four rows contained publication notes and supporting information rather than actual statistical observations.
+
+```{r bea-clean-metadata}
+problems(bea_raw)
+
+tail(bea_raw, 10)
+
+table(bea_raw$TableName, useNA = "ifany")
+
+# Retain the statistical observations
+bea_clean <- bea_raw |>
+  filter(TableName == "MARPP")
+
+dim(bea_clean)
+```
+
+After removing the four metadata rows, the dataset contained 1,945 statistical observations.
+
+Rather than manually deleting the final four rows, I utilized the TableName variable to identify and retain the relevant statistical observations.
+
+
+#### Investigate Regional Price Categories
+
+```{r bea-clean-categories}
+bea_clean |>
+  distinct(
+    LineCode,
+    Description,
+    Unit
+  ) |>
+  arrange(LineCode)
+```
+
+The original dataset provided five categories of Regional Price Parities:
+
+- All items
+- Goods
+- Housing services
+- Utilities
+- Other services
+
+Although the overall Regional Price Parity index will serve as the primary measure for adjusting occupational wages, I decided to retain all five categories to develop a more comprehensive understanding of regional differences in the cost of living.
+
+
+#### Geographic Selection
+
+To maintain consistency with the previously cleaned datasets, I utilized the metropolitan reference table to select the same 50 metropolitan areas.
+
+```{r bea-clean-geography}
+bea_selected <- bea_clean |>
+  filter(
+    GeoFIPS %in% metro_reference$cbsa,
+    LineCode %in% c("1", "2", "3", "4", "5")
+  )
+
+dim(bea_selected)
+
+n_distinct(bea_selected$GeoFIPS)
+
+table(bea_selected$LineCode)
+```
+
+Following the geographic selection, the dataset contained 250 observations, representing five regional price categories across each of the 50 selected metropolitan areas.
+
+
+#### Reference Year and Variable Standardization
+
+Since the Census and BLS occupational datasets utilized 2024 estimates, I selected the same reference year for the Regional Price Parities dataset.
+
+I also renamed the relevant variables to maintain consistency with the previously cleaned datasets.
+
+```{r bea-clean-standardization}
+bea_selected <- bea_selected |>
+  select(
+    cbsa = GeoFIPS,
+    bea_metro_name = GeoName,
+    price_category_code = LineCode,
+    price_category = Description,
+    unit = Unit,
+    rpp_value = `2024`
+  )
+
+dim(bea_selected)
+head(bea_selected)
+```
+
+
+#### Investigate Missing and Invalid Values
+
+Similar to the BLS occupational dataset, I wanted to investigate whether the selected regional price estimates contained missing values or special reporting symbols before converting them into numeric values.
+
+```{r bea-clean-missing}
+# Investigate missing values
+colSums(is.na(bea_selected))
+
+# Investigate nonnumeric reporting values
+bea_reporting_flags <- bea_selected |>
+  filter(
+    !is.na(rpp_value),
+    is.na(suppressWarnings(as.numeric(rpp_value)))
+  )
+
+bea_reporting_flags
+
+# Convert the price estimates into numeric values
+bea_selected <- bea_selected |>
+  mutate(
+    rpp_value = as.numeric(rpp_value)
+  )
+
+str(bea_selected)
+
+summary(bea_selected$rpp_value)
+
+# Investigate missing or nonpositive price indices
+bea_selected |>
+  filter(
+    is.na(rpp_value) | rpp_value <= 0
+  )
+
+colSums(is.na(bea_selected))
+```
+
+I was pleased to discover that all 250 selected price estimates were successfully converted into numeric values, with no missing values or special reporting symbols.
+
+Additionally, no zero or negative price indices were identified. Therefore, no additional missing-value treatment was necessary.
+
+
+#### Standardize Regional Price Category Names
+
+To prepare the dataset for restructuring, I renamed the five regional price categories to provide more consistent and meaningful variable names.
+
+```{r bea-clean-category-names}
+bea_selected <- bea_selected |>
+  mutate(
+    price_category = case_when(
+      price_category_code == "1" ~ "rpp_all_items",
+      price_category_code == "2" ~ "rpp_goods",
+      price_category_code == "3" ~ "rpp_housing",
+      price_category_code == "4" ~ "rpp_utilities",
+      price_category_code == "5" ~ "rpp_other_services",
+      TRUE ~ NA_character_
+    )
+  )
+
+bea_selected |>
+  distinct(
+    price_category_code,
+    price_category
+  ) |>
+  arrange(price_category_code)
+```
+
+
+#### Investigate Duplicate Records and Geographic Coverage
+
+Before restructuring the dataset, I investigated whether each metropolitan area contained a unique observation for each of the five regional price categories.
+
+```{r bea-clean-coverage}
+# Investigate duplicate metropolitan-category pairs
+bea_duplicates <- bea_selected |>
+  count(cbsa, price_category) |>
+  filter(n > 1)
+
+bea_duplicates
+
+# Investigate metropolitan areas with incomplete categories
+bea_selected |>
+  count(cbsa) |>
+  filter(n != 5)
+
+# Investigate missing metropolitan areas
+bea_missing_metros <- metro_reference |>
+  anti_join(
+    bea_selected,
+    by = "cbsa"
+  )
+
+bea_missing_metros
+
+stopifnot(
+  nrow(bea_duplicates) == 0,
+  nrow(bea_missing_metros) == 0,
+  nrow(bea_selected) == 250,
+  !any(is.na(bea_selected$price_category))
+)
+```
+
+No duplicate metropolitan and price category combinations or missing metropolitan areas were identified.
+
+This confirmed that all five regional price categories were available across the 50 selected metropolitan areas.
+
+
+#### Restructure the Regional Price Parities Dataset
+
+Unlike the Census dataset, the original BEA dataset contained multiple observations for each metropolitan area, with each price category represented in a separate row.
+
+Since the intended analytical dataset will contain one observation per metropolitan area and occupational classification, I wanted to avoid unnecessarily duplicating occupational records during data integration.
+
+Therefore, I utilized the `pivot_wider()` function to restructure the five regional price categories into separate variables.
+
+```{r bea-clean-reshape}
+bea_wide <- bea_selected |>
+  select(
+    cbsa,
+    price_category,
+    rpp_value
+  ) |>
+  pivot_wider(
+    names_from = price_category,
+    values_from = rpp_value
+  )
+
+dim(bea_wide)
+names(bea_wide)
+head(bea_wide)
+```
+
+Following this transformation, each observation represented an individual metropolitan area, with the five regional price categories represented as separate variables.
+
+
+#### Organize the Final Cleaned Dataset
+
+To maintain geographic consistency, I utilized the metropolitan reference table to organize the final cleaned Regional Price Parities dataset.
+
+```{r bea-clean-final}
+bea_clean_final <- metro_reference |>
+  select(cbsa) |>
+  left_join(
+    bea_wide,
+    by = "cbsa"
+  ) |>
+  select(
+    cbsa,
+    rpp_all_items,
+    rpp_goods,
+    rpp_housing,
+    rpp_utilities,
+    rpp_other_services
+  )
+
+dim(bea_clean_final)
+
+head(bea_clean_final)
+```
+
+
+#### Preliminary Investigation of Ohio Metropolitan Areas
+
+Similar to the previous cleaning sections, I conducted a preliminary investigation of the regional price estimates for Cleveland, Cincinnati, and Columbus.
+
+```{r bea-clean-ohio}
+bea_clean_final |>
+  filter(cbsa %in% ohio_priority) |>
+  print(n = Inf, width = Inf)
+```
+
+Interestingly, all three metropolitan areas had overall regional price levels below the national benchmark of 100.
+
+I also noticed that Cleveland had the lowest overall price index and housing price index among the three metropolitan areas.
+
+These preliminary observations provide an interesting perspective for the subsequent comparison of occupational wages, purchasing power, and housing affordability.
+
+
+#### Final Data Inspection
+
+```{r bea-clean-inspection}
+dim(bea_clean_final)
+
+n_distinct(bea_clean_final$cbsa)
+
+colSums(is.na(bea_clean_final))
+
+summary(bea_clean_final)
+
+stopifnot(
+  nrow(bea_clean_final) == 50,
+  n_distinct(bea_clean_final$cbsa) == 50,
+  all(metro_reference$cbsa %in% bea_clean_final$cbsa)
+)
+```
+
+Following the cleaning and standardization process, the original BEA dataset was reduced from 1,949 observations and 25 variables to 50 observations and six variables.
+
+The resulting dataset contained all 50 selected metropolitan areas, with no duplicate geographic identifiers or missing values.
+
+The cleaned Regional Price Parities dataset will support the subsequent calculation of purchasing-power-adjusted occupational wages and the comparison of regional price levels across metropolitan areas.
+
+
+### Source 4: BLS Local Area Unemployment Statistics (LAUS)
+
+#### Purpose of Cleaning
+
+Following the cleaning of the Regional Price Parities dataset, I proceeded with cleaning the Local Area Unemployment Statistics dataset.
+
+I wanted to incorporate an additional perspective on the economic conditions associated with the selected metropolitan areas.
+
+Unlike the previous datasets, the extracted LAUS table did not provide standardized CBSA identifiers. Therefore, a significant portion of the cleaning process focused on geographic name standardization and matching the observations with the metropolitan reference table.
+
+
+#### Import the Raw Data
+
+```{r laus-clean-import}
+laus_raw <- read_csv(
+  "../data/raw/laus_metro_annual.csv",
+  col_types = cols(.default = col_character())
+)
+
+dim(laus_raw)
+names(laus_raw)
+head(laus_raw)
+
+tail(laus_raw, 10)
+```
+
+The original LAUS dataset contained 391 observations and six variables, including annual unemployment rates from 2021 through 2025.
+
+
+#### Select the Relevant Reference Year
+
+To maintain consistency with the other metropolitan datasets, I selected the 2024 annual unemployment rates.
+
+```{r laus-clean-selection}
+laus_selected <- laus_raw |>
+  select(
+    laus_metro_name = `Area title`,
+    unemployment_rate = `2024`
+  )
+
+dim(laus_selected)
+
+head(laus_selected)
+
+colSums(is.na(laus_selected))
+```
+
+The selected unemployment estimates represent the overall metropolitan labor market rather than unemployment specifically among business analytics professionals.
+
+
+#### Remove Non-Metropolitan Observations
+
+During the initial inspection, I discovered that the extracted LAUS table contained several observations that were not individual metropolitan areas.
+
+These included a national unemployment estimate, an empty separator row, and two rows containing publication notes and footnotes.
+
+My initial attempt to convert the unemployment estimates into numeric values generated a coercion warning because the publication notes contained text rather than numerical estimates.
+
+Therefore, I removed these four observations before numeric conversion in the finalized cleaning process.
+
+```{r laus-clean-metadata}
+# Inspect the original non-metropolitan rows
+laus_selected |>
+  filter(
+    is.na(laus_metro_name) |
+    laus_metro_name == "United States" |
+    grepl("^Footnotes|^Note:", laus_metro_name)
+  )
+
+# Remove national aggregate, separator, and metadata rows
+laus_selected <- laus_selected |>
+  filter(
+    !is.na(laus_metro_name),
+    laus_metro_name != "United States",
+    !grepl("^Footnotes|^Note:", laus_metro_name)
+  )
+
+dim(laus_selected)
+head(laus_selected)
+tail(laus_selected)
+```
+
+I deliberately retained any legitimate metropolitan observations regardless of whether their unemployment estimates were available.
+
+
+#### Numeric Conversion and Missing Values
+
+```{r laus-clean-numeric}
+# Investigate missing values
+colSums(is.na(laus_selected))
+
+# Investigate remaining nonnumeric reporting values
+laus_reporting_flags <- laus_selected |>
+  filter(
+    !is.na(unemployment_rate),
+    is.na(suppressWarnings(as.numeric(unemployment_rate)))
+  )
+
+laus_reporting_flags
+
+# Convert unemployment rates into numeric values
+laus_selected <- laus_selected |>
+  mutate(
+    unemployment_rate = as.numeric(unemployment_rate)
+  )
+
+str(laus_selected)
+
+summary(laus_selected$unemployment_rate)
+
+# Investigate missing or invalid unemployment rates
+laus_selected |>
+  filter(
+    is.na(unemployment_rate) |
+    unemployment_rate < 0 |
+    unemployment_rate > 100
+  )
+
+colSums(is.na(laus_selected))
+```
+
+I retained the unemployment rates in their original percentage units. For example, a value of 3.8 represents an unemployment rate of 3.8 percent.
+
+
+#### Geographic Name Standardization
+
+Since the LAUS dataset did not provide CBSA identifiers, I created a temporary geographic matching variable in both the LAUS dataset and the metropolitan reference table.
+
+I standardized the geographic names by removing unnecessary whitespace and converting the names into lowercase.
+
+```{r laus-clean-geographic-keys}
+laus_selected <- laus_selected |>
+  mutate(
+    metro_key = str_to_lower(
+      str_squish(laus_metro_name)
+    )
+  )
+
+metro_match_reference <- metro_reference |>
+  mutate(
+    metro_key = str_to_lower(
+      str_squish(metro_name)
+    )
+  )
+
+head(laus_selected)
+
+head(metro_match_reference)
+```
+
+I retained the original geographic names to preserve the information provided by each source.
+
+
+#### Investigate Unmatched Metropolitan Areas
+
+Before integrating the geographic identifiers, I wanted to determine whether all 50 metropolitan areas could be successfully matched using the standardized geographic names.
+
+```{r laus-clean-unmatched}
+laus_unmatched <- metro_match_reference |>
+  anti_join(
+    laus_selected,
+    by = "metro_key"
+  )
+
+print(laus_unmatched, n = Inf, width = Inf)
+
+nrow(laus_unmatched)
+```
+
+Interestingly, 49 of the 50 selected metropolitan areas were successfully matched during the initial investigation.
+
+St. Louis, Missouri and Illinois, was the only metropolitan area that remained unmatched.
+
+
+#### Investigate and Resolve the St. Louis Exception
+
+Upon further investigation, I discovered that the original BLS geographic name for St. Louis contained an additional footnote marker.
+
+```{r laus-clean-stlouis-inspection}
+laus_selected |>
+  filter(
+    str_detect(metro_key, "louis")
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+The footnote identified a geographic boundary exception relative to the official OMB metropolitan definition.
+
+Rather than removing the original information, I standardized only the temporary matching variable while retaining the original BLS geographic name.
+
+```{r laus-clean-stlouis-correction}
+laus_selected <- laus_selected |>
+  mutate(
+    metro_key = str_replace(
+      metro_key,
+      "^st\\. louis, mo-il\\s*\\(1\\)$",
+      "st. louis, mo-il"
+    )
+  )
+
+# Repeat the geographic matching investigation
+laus_unmatched <- metro_match_reference |>
+  anti_join(
+    laus_selected,
+    by = "metro_key"
+  )
+
+print(laus_unmatched, n = Inf, width = Inf)
+
+nrow(laus_unmatched)
+```
+
+Following this adjustment, all 50 selected metropolitan areas were successfully matched by name.
+
+However, the successful name match did not eliminate the underlying geographic boundary difference. Therefore, I retained this limitation in a separate indicator within the final cleaned dataset.
+
+
+#### Investigate Duplicate Geographic Names
+
+Before joining the geographic identifiers, I investigated whether any standardized geographic names appeared more than once within the selected metropolitan areas.
+
+```{r laus-clean-duplicates}
+laus_duplicates <- laus_selected |>
+  filter(
+    metro_key %in% metro_match_reference$metro_key
+  ) |>
+  count(metro_key) |>
+  filter(n > 1)
+
+laus_duplicates
+
+reference_duplicates <- metro_match_reference |>
+  count(metro_key) |>
+  filter(n > 1)
+
+reference_duplicates
+
+stopifnot(
+  nrow(laus_unmatched) == 0,
+  nrow(laus_duplicates) == 0,
+  nrow(reference_duplicates) == 0
+)
+```
+
+This investigation ensured that the geographic matching process would not unnecessarily duplicate metropolitan observations.
+
+
+#### Assign Standardized Geographic Identifiers
+
+I subsequently utilized a left join to assign the standardized CBSA identifiers to the corresponding LAUS metropolitan observations.
+
+```{r laus-clean-join}
+laus_matched <- metro_match_reference |>
+  select(
+    cbsa,
+    metro_name,
+    metro_key
+  ) |>
+  left_join(
+    laus_selected,
+    by = "metro_key"
+  )
+
+dim(laus_matched)
+
+head(laus_matched)
+```
+
+I placed the metropolitan reference table on the left side of the join to ensure that all 50 selected metropolitan areas were retained.
+
+
+#### Organize the Final Cleaned Dataset
+
+After assigning the standardized geographic identifiers, I removed the temporary matching variable and retained the original LAUS metropolitan name.
+
+I also created a logical variable to identify the geographic boundary exception associated with St. Louis.
+
+```{r laus-clean-final}
+laus_clean_final <- laus_matched |>
+  select(
+    cbsa,
+    laus_metro_name,
+    unemployment_rate
+  ) |>
+  mutate(
+    laus_boundary_exception = cbsa == "41180"
+  )
+
+dim(laus_clean_final)
+
+head(laus_clean_final)
+
+table(laus_clean_final$laus_boundary_exception)
+
+laus_clean_final |>
+  filter(laus_boundary_exception) |>
+  print(width = Inf)
+```
+
+The `laus_boundary_exception` variable identifies the documented geographic boundary exception associated with St. Louis.
+
+I retained the published unemployment estimate for contextual purposes. However, the estimate should not be interpreted as perfectly geographically comparable with the other metropolitan estimates, since the exact extent of the boundary difference was not established.
+
+
+#### Preliminary Investigation of Ohio Metropolitan Areas
+
+```{r laus-clean-ohio}
+laus_clean_final |>
+  filter(cbsa %in% ohio_priority) |>
+  print(n = Inf, width = Inf)
+```
+
+During the preliminary investigation, I identified the following 2024 annual unemployment rates:
+
+- Cincinnati: 4.2 percent
+- Columbus: 4.1 percent
+- Cleveland: 3.8 percent
+
+These estimates will provide an additional perspective on the economic conditions associated with the three Ohio metropolitan areas.
+
+
+#### Final Data Inspection
+
+```{r laus-clean-inspection}
+dim(laus_clean_final)
+
+n_distinct(laus_clean_final$cbsa)
+
+colSums(is.na(laus_clean_final))
+
+summary(laus_clean_final$unemployment_rate)
+
+laus_clean_final |>
+  filter(
+    is.na(unemployment_rate) |
+    unemployment_rate < 0 |
+    unemployment_rate > 100
+  )
+
+stopifnot(
+  nrow(laus_clean_final) == 50,
+  n_distinct(laus_clean_final$cbsa) == 50,
+  all(metro_reference$cbsa %in% laus_clean_final$cbsa),
+  nrow(laus_unmatched) == 0,
+  nrow(laus_duplicates) == 0,
+  sum(laus_clean_final$laus_boundary_exception) == 1
+)
+```
+
+Following the cleaning and geographic standardization process, the original LAUS dataset was reduced from 391 observations and six variables to 50 observations and four variables.
+
+The resulting dataset contained all 50 selected metropolitan areas, with no missing values.
+
+The unemployment estimates ranged from 2.8 percent to 7.8 percent, with a median unemployment rate of 3.8 percent across the selected metropolitan areas.
+
+
+### Source 5: O*NET OnLine Occupational Directory
+
+#### Purpose of Cleaning
+
+For the final portion of the data cleaning process, I proceeded with cleaning the O*NET occupational directory.
+
+Aside from evaluating metropolitan employment opportunities, compensation, and affordability, I also wanted to incorporate an occupational preparation perspective into the project.
+
+Unlike the previous four datasets, the O*NET dataset provided information at the national occupational level rather than the metropolitan level.
+
+The cleaning process primarily focused on selecting the relevant occupational classifications, standardizing occupational titles and identifiers, and preserving information related to Job Zones and Bright Outlook classifications.
+
+
+#### Import the Raw Data
+
+```{r onet-clean-import}
+onet_raw <- read_csv(
+  "../data/raw/onet_occupations.csv",
+  col_types = cols(.default = col_character())
+)
+
+dim(onet_raw)
+names(onet_raw)
+head(onet_raw)
+```
+
+The original O*NET occupational directory contained 1,016 observations and three variables.
+
+
+#### Investigate the Original Job Zones
+
+```{r onet-clean-jobzones}
+table(
+  onet_raw$`Job Zone`,
+  useNA = "ifany"
+)
+```
+
+During the initial inspection, I noticed that the original occupational directory included a combined Job Zone 1-2 classification.
+
+Therefore, I decided to select the relevant occupational classifications before converting the Job Zone variable into numeric values.
+
+
+#### Occupational Selection
+
+Although the BLS occupational dataset contained five selected occupational classifications, I identified six relevant occupational classifications within the O*NET directory.
+
+In addition to the five occupations previously selected, I also wanted to retain Business Intelligence Analysts because of its particular relevance to the business analytics profession.
+
+```{r onet-clean-selection}
+target_onet_codes <- c(
+  "15-2051.00",
+  "15-2051.01",
+  "15-2031.00",
+  "13-1111.00",
+  "13-1161.00",
+  "15-1211.00"
+)
+
+onet_selected <- onet_raw |>
+  filter(
+    Code %in% target_onet_codes
+  )
+
+dim(onet_selected)
+
+print(onet_selected, n = Inf, width = Inf)
+```
+
+Following the occupational selection, the dataset contained six observations and three variables.
+
+
+#### Variable Standardization
+
+```{r onet-clean-rename}
+onet_selected <- onet_selected |>
+  rename(
+    onet_code = Code,
+    onet_occupation = Occupation,
+    job_zone = `Job Zone`
+  )
+
+names(onet_selected)
+
+head(onet_selected)
+```
+
+I renamed the variables to maintain consistency with the previously cleaned datasets.
+
+I also retained distinct variable names for the BLS and O*NET occupational titles to avoid unnecessary confusion during data integration.
+
+
+#### Investigate Missing and Duplicate Occupational Records
+
+```{r onet-clean-initial-checks}
+colSums(is.na(onet_selected))
+
+onet_duplicates <- onet_selected |>
+  count(onet_code) |>
+  filter(n > 1)
+
+onet_duplicates
+
+setdiff(
+  target_onet_codes,
+  onet_selected$onet_code
+)
+```
+
+No duplicate O*NET occupational identifiers or missing target occupational classifications were identified.
+
+
+#### Separate Bright Outlook Information
+
+During the initial acquisition process, I discovered that some of the occupational titles contained additional text associated with their Bright Outlook classifications.
+
+Rather than simply removing this information, I decided to preserve it in a separate logical variable.
+
+```{r onet-clean-bright-outlook}
+onet_selected <- onet_selected |>
+  mutate(
+    bright_outlook = str_detect(
+      onet_occupation,
+      fixed("Bright Outlook")
+    )
+  )
+
+print(onet_selected, n = Inf, width = Inf)
+
+table(
+  onet_selected$bright_outlook,
+  useNA = "ifany"
+)
+```
+
+Interestingly, all six selected occupational classifications were identified as Bright Outlook occupations.
+
+Although this provided additional context about the selected career pathways, the classification did not distinguish one selected occupation from another because all six shared the same designation.
+
+The Bright Outlook designation also reflects national occupational characteristics rather than employment growth or job availability within a particular metropolitan area.
+
+
+#### Standardize Occupational Titles
+
+After preserving the Bright Outlook information separately, I removed the additional text from the original occupational titles.
+
+```{r onet-clean-titles}
+onet_selected <- onet_selected |>
+  mutate(
+    onet_occupation = str_remove_all(
+      onet_occupation,
+      fixed("Bright Outlook")
+    ),
+    onet_occupation = str_squish(onet_occupation)
+  )
+
+print(onet_selected, n = Inf, width = Inf)
+```
+
+This allowed me to retain both the standardized occupational titles and their associated Bright Outlook classifications as separate variables.
+
+
+#### Standardize Job Zones
+
+```{r onet-clean-jobzone-conversion}
+table(onet_selected$job_zone)
+
+onet_selected <- onet_selected |>
+  mutate(
+    job_zone = as.numeric(job_zone)
+  )
+
+str(onet_selected)
+```
+
+Following the occupational selection, all six occupational classifications belonged to either Job Zone 4 or Job Zone 5.
+
+Five of the selected O*NET occupational classifications belonged to Job Zone 4, while Operations Research Analysts belonged to Job Zone 5.
+
+These classifications provide context regarding the typical education, experience, and training associated with the occupations.
+
+Although Job Zones were retained as numeric values, they represent ordered occupational preparation categories rather than continuous quantitative measurements.
+
+
+#### Standardize Occupational Identifiers
+
+One of the primary challenges associated with integrating O*NET and BLS was the difference between their occupational identifier formats.
+
+The BLS occupational dataset provided the broader SOC identifiers, while O*NET provided more detailed occupational identifiers.
+
+To establish a common occupational identifier, I extracted the first seven characters of each selected O*NET occupational code.
+
+```{r onet-clean-soc}
+onet_selected <- onet_selected |>
+  mutate(
+    soc_code = substr(onet_code, 1, 7)
+  )
+
+print(onet_selected, n = Inf, width = Inf)
+```
+
+I retained both the original O*NET occupational identifier and the standardized SOC identifier to preserve the distinction between the two classification systems.
+
+
+#### Investigate Shared SOC Identifiers
+
+```{r onet-clean-shared-soc}
+onet_selected |>
+  count(soc_code) |>
+  filter(n > 1)
+```
+
+During this investigation, I confirmed that both Data Scientists and Business Intelligence Analysts were associated with the broader SOC identifier 15-2051.
+
+This was not an error or an unexpected duplicate in the original O*NET dataset. Rather, the two detailed O*NET occupational classifications belonged to the same broader BLS occupational classification.
+
+However, directly integrating both classifications with the BLS occupational dataset would unnecessarily duplicate the employment and wage estimates associated with SOC 15-2051.
+
+Therefore, I decided to create two separate cleaned O*NET tables.
+
+
+#### Create the Supplementary Occupational Detail Table
+
+The first table retained all six selected O*NET occupational classifications, including Business Intelligence Analysts.
+
+```{r onet-clean-detail}
+onet_occupation_detail <- onet_selected |>
+  select(
+    soc_code,
+    onet_code,
+    onet_occupation,
+    job_zone,
+    bright_outlook
+  ) |>
+  arrange(onet_code)
+
+dim(onet_occupation_detail)
+
+print(onet_occupation_detail, n = Inf, width = Inf)
+```
+
+The supplementary occupational detail table contained six observations and five variables.
+
+This table allowed me to preserve the additional information associated with Business Intelligence Analysts without creating a separate metropolitan employment or wage estimate for the occupation.
+
+
+#### Create the Primary Occupational Integration Table
+
+For the primary integration table, I retained the five detailed O*NET occupational classifications that corresponded by title to the five selected BLS occupational classifications.
+
+```{r onet-clean-final}
+onet_clean_final <- onet_occupation_detail |>
+  filter(
+    onet_code %in% c(
+      "15-2051.00",
+      "15-2031.00",
+      "13-1111.00",
+      "13-1161.00",
+      "15-1211.00"
+    )
+  )
+
+dim(onet_clean_final)
+
+print(onet_clean_final, n = Inf, width = Inf)
+```
+
+The primary occupational integration table contained five observations and five variables, with one observation per selected BLS occupational identifier.
+
+This structure will allow the O*NET occupational characteristics to be integrated with the BLS dataset without unnecessarily duplicating metropolitan employment and wage estimates.
+
+
+#### Investigate Occupational Compatibility with BLS
+
+Before finalizing the O*NET dataset, I investigated whether all five BLS occupational classifications had corresponding records within the primary O*NET table.
+
+```{r onet-clean-compatibility}
+oews_occupations <- oews_clean |>
+  distinct(
+    soc_code,
+    occupation
+  )
+
+oews_occupations
+
+# Investigate missing occupational matches
+onet_missing_occupations <- oews_occupations |>
+  anti_join(
+    onet_clean_final,
+    by = "soc_code"
+  )
+
+onet_missing_occupations
+
+# Compare occupational titles and characteristics
+onet_clean_final |>
+  left_join(
+    oews_occupations,
+    by = "soc_code"
+  ) |>
+  select(
+    soc_code,
+    occupation,
+    onet_occupation,
+    job_zone,
+    bright_outlook
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+I was pleased to discover that all five BLS occupational classifications were successfully matched with the corresponding O*NET occupational classifications.
+
+No missing occupational matches were identified.
+
+
+#### Final Data Inspection
+
+```{r onet-clean-inspection}
+dim(onet_clean_final)
+
+dim(onet_occupation_detail)
+
+n_distinct(onet_clean_final$soc_code)
+
+colSums(is.na(onet_clean_final))
+
+colSums(is.na(onet_occupation_detail))
+
+table(onet_clean_final$job_zone)
+
+table(onet_clean_final$bright_outlook)
+
+stopifnot(
+  nrow(onet_clean_final) == 5,
+  n_distinct(onet_clean_final$soc_code) == 5,
+  nrow(onet_occupation_detail) == 6,
+  n_distinct(onet_occupation_detail$onet_code) == 6,
+  nrow(onet_duplicates) == 0,
+  nrow(onet_missing_occupations) == 0,
+  all(onet_occupation_detail$job_zone %in% c(4, 5))
+)
+```
+
+Following the cleaning and standardization process, I created two separate occupational datasets:
+
+- The primary occupational integration table contained five observations and five variables.
+- The supplementary occupational detail table contained six observations and five variables.
+
+No missing values were identified within either cleaned dataset.
+
+All five primary occupational classifications had a Bright Outlook designation. Four belonged to Job Zone 4, while Operations Research Analysts belonged to Job Zone 5.
+
+It is important to acknowledge that the O*NET information reflected the occupational directory available on December 6, 2026, rather than the 2024 reference year utilized throughout the metropolitan statistical datasets.
+
+Furthermore, the O*NET characteristics describe the selected national occupational classifications rather than metropolitan-specific occupational conditions or every specialization within a broader SOC classification.
+
+Source: O*NET OnLine, National Center for O*NET Development, https://www.onetonline.org/find/all.
+
 
 ## Save the cleaned data
 
-Write to `../data/processed/`.
+Following the completion of the cleaning and standardization process for all five data sources, I saved the cleaned datasets and supporting data quality tables in the processed data directory.
+
+The original raw data files remained unchanged throughout this process.
+
+```{r save-cleaned-data}
+# Save the cleaned Census dataset
+write_csv(
+  acs_top50,
+  "../data/processed/acs_clean.csv"
+)
+
+# Save the metropolitan reference table
+write_csv(
+  metro_reference,
+  "../data/processed/metro_reference.csv"
+)
+
+# Save the cleaned BLS occupational dataset
+write_csv(
+  oews_clean,
+  "../data/processed/oews_clean.csv"
+)
+
+# Preserve the original BLS reporting symbols
+write_csv(
+  oews_reporting_flags,
+  "../data/processed/oews_reporting_flags.csv"
+)
+
+# Preserve the investigation of missing combinations
+write_csv(
+  oews_missing_combinations,
+  "../data/processed/oews_missing_combinations.csv"
+)
+
+# Save the cleaned Regional Price Parities dataset
+write_csv(
+  bea_clean_final,
+  "../data/processed/bea_clean.csv"
+)
+
+# Save the cleaned metropolitan unemployment dataset
+write_csv(
+  laus_clean_final,
+  "../data/processed/laus_clean.csv"
+)
+
+# Save the primary O*NET occupational integration table
+write_csv(
+  onet_clean_final,
+  "../data/processed/onet_clean.csv"
+)
+
+# Save the supplementary O*NET occupational detail table
+write_csv(
+  onet_occupation_detail,
+  "../data/processed/onet_occupation_detail.csv"
+)
+```
+
+
+### Verify the Availability of the Cleaned Data
+
+Before proceeding to the data integration stage, I wanted to verify that all cleaned datasets and supporting files were available in the processed data directory.
+
+```{r cleaned-file-verification}
+processed_files <- c(
+  "../data/processed/acs_clean.csv",
+  "../data/processed/metro_reference.csv",
+  "../data/processed/oews_clean.csv",
+  "../data/processed/oews_reporting_flags.csv",
+  "../data/processed/oews_missing_combinations.csv",
+  "../data/processed/bea_clean.csv",
+  "../data/processed/laus_clean.csv",
+  "../data/processed/onet_clean.csv",
+  "../data/processed/onet_occupation_detail.csv"
+)
+
+processed_data_check <- tibble(
+  File = processed_files,
+  Available = file.exists(processed_files)
+)
+
+knitr::kable(processed_data_check)
+
+stopifnot(
+  all(file.exists(processed_files))
+)
+```
+
+
+## Cleaning Summary
+
+Following the completion of all five cleaning procedures, I created a summary table to examine the dimensions and missing-value counts associated with each cleaned dataset.
+
+```{r final-cleaning-summary}
+cleaning_summary <- tibble(
+  Dataset = c(
+    "Census ACS",
+    "Metropolitan Reference",
+    "BLS OEWS",
+    "BEA RPP",
+    "BLS LAUS",
+    "O*NET Primary",
+    "O*NET Occupational Detail"
+  ),
+  Rows = c(
+    nrow(acs_top50),
+    nrow(metro_reference),
+    nrow(oews_clean),
+    nrow(bea_clean_final),
+    nrow(laus_clean_final),
+    nrow(onet_clean_final),
+    nrow(onet_occupation_detail)
+  ),
+  Columns = c(
+    ncol(acs_top50),
+    ncol(metro_reference),
+    ncol(oews_clean),
+    ncol(bea_clean_final),
+    ncol(laus_clean_final),
+    ncol(onet_clean_final),
+    ncol(onet_occupation_detail)
+  ),
+  Missing_Values = c(
+    sum(is.na(acs_top50)),
+    sum(is.na(metro_reference)),
+    sum(is.na(oews_clean)),
+    sum(is.na(bea_clean_final)),
+    sum(is.na(laus_clean_final)),
+    sum(is.na(onet_clean_final)),
+    sum(is.na(onet_occupation_detail))
+  )
+)
+
+knitr::kable(cleaning_summary)
+```
+
+
+### Summary of Data Quality Considerations
+
+Throughout the data cleaning process, I encountered several unique challenges associated with the individual data sources.
+
+```{r cleaning-quality-summary}
+cleaning_quality_summary <- tibble(
+  Source = c(
+    "Census ACS",
+    "BLS OEWS",
+    "BLS OEWS",
+    "BEA RPP",
+    "BLS LAUS",
+    "BLS LAUS",
+    "O*NET"
+  ),
+  Issue = c(
+    "Missing values within selected sample",
+    "Flagged statistical estimates",
+    "Missing metropolitan-occupation combinations",
+    "Duplicate metropolitan-category combinations",
+    "Unmatched metropolitan areas after standardization",
+    "Documented geographic boundary exception",
+    "Missing occupational matches"
+  ),
+  Count = c(
+    sum(is.na(acs_top50)),
+    nrow(oews_reporting_flags),
+    nrow(oews_missing_combinations),
+    nrow(bea_duplicates),
+    nrow(laus_unmatched),
+    sum(laus_clean_final$laus_boundary_exception),
+    nrow(onet_missing_occupations)
+  )
+)
+
+knitr::kable(cleaning_quality_summary)
+```
+
+One of the more interesting aspects of the cleaning process was discovering that each data source presented a slightly different challenge.
+
+While the Census dataset established the geographic foundation of the project, the BLS occupational dataset required additional consideration of special reporting symbols and occupational coverage.
+
+The Regional Price Parities dataset provided an opportunity to apply the data restructuring techniques covered throughout ISA 401, while the LAUS dataset required additional geographic name standardization.
+
+Finally, the O*NET dataset introduced a different challenge associated with occupational classifications and the importance of maintaining an appropriate level of observation throughout the integration process.
+
+Overall, the cleaning process established a consistent foundation of 50 metropolitan areas and five primary occupational classifications.
+
+The next stage of this project will focus on integrating the cleaned datasets and developing additional analytical variables that will support a more comprehensive comparison of metropolitan career opportunities.

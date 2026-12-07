@@ -1,0 +1,16 @@
+cbsa,oews_metro_name,soc_code,occupation,variable,original_value
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,A_MEAN,*
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,MEAN_PRSE,*
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,A_PCT10,*
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,A_PCT25,*
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,A_MEDIAN,*
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,A_PCT75,*
+12060,"Atlanta-Sandy Springs-Roswell, GA",13-1111,Management Analysts,A_PCT90,*
+41620,"Salt Lake City-Murray, UT",13-1111,Management Analysts,A_PCT90,#
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,TOT_EMP,**
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,EMP_PRSE,**
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,JOBS_1000,**
+41620,"Salt Lake City-Murray, UT",15-2051,Data Scientists,LOC_QUOTIENT,**
+41940,"San Jose-Sunnyvale-Santa Clara, CA",13-1111,Management Analysts,A_PCT90,#
+41940,"San Jose-Sunnyvale-Santa Clara, CA",15-1211,Computer Systems Analysts,A_PCT90,#
+41940,"San Jose-Sunnyvale-Santa Clara, CA",15-2051,Data Scientists,A_PCT90,#
