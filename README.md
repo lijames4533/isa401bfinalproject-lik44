@@ -10,7 +10,7 @@ ISA 401 Final Project, Fall 2026, Team 16, Section B
 | Item | Link |
 |---|---|
 | Dashboard | [TABLEAU PUBLIC URL] |
-| Recorded technical presentation | [YOUTUBE URL] |
+| Recorded technical presentation | https://drive.google.com/file/d/18A-3z0q_sRLk_sxk-BcoXbv4gm1_ViNc/view?usp=sharing |
 | This repository | https://github.com/lijames4533/isa401bfinalproject-lik44 |
 
 ## Team
