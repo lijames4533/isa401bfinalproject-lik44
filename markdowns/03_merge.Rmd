@@ -10,16 +10,1108 @@ output:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 ```
 
+## Overview of Data Integration
+
+Following the successful acquisition, cleaning, and
+standardization of five individual data sources, I
+proceeded with integrating the cleaned datasets.
+
+The primary objective of this stage was to establish
+a comprehensive analytical dataset that would support
+the comparison of career opportunities across the
+50 selected metropolitan areas.
+
+Rather than exclusively evaluating occupational
+employment and compensation, I wanted to incorporate
+additional information related to regional prices,
+housing affordability, transportation, unemployment,
+and occupational preparation.
+
+The resulting analytical dataset will serve as the
+foundation for the subsequent data validation,
+exploratory analysis, and Tableau visualizations.
+
+
 ## Keys
 
-Which columns link the sources, and how you made them match.
+### Identify the Geographic and Occupational Identifiers
+
+During the previous cleaning process, I standardized
+the geographic and occupational identifiers to
+establish consistency across the individual datasets.
+
+Two primary identifiers were utilized throughout
+the data integration process:
+
+- CBSA: Core Based Statistical Area identifier
+- SOC: Standard Occupational Classification identifier
+
+The CBSA identifier was utilized to integrate the
+metropolitan-level information from the Census,
+BEA, and BLS LAUS datasets.
+
+The SOC identifier was utilized to integrate the
+national occupational information from O*NET with
+the BLS occupational employment and wage estimates.
+
+
+### Establish the Primary Analytical Dataset
+
+I selected the BLS Occupational Employment and Wage
+Statistics dataset as the primary foundation for
+the data integration process.
+
+Unlike the other datasets, the BLS OEWS dataset
+contained information at both the metropolitan
+and occupational levels.
+
+Each observation represented a unique combination
+of a metropolitan area and an occupational
+classification.
+
+Given the selection of 50 metropolitan areas and
+five occupational classifications, I anticipated
+that the final analytical dataset would retain
+250 observations.
+
+
+### Import the Cleaned Datasets
+
+```{r merge-packages}
+library(tidyverse)
+```
+
+```{r merge-import}
+oews_clean <- read_csv(
+  "../data/processed/oews_clean.csv",
+  col_types = cols(
+    cbsa = col_character(),
+    soc_code = col_character()
+  )
+)
+
+acs_clean <- read_csv(
+  "../data/processed/acs_clean.csv",
+  col_types = cols(
+    cbsa = col_character()
+  )
+)
+
+bea_clean <- read_csv(
+  "../data/processed/bea_clean.csv",
+  col_types = cols(
+    cbsa = col_character()
+  )
+)
+
+laus_clean <- read_csv(
+  "../data/processed/laus_clean.csv",
+  col_types = cols(
+    cbsa = col_character()
+  )
+)
+
+onet_clean <- read_csv(
+  "../data/processed/onet_clean.csv",
+  col_types = cols(
+    soc_code = col_character(),
+    onet_code = col_character()
+  )
+)
+```
+
+I imported the previously cleaned datasets rather
+than repeating the individual cleaning procedures.
+
+This allowed me to maintain consistency with the
+outputs generated during the previous stage.
+
+
+### Preliminary Dataset Inspection
+
+```{r merge-input-inspection}
+dim(oews_clean)
+
+dim(acs_clean)
+
+dim(bea_clean)
+
+dim(laus_clean)
+
+dim(onet_clean)
+```
+
+```{r merge-input-summary}
+input_summary <- tibble(
+  Dataset = c(
+    "BLS OEWS",
+    "Census ACS",
+    "BEA RPP",
+    "BLS LAUS",
+    "O*NET"
+  ),
+  Rows = c(
+    nrow(oews_clean),
+    nrow(acs_clean),
+    nrow(bea_clean),
+    nrow(laus_clean),
+    nrow(onet_clean)
+  ),
+  Columns = c(
+    ncol(oews_clean),
+    ncol(acs_clean),
+    ncol(bea_clean),
+    ncol(laus_clean),
+    ncol(onet_clean)
+  )
+)
+
+knitr::kable(input_summary)
+```
+
+While the Census, BEA, and LAUS datasets contained
+one observation per metropolitan area, the primary
+O*NET dataset contained one observation per selected
+occupational classification.
+
+I deliberately utilized the primary five-row O*NET
+dataset rather than the supplementary six-row
+occupational detail dataset.
+
+As discussed during the previous cleaning stage,
+the supplementary dataset contained both Data
+Scientists and Business Intelligence Analysts
+under the same broader SOC identifier.
+
+Utilizing both records during integration would
+unnecessarily duplicate the associated BLS
+employment and wage estimates.
+
+
+### Investigate Duplicate Joining Identifiers
+
+Before proceeding with the integration process,
+I investigated whether any duplicate geographic
+or occupational identifiers were present within
+the cleaned datasets.
+
+```{r merge-duplicate-keys}
+acs_duplicates <- acs_clean |>
+  count(cbsa) |>
+  filter(n > 1)
+
+bea_duplicates <- bea_clean |>
+  count(cbsa) |>
+  filter(n > 1)
+
+laus_duplicates <- laus_clean |>
+  count(cbsa) |>
+  filter(n > 1)
+
+onet_duplicates <- onet_clean |>
+  count(soc_code) |>
+  filter(n > 1)
+
+oews_duplicates <- oews_clean |>
+  count(cbsa, soc_code) |>
+  filter(n > 1)
+
+acs_duplicates
+
+bea_duplicates
+
+laus_duplicates
+
+onet_duplicates
+
+oews_duplicates
+```
+
+I was pleased to discover that no duplicate joining
+identifiers were identified within the supporting
+datasets.
+
+Additionally, no duplicate metropolitan and
+occupational combinations were identified within
+the primary BLS occupational dataset.
+
+```{r merge-verify-keys}
+stopifnot(
+  nrow(acs_duplicates) == 0,
+  nrow(bea_duplicates) == 0,
+  nrow(laus_duplicates) == 0,
+  nrow(onet_duplicates) == 0,
+  nrow(oews_duplicates) == 0,
+  !anyNA(oews_clean$cbsa),
+  !anyNA(oews_clean$soc_code),
+  !anyNA(acs_clean$cbsa),
+  !anyNA(bea_clean$cbsa),
+  !anyNA(laus_clean$cbsa),
+  !anyNA(onet_clean$soc_code)
+)
+```
+
+
+### Investigate Unmatched Joining Identifiers
+
+In addition to investigating duplicate identifiers,
+I wanted to ensure that each geographic and
+occupational identifier within the primary BLS
+dataset had a corresponding observation within
+the relevant supporting datasets.
+
+```{r merge-unmatched-keys}
+acs_unmatched <- oews_clean |>
+  distinct(cbsa) |>
+  anti_join(
+    acs_clean,
+    by = "cbsa"
+  )
+
+bea_unmatched <- oews_clean |>
+  distinct(cbsa) |>
+  anti_join(
+    bea_clean,
+    by = "cbsa"
+  )
+
+laus_unmatched <- oews_clean |>
+  distinct(cbsa) |>
+  anti_join(
+    laus_clean,
+    by = "cbsa"
+  )
+
+onet_unmatched <- oews_clean |>
+  distinct(soc_code) |>
+  anti_join(
+    onet_clean,
+    by = "soc_code"
+  )
+
+acs_unmatched
+
+bea_unmatched
+
+laus_unmatched
+
+onet_unmatched
+```
+
+No unmatched geographic or occupational identifiers
+were identified.
+
+This confirmed that all 50 metropolitan areas and
+five occupational classifications had corresponding
+records within the relevant supporting datasets.
+
+```{r merge-verify-coverage}
+stopifnot(
+  nrow(acs_unmatched) == 0,
+  nrow(bea_unmatched) == 0,
+  nrow(laus_unmatched) == 0,
+  nrow(onet_unmatched) == 0
+)
+```
+
 
 ## Join
 
+### Approach to Data Integration
+
+Throughout the integration process, I utilized
+left joins to incorporate additional information
+into the primary BLS occupational dataset.
+
+I selected this approach because I wanted to
+retain all 250 original metropolitan and
+occupational observations.
+
+While the number of variables would increase
+throughout the integration process, the number
+of observations should remain consistent.
+
+
+### Join 1: Census American Community Survey
+
+I began by integrating the cleaned Census dataset
+using the standardized CBSA identifier.
+
+This allowed me to incorporate population,
+household income, housing, transportation,
+and work-from-home information.
+
+```{r merge-acs}
+merged_acs <- oews_clean |>
+  left_join(
+    acs_clean,
+    by = "cbsa"
+  )
+
+dim(merged_acs)
+
+head(merged_acs)
+```
+
+Following the first join, the integrated dataset
+contained 250 observations and 31 variables.
+
+All original BLS occupational observations
+were retained.
+
+
+### Join 2: BEA Regional Price Parities
+
+I subsequently integrated the Regional Price
+Parities dataset using the same standardized
+geographic identifier.
+
+This provided additional information regarding
+regional differences in the overall cost of
+living, goods, housing services, utilities,
+and other services.
+
+```{r merge-bea}
+merged_bea <- merged_acs |>
+  left_join(
+    bea_clean,
+    by = "cbsa"
+  )
+
+dim(merged_bea)
+
+head(merged_bea)
+```
+
+Following the second join, the integrated dataset
+contained 250 observations and 36 variables.
+
+
+### Join 3: BLS Local Area Unemployment Statistics
+
+To incorporate an additional perspective on
+metropolitan economic conditions, I integrated
+the 2024 annual unemployment rates.
+
+```{r merge-laus}
+merged_laus <- merged_bea |>
+  left_join(
+    laus_clean,
+    by = "cbsa"
+  )
+
+dim(merged_laus)
+
+head(merged_laus)
+```
+
+Following the third join, the integrated dataset
+contained 250 observations and 39 variables.
+
+I also retained the geographic boundary exception
+indicator previously established during the
+LAUS cleaning process.
+
+The published unemployment estimate associated
+with St. Louis was retained for contextual
+purposes, although its geographic boundaries
+were identified as an exception to the official
+OMB metropolitan definition.
+
+
+### Join 4: O*NET Occupational Information
+
+For the final join, I incorporated the national
+occupational information from O*NET using the
+standardized SOC identifier.
+
+Unlike the previous three joins, this integration
+was conducted at the occupational level rather
+than the metropolitan level.
+
+```{r merge-onet}
+merged_data <- merged_laus |>
+  left_join(
+    onet_clean,
+    by = "soc_code"
+  )
+
+dim(merged_data)
+
+names(merged_data)
+
+head(merged_data)
+```
+
+Following the final join, the integrated dataset
+contained 250 observations and 43 variables.
+
+The O*NET information provided additional context
+regarding the typical occupational preparation
+requirements and Bright Outlook designations
+associated with the five selected occupations.
+
+It is important to acknowledge that this information
+reflected the O*NET occupational directory available
+on December 6, 2026, rather than the 2024 reference
+year utilized throughout the metropolitan datasets.
+
+Furthermore, these characteristics represent
+national occupational information rather than
+metropolitan-specific conditions.
+
+
 ## Check the join
 
-Rows before and after each join, and the rows that did not match.
+### Investigate Changes in Dataset Dimensions
+
+Following the completion of the four joins, I
+created a summary table to investigate how the
+dimensions of the dataset changed throughout
+the integration process.
+
+```{r merge-dimension-summary}
+join_summary <- tibble(
+  Stage = c(
+    "Original BLS OEWS",
+    "Join 1: Census ACS",
+    "Join 2: BEA RPP",
+    "Join 3: BLS LAUS",
+    "Join 4: O*NET"
+  ),
+  Rows = c(
+    nrow(oews_clean),
+    nrow(merged_acs),
+    nrow(merged_bea),
+    nrow(merged_laus),
+    nrow(merged_data)
+  ),
+  Columns = c(
+    ncol(oews_clean),
+    ncol(merged_acs),
+    ncol(merged_bea),
+    ncol(merged_laus),
+    ncol(merged_data)
+  )
+) |>
+  mutate(
+    Rows_Added = Rows - lag(
+      Rows,
+      default = first(Rows)
+    ),
+    Columns_Added = Columns - lag(
+      Columns,
+      default = first(Columns)
+    )
+  )
+
+knitr::kable(join_summary)
+```
+
+Throughout the integration process, the number
+of variables increased from 15 to 43 while
+the number of observations remained consistent
+at 250.
+
+This was particularly important because I wanted
+to incorporate additional information without
+unnecessarily duplicating or removing the
+original occupational observations.
+
+```{r merge-verify-dimensions}
+stopifnot(
+  all(join_summary$Rows == 250),
+  all(join_summary$Columns == c(15, 31, 36, 39, 43))
+)
+```
+
+
+### Investigate Unmatched Geographic and Occupational Records
+
+I also summarized the results of the preliminary
+matching investigations.
+
+```{r merge-unmatched-summary}
+unmatched_summary <- tibble(
+  Dataset = c(
+    "Census ACS",
+    "BEA RPP",
+    "BLS LAUS",
+    "O*NET"
+  ),
+  Joining_Key = c(
+    "cbsa",
+    "cbsa",
+    "cbsa",
+    "soc_code"
+  ),
+  Unmatched_Identifiers = c(
+    nrow(acs_unmatched),
+    nrow(bea_unmatched),
+    nrow(laus_unmatched),
+    nrow(onet_unmatched)
+  )
+)
+
+knitr::kable(unmatched_summary)
+```
+
+No unmatched identifiers were identified during
+the integration process.
+
+Therefore, no observations required removal due
+to unavailable geographic or occupational matches.
+
+
+### Investigate Duplicate Integrated Observations
+
+```{r merge-integrated-duplicates}
+merged_duplicates <- merged_data |>
+  count(cbsa, soc_code) |>
+  filter(n > 1)
+
+merged_duplicates
+```
+
+No duplicate metropolitan and occupational
+combinations were identified following the
+completion of the four joins.
+
+
+### Verify Geographic and Occupational Coverage
+
+```{r merge-integrated-coverage}
+n_distinct(merged_data$cbsa)
+
+n_distinct(merged_data$soc_code)
+
+merged_data |>
+  count(soc_code)
+
+merged_data |>
+  count(cbsa) |>
+  print(n = 50)
+```
+
+```{r merge-expected-combinations}
+expected_combinations <- expand_grid(
+  cbsa = unique(oews_clean$cbsa),
+  soc_code = unique(oews_clean$soc_code)
+)
+
+observed_combinations <- merged_data |>
+  distinct(cbsa, soc_code)
+
+merged_missing_combinations <- expected_combinations |>
+  anti_join(
+    observed_combinations,
+    by = c("cbsa", "soc_code")
+  )
+
+merged_missing_combinations
+```
+
+The integrated dataset retained all 50 selected
+metropolitan areas and five occupational
+classifications.
+
+All 250 anticipated metropolitan and occupational
+combinations were represented.
+
+```{r merge-coverage-verification}
+stopifnot(
+  nrow(merged_data) == 250,
+  n_distinct(merged_data$cbsa) == 50,
+  n_distinct(merged_data$soc_code) == 5,
+  nrow(merged_duplicates) == 0,
+  nrow(merged_missing_combinations) == 0
+)
+```
+
+
+### Investigate Missing Values Following Integration
+
+```{r merge-missing-values}
+merged_missing_counts <- tibble(
+  Variable = names(merged_data),
+  Missing_Values = colSums(is.na(merged_data))
+)
+
+merged_missing_counts |>
+  filter(Missing_Values > 0) |>
+  print(n = Inf)
+
+sum(is.na(merged_data))
+```
+
+The integrated dataset retained the 15 missing
+estimate cells previously identified within the
+BLS occupational dataset.
+
+These missing values originated from limitations
+associated with the published statistical
+estimates rather than unsuccessful data joins.
+
+No additional missing values were introduced
+throughout the four joins.
+
+```{r merge-missing-verification}
+stopifnot(
+  sum(is.na(merged_data)) ==
+    sum(is.na(oews_clean))
+)
+```
+
+
+### Considerations Regarding the Level of Observation
+
+The final level of observation remained one
+metropolitan area and one occupational
+classification.
+
+Consequently, metropolitan-level variables,
+including population, housing costs, regional
+prices, and unemployment rates, were repeated
+across the five occupational observations
+associated with each metropolitan area.
+
+Similarly, the national occupational information
+from O*NET was repeated across the 50 metropolitan
+areas associated with each occupation.
+
+These repeated values are intentional and should
+not be interpreted as additional independent
+metropolitan or occupational estimates.
+
+When developing the subsequent Tableau
+visualizations, I will need to utilize appropriate
+aggregation methods to avoid unnecessarily
+inflating metropolitan-level measurements.
+
+
+## Feature Engineering
+
+### Purpose of Feature Engineering
+
+Following the successful integration of all five
+data sources, I wanted to develop additional
+analytical variables that would provide a more
+meaningful perspective on the research question.
+
+Since the primary objective of this project was
+to investigate career opportunities beyond the
+paycheck, I wanted to consider how regional
+differences in prices and housing costs might
+influence the financial attractiveness of
+different metropolitan areas.
+
+Therefore, I created four additional analytical
+variables using information already available
+within the integrated dataset.
+
+
+### Purchasing-Power-Adjusted Median Annual Wage
+
+While nominal wages provide valuable information
+regarding occupational compensation, metropolitan
+areas vary considerably in their overall price
+levels.
+
+To account for these differences, I calculated
+a purchasing-power-adjusted median annual wage
+using the overall Regional Price Parity index.
+
+The calculation was based on the following
+relationship:
+
+$$
+\text{Adjusted Median Wage} =
+\frac{\text{Median Annual Wage}}
+{\text{Overall RPP}/100}
+$$
+
+A Regional Price Parity index of 100 represents
+the national price benchmark.
+
+An index below 100 indicates an overall regional
+price level below the national benchmark, while
+an index above 100 indicates a higher regional
+price level.
+
+The adjusted wage provides a comparison of
+purchasing power relative to national price
+levels rather than a direct estimate of
+disposable income or take-home pay.
+
+
+### Purchasing-Power-Adjusted 25th-Percentile Wage
+
+Given that the primary audience of this project
+includes graduating college students and
+individuals exploring business analytics career
+opportunities, I also wanted to investigate
+the lower portion of the occupational wage
+distribution.
+
+Therefore, I applied the same regional price
+adjustment to the 25th-percentile annual wage.
+
+$$
+\text{Adjusted P25 Wage} =
+\frac{\text{25th-Percentile Annual Wage}}
+{\text{Overall RPP}/100}
+$$
+
+Although this measure may provide valuable
+compensation context for individuals entering
+the profession, it should not be interpreted
+as a guaranteed or representative starting
+salary.
+
+
+### Annual Median Gross Rent
+
+The original Census dataset provided median
+gross rent as a monthly estimate.
+
+To develop a more consistent comparison with
+annual occupational wage estimates, I converted
+monthly median gross rent into an annual
+equivalent.
+
+$$
+\text{Annual Gross Rent} =
+\text{Monthly Median Gross Rent}\times12
+$$
+
+The resulting variable represents the annualized
+equivalent of the metropolitan median monthly
+gross rent.
+
+
+### Rent-to-Median-Wage Percentage
+
+In addition to investigating purchasing power,
+I wanted to develop a straightforward measure
+of housing affordability relative to occupational
+compensation.
+
+Therefore, I calculated the percentage of an
+occupational median annual wage that would
+be associated with the annualized metropolitan
+median gross rent.
+
+$$
+\text{Rent-to-Wage Percentage} =
+\frac{\text{Annual Gross Rent}}
+{\text{Median Annual Wage}}\times100
+$$
+
+Unlike the original Census rent-burden variable,
+which describes housing costs relative to
+household income, this calculated measure
+compares metropolitan gross rent with
+individual occupational compensation.
+
+The resulting percentage provides an illustrative
+comparison rather than an estimate of the actual
+housing expenses experienced by individual
+workers.
+
+
+### Create the Additional Analytical Variables
+
+```{r merge-feature-engineering}
+final_dataset <- merged_data |>
+  mutate(
+    price_adjusted_median_wage =
+      annual_median_wage / (rpp_all_items / 100),
+
+    price_adjusted_wage_p25 =
+      annual_wage_p25 / (rpp_all_items / 100),
+
+    annual_gross_rent =
+      median_gross_rent * 12,
+
+    rent_to_median_wage_pct =
+      ifelse(
+        annual_median_wage > 0,
+        annual_gross_rent / annual_median_wage * 100,
+        NA_real_
+      )
+  )
+
+dim(final_dataset)
+
+names(final_dataset)
+
+head(final_dataset)
+```
+
+Following the creation of the four analytical
+variables, the resulting dataset contained
+250 observations and 47 variables.
+
+No additional observations were introduced
+throughout the feature engineering process.
+
+
+### Summary of the Additional Analytical Variables
+
+```{r merge-feature-summary}
+feature_summary <- tibble(
+  Variable = c(
+    "price_adjusted_median_wage",
+    "price_adjusted_wage_p25",
+    "annual_gross_rent",
+    "rent_to_median_wage_pct"
+  ),
+  Description = c(
+    "Median annual wage adjusted for regional price levels",
+    "25th-percentile wage adjusted for regional price levels",
+    "Annualized metropolitan median monthly gross rent",
+    "Annual gross rent as a percentage of median annual wage"
+  ),
+  Unit = c(
+    "Dollars at national price levels",
+    "Dollars at national price levels",
+    "Nominal dollars per year",
+    "Percentage"
+  )
+)
+
+knitr::kable(feature_summary)
+```
+
+
+### Investigate Missing Values Following Feature Engineering
+
+```{r merge-feature-missing}
+feature_missing_counts <- final_dataset |>
+  select(
+    price_adjusted_median_wage,
+    price_adjusted_wage_p25,
+    annual_gross_rent,
+    rent_to_median_wage_pct
+  )
+
+colSums(is.na(feature_missing_counts))
+
+sum(is.na(final_dataset))
+```
+
+Following the feature engineering process, I
+identified three additional missing estimate
+cells within the calculated variables.
+
+These missing values were associated with
+the unavailable original occupational wage
+estimates identified during the BLS cleaning
+process.
+
+The purchasing-power-adjusted median wage,
+purchasing-power-adjusted 25th-percentile wage,
+and rent-to-median-wage percentage each contained
+one missing value.
+
+Therefore, the final analytical dataset contained
+18 missing cells in total, including the 15
+original BLS missing estimate cells.
+
+I retained these missing values rather than
+introducing additional assumptions through
+statistical imputation.
+
+
+### Preliminary Investigation of Ohio Metropolitan Areas
+
+Given my personal interest in the economic and
+career opportunities available throughout Ohio,
+I conducted a preliminary inspection of the
+integrated information associated with Cincinnati,
+Cleveland, and Columbus.
+
+```{r merge-ohio-inspection}
+final_dataset |>
+  filter(
+    cbsa %in% c("17410", "17140", "18140")
+  ) |>
+  select(
+    metro_name,
+    occupation,
+    annual_median_wage,
+    price_adjusted_median_wage,
+    median_gross_rent,
+    rent_to_median_wage_pct,
+    employment,
+    location_quotient,
+    unemployment_rate
+  ) |>
+  arrange(occupation, metro_name) |>
+  print(n = Inf, width = Inf)
+```
+
+This preliminary investigation allowed me to
+examine occupational employment, compensation,
+purchasing power, housing affordability, and
+metropolitan economic conditions within the
+same analytical dataset.
+
+For example, the median annual wage for Data
+Scientists in Cleveland was $96,470.
+
+After accounting for regional price differences,
+the purchasing-power-adjusted median annual
+wage was approximately $102,712.
+
+Additionally, the metropolitan median monthly
+gross rent was $1,087, which represented
+approximately 13.5 percent of the occupational
+median annual wage when annualized.
+
+This preliminary observation demonstrated how
+regional price levels and housing costs could
+provide additional context beyond nominal
+occupational compensation.
+
+More comprehensive comparisons and exploratory
+visualizations will be conducted during the
+subsequent validation and descriptive analysis
+stage.
+
+
+### Final Inspection of the Analytical Dataset
+
+```{r merge-final-inspection}
+dim(final_dataset)
+
+n_distinct(final_dataset$cbsa)
+
+n_distinct(final_dataset$soc_code)
+
+colSums(is.na(final_dataset))
+
+summary(final_dataset)
+```
+
+```{r merge-final-duplicates}
+final_duplicates <- final_dataset |>
+  count(cbsa, soc_code) |>
+  filter(n > 1)
+
+final_duplicates
+```
+
+```{r merge-final-verification}
+stopifnot(
+  nrow(final_dataset) == 250,
+  ncol(final_dataset) == 47,
+  n_distinct(final_dataset$cbsa) == 50,
+  n_distinct(final_dataset$soc_code) == 5,
+  nrow(final_duplicates) == 0
+)
+```
+
+The final analytical dataset retained all 250
+metropolitan and occupational combinations,
+with no duplicate geographic and occupational
+observations.
+
+Additional validation of the original and
+calculated variables will be conducted within
+the subsequent validation document.
+
 
 ## Save the final dataset
 
-Write to `../data/processed/`.
+Following the successful integration and feature
+engineering procedures, I saved the final
+analytical dataset in the processed data directory.
+
+```{r merge-save-final}
+write_csv(
+  final_dataset,
+  "../data/processed/final_dataset.csv"
+)
+```
+
+```{r merge-verify-file}
+file.exists(
+  "../data/processed/final_dataset.csv"
+)
+
+stopifnot(
+  file.exists(
+    "../data/processed/final_dataset.csv"
+  )
+)
+```
+
+
+### Final Integration Summary
+
+```{r merge-final-summary}
+final_summary <- tibble(
+  Measurement = c(
+    "Integrated data sources",
+    "Metropolitan areas",
+    "Occupational classifications",
+    "Total observations",
+    "Total variables",
+    "Original integrated variables",
+    "Additional analytical variables",
+    "Duplicate metropolitan-occupation pairs",
+    "Missing metropolitan-occupation combinations",
+    "Missing estimate cells",
+    "LAUS geographic boundary exceptions"
+  ),
+  Count = c(
+    5,
+    n_distinct(final_dataset$cbsa),
+    n_distinct(final_dataset$soc_code),
+    nrow(final_dataset),
+    ncol(final_dataset),
+    ncol(merged_data),
+    ncol(final_dataset) - ncol(merged_data),
+    nrow(final_duplicates),
+    nrow(merged_missing_combinations),
+    sum(is.na(final_dataset)),
+    n_distinct(
+      final_dataset$cbsa[
+        final_dataset$laus_boundary_exception
+      ]
+    )
+  )
+)
+
+knitr::kable(final_summary)
+```
+
+Following the completion of the integration process,
+I successfully combined five individual data
+sources into a comprehensive analytical dataset.
+
+The resulting dataset incorporated information
+related to occupational employment, compensation,
+regional price levels, housing affordability,
+metropolitan economic conditions, transportation,
+and occupational preparation.
+
+I also created four additional analytical
+variables to support a more comprehensive
+comparison of the financial opportunities
+associated with different metropolitan areas.
+
+I utilized ChatGPT 6.2 assistance during portions of this implementation and reviewed the integration procedures and Console outputs to ensure the dataset remained consistent
+with the intended analytic structure.
+
+The final dataset established the foundation
+for the subsequent data validation, descriptive
+analysis, and Tableau visualizations.
+
+Through the remaining stages, I will investigate
+how the combination of employment opportunities,
+compensation, purchasing power, and affordability
+may influence the attractiveness of different
+metropolitan areas for individuals pursuing
+careers in business analytics.
