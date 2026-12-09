@@ -1,0 +1,2724 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20263.26.1022.1645                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='7d4d61612b1f6e8f53df645ba5fd0176ec669edc07ae587b52f3e81a3beeb970' _.fcp.WorkbookFingerprinting.true...creator-author-id='7d4d61612b1f6e8f53df645ba5fd0176ec669edc07ae587b52f3e81a3beeb970' _.fcp.WorkbookFingerprinting.true...creator-license-type='paid' _.fcp.WorkbookFingerprinting.true...creator-machine-id='7d4d61612b1f6e8f53df645ba5fd0176ec669edc07ae587b52f3e81a3beeb970' _.fcp.WorkbookFingerprinting.true...license-type='paid' _.fcp.WorkbookFingerprinting.true...machine-id='7d4d61612b1f6e8f53df645ba5fd0176ec669edc07ae587b52f3e81a3beeb970' original-version='18.1' source-build='2026.3.0 (20263.26.1022.1645)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IndividualControlFormatting />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+    <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='final_dataset' inline='true' name='federated.0dx4wnl05lxiux18rawkx0958883' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='final_dataset' name='textscan.1t1z40t13e7p7e195swmz01hofmv'>
+            <connection class='textscan' directory='Data/processed' filename='final_dataset.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.1t1z40t13e7p7e195swmz01hofmv' name='final_dataset.csv' table='[final_dataset#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='cbsa' ordinal='0' />
+            <column datatype='string' name='oews_metro_name' ordinal='1' />
+            <column datatype='string' name='soc_code' ordinal='2' />
+            <column datatype='string' name='occupation' ordinal='3' />
+            <column datatype='integer' name='employment' ordinal='4' />
+            <column datatype='real' name='employment_rse_pct' ordinal='5' />
+            <column datatype='real' name='jobs_per_1000' ordinal='6' />
+            <column datatype='real' name='location_quotient' ordinal='7' />
+            <column datatype='integer' name='annual_mean_wage' ordinal='8' />
+            <column datatype='real' name='mean_wage_rse_pct' ordinal='9' />
+            <column datatype='integer' name='annual_wage_p10' ordinal='10' />
+            <column datatype='integer' name='annual_wage_p25' ordinal='11' />
+            <column datatype='integer' name='annual_median_wage' ordinal='12' />
+            <column datatype='integer' name='annual_wage_p75' ordinal='13' />
+            <column datatype='integer' name='annual_wage_p90' ordinal='14' />
+            <column datatype='string' name='metro_name' ordinal='15' />
+            <column datatype='integer' name='population' ordinal='16' />
+            <column datatype='integer' name='median_household_income' ordinal='17' />
+            <column datatype='integer' name='household_income_moe' ordinal='18' />
+            <column datatype='integer' name='median_gross_rent' ordinal='19' />
+            <column datatype='integer' name='gross_rent_moe' ordinal='20' />
+            <column datatype='integer' name='median_home_value' ordinal='21' />
+            <column datatype='integer' name='home_value_moe' ordinal='22' />
+            <column datatype='real' name='median_rent_burden_pct' ordinal='23' />
+            <column datatype='real' name='rent_burden_moe' ordinal='24' />
+            <column datatype='integer' name='total_workers' ordinal='25' />
+            <column datatype='integer' name='public_transit_workers' ordinal='26' />
+            <column datatype='integer' name='work_from_home_workers' ordinal='27' />
+            <column datatype='integer' name='population_rank' ordinal='28' />
+            <column datatype='real' name='public_transit_pct' ordinal='29' />
+            <column datatype='real' name='work_from_home_pct' ordinal='30' />
+            <column datatype='real' name='rpp_all_items' ordinal='31' />
+            <column datatype='real' name='rpp_goods' ordinal='32' />
+            <column datatype='real' name='rpp_housing' ordinal='33' />
+            <column datatype='real' name='rpp_utilities' ordinal='34' />
+            <column datatype='real' name='rpp_other_services' ordinal='35' />
+            <column datatype='string' name='laus_metro_name' ordinal='36' />
+            <column datatype='real' name='unemployment_rate' ordinal='37' />
+            <column datatype='boolean' name='laus_boundary_exception' ordinal='38' />
+            <column datatype='string' name='onet_code' ordinal='39' />
+            <column datatype='string' name='onet_occupation' ordinal='40' />
+            <column datatype='integer' name='job_zone' ordinal='41' />
+            <column datatype='boolean' name='bright_outlook' ordinal='42' />
+            <column datatype='real' name='price_adjusted_median_wage' ordinal='43' />
+            <column datatype='real' name='price_adjusted_wage_p25' ordinal='44' />
+            <column datatype='integer' name='annual_gross_rent' ordinal='45' />
+            <column datatype='real' name='rent_to_median_wage_pct' ordinal='46' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cbsa</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[cbsa]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>cbsa</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>oews_metro_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[oews_metro_name]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>oews_metro_name</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>soc_code</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[soc_code]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>soc_code</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>occupation</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[occupation]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>occupation</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>employment</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[employment]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>employment</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>employment_rse_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[employment_rse_pct]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>employment_rse_pct</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>jobs_per_1000</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[jobs_per_1000]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>jobs_per_1000</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>location_quotient</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[location_quotient]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>location_quotient</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_mean_wage</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[annual_mean_wage]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>annual_mean_wage</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>mean_wage_rse_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[mean_wage_rse_pct]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>mean_wage_rse_pct</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_wage_p10</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[annual_wage_p10]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>annual_wage_p10</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_wage_p25</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[annual_wage_p25]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>annual_wage_p25</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_median_wage</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[annual_median_wage]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>annual_median_wage</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_wage_p75</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[annual_wage_p75]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>annual_wage_p75</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_wage_p90</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[annual_wage_p90]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>annual_wage_p90</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>metro_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[metro_name]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>metro_name</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>population</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[population]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>population</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>median_household_income</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[median_household_income]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>median_household_income</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>household_income_moe</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[household_income_moe]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>household_income_moe</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>median_gross_rent</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[median_gross_rent]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>median_gross_rent</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>gross_rent_moe</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[gross_rent_moe]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>gross_rent_moe</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>median_home_value</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[median_home_value]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>median_home_value</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>home_value_moe</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[home_value_moe]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>home_value_moe</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>median_rent_burden_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[median_rent_burden_pct]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>median_rent_burden_pct</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rent_burden_moe</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[rent_burden_moe]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>rent_burden_moe</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_workers</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[total_workers]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>total_workers</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>public_transit_workers</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[public_transit_workers]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>public_transit_workers</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>work_from_home_workers</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[work_from_home_workers]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>work_from_home_workers</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>population_rank</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[population_rank]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>population_rank</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>public_transit_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[public_transit_pct]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>public_transit_pct</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>work_from_home_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[work_from_home_pct]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>work_from_home_pct</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rpp_all_items</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[rpp_all_items]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>rpp_all_items</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rpp_goods</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[rpp_goods]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>rpp_goods</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rpp_housing</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[rpp_housing]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>rpp_housing</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rpp_utilities</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[rpp_utilities]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>rpp_utilities</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rpp_other_services</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[rpp_other_services]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>rpp_other_services</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>laus_metro_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[laus_metro_name]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>laus_metro_name</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>unemployment_rate</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[unemployment_rate]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>unemployment_rate</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>laus_boundary_exception</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[laus_boundary_exception]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>laus_boundary_exception</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>onet_code</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[onet_code]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>onet_code</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>onet_occupation</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[onet_occupation]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>onet_occupation</remote-alias>
+            <ordinal>40</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>job_zone</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[job_zone]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>job_zone</remote-alias>
+            <ordinal>41</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>bright_outlook</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[bright_outlook]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>bright_outlook</remote-alias>
+            <ordinal>42</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>price_adjusted_median_wage</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[price_adjusted_median_wage]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>price_adjusted_median_wage</remote-alias>
+            <ordinal>43</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>price_adjusted_wage_p25</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[price_adjusted_wage_p25]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>price_adjusted_wage_p25</remote-alias>
+            <ordinal>44</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annual_gross_rent</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[annual_gross_rent]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>annual_gross_rent</remote-alias>
+            <ordinal>45</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rent_to_median_wage_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[rent_to_median_wage_pct]</local-name>
+            <parent-name>[final_dataset.csv]</parent-name>
+            <remote-alias>rent_to_median_wage_pct</remote-alias>
+            <ordinal>46</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[final_dataset.csv_3019A519731941CABB100CFE164367E4]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype='string' name='[:Measure Names]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;[federated.0dx4wnl05lxiux18rawkx0958883].[avg:annual_median_wage:qk]&quot;' value='Nominal Wage' />
+          <alias key='&quot;[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]&quot;' value='Adjusted Wage' />
+        </aliases>
+      </column>
+      <column caption='Ohio Metro' datatype='string' name='[Calculation_0153387922055169]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [metro_name] WHEN &quot;Cincinnati, OH-KY-IN&quot; THEN &quot;Cincinnati&quot; WHEN &quot;Cleveland, OH&quot; THEN &quot;Cleveland&quot; WHEN &quot;Columbus, OH&quot; THEN &quot;Columbus&quot; ELSE &quot;Other Metropolitan Areas&quot; END' />
+      </column>
+      <column caption='Occupation Display' datatype='string' name='[Calculation_0153387925020676]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [occupation] = &quot;Market Research Analysts and Marketing Specialists&quot; THEN &quot;Market Research Analysts&quot; ELSE [occupation] END' />
+      </column>
+      <column caption='final_dataset.csv' datatype='table' name='[__tableau_internal_object_id__].[final_dataset.csv_3019A519731941CABB100CFE164367E4]' role='measure' type='quantitative' />
+      <column caption='Annual Gross Rent' datatype='integer' name='[annual_gross_rent]' role='measure' type='quantitative' />
+      <column caption='Annual Mean Wage' datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[annual_mean_wage]' role='measure' type='quantitative' />
+      <column caption='Annual Median Wage' datatype='integer' name='[annual_median_wage]' role='measure' type='quantitative' />
+      <column caption='Annual Wage P10' datatype='integer' name='[annual_wage_p10]' role='measure' type='quantitative' />
+      <column caption='Annual Wage P25' datatype='integer' name='[annual_wage_p25]' role='measure' type='quantitative' />
+      <column caption='Annual Wage P75' datatype='integer' name='[annual_wage_p75]' role='measure' type='quantitative' />
+      <column caption='Annual Wage P90' datatype='integer' name='[annual_wage_p90]' role='measure' type='quantitative' />
+      <column caption='Bright Outlook' datatype='boolean' name='[bright_outlook]' role='dimension' type='nominal' />
+      <column caption='Cbsa' datatype='string' name='[cbsa]' role='dimension' semantic-role='[CMSA].[Name]' type='nominal' />
+      <column caption='Employment' datatype='integer' default-format='n#,##0;-#,##0' name='[employment]' role='measure' type='quantitative' />
+      <column caption='Employment Rse Pct' datatype='real' name='[employment_rse_pct]' role='measure' type='quantitative' />
+      <column caption='Gross Rent Moe' datatype='integer' name='[gross_rent_moe]' role='measure' type='quantitative' />
+      <column caption='Home Value Moe' datatype='integer' name='[home_value_moe]' role='measure' type='quantitative' />
+      <column caption='Household Income Moe' datatype='integer' name='[household_income_moe]' role='measure' type='quantitative' />
+      <column caption='Job Zone' datatype='integer' name='[job_zone]' role='measure' type='quantitative' />
+      <column caption='Jobs Per 1000' datatype='real' name='[jobs_per_1000]' role='measure' type='quantitative' />
+      <column caption='Laus Boundary Exception' datatype='boolean' name='[laus_boundary_exception]' role='dimension' type='nominal' />
+      <column caption='Laus Metro Name' datatype='string' name='[laus_metro_name]' role='dimension' type='nominal' />
+      <column caption='Location Quotient' datatype='real' default-format='n#,##0.00;-#,##0.00' name='[location_quotient]' role='measure' type='quantitative' />
+      <column caption='Mean Wage Rse Pct' datatype='real' name='[mean_wage_rse_pct]' role='measure' type='quantitative' />
+      <column caption='Median Gross Rent' datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[median_gross_rent]' role='measure' type='quantitative' />
+      <column caption='Median Home Value' datatype='integer' name='[median_home_value]' role='measure' type='quantitative' />
+      <column caption='Median Household Income' datatype='integer' name='[median_household_income]' role='measure' type='quantitative' />
+      <column caption='Median Rent Burden Pct' datatype='real' name='[median_rent_burden_pct]' role='measure' type='quantitative' />
+      <column caption='Metro Name' datatype='string' name='[metro_name]' role='dimension' type='nominal' />
+      <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+      <column caption='Oews Metro Name' datatype='string' name='[oews_metro_name]' role='dimension' type='nominal' />
+      <column caption='Onet Code' datatype='string' name='[onet_code]' role='dimension' type='nominal' />
+      <column caption='Onet Occupation' datatype='string' name='[onet_occupation]' role='dimension' type='nominal' />
+      <column caption='Population' datatype='integer' name='[population]' role='measure' type='quantitative' />
+      <column caption='Population Rank' datatype='integer' name='[population_rank]' role='measure' type='quantitative' />
+      <column caption='Price Adjusted Median Wage' datatype='real' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[price_adjusted_median_wage]' role='measure' type='quantitative' />
+      <column caption='Price Adjusted Wage P25' datatype='real' name='[price_adjusted_wage_p25]' role='measure' type='quantitative' />
+      <column caption='Public Transit Pct' datatype='real' name='[public_transit_pct]' role='measure' type='quantitative' />
+      <column caption='Public Transit Workers' datatype='integer' name='[public_transit_workers]' role='measure' type='quantitative' />
+      <column caption='Rent Burden Moe' datatype='real' name='[rent_burden_moe]' role='measure' type='quantitative' />
+      <column caption='Rent To Median Wage Pct' datatype='real' default-format='n#,##0.00&quot;%&quot;;-#,##0.00&quot;%&quot;' name='[rent_to_median_wage_pct]' role='measure' type='quantitative' />
+      <column caption='Rpp All Items' datatype='real' name='[rpp_all_items]' role='measure' type='quantitative' />
+      <column caption='Rpp Goods' datatype='real' name='[rpp_goods]' role='measure' type='quantitative' />
+      <column caption='Rpp Housing' datatype='real' name='[rpp_housing]' role='measure' type='quantitative' />
+      <column caption='Rpp Other Services' datatype='real' name='[rpp_other_services]' role='measure' type='quantitative' />
+      <column caption='Rpp Utilities' datatype='real' name='[rpp_utilities]' role='measure' type='quantitative' />
+      <column caption='Soc Code' datatype='string' name='[soc_code]' role='dimension' type='nominal' />
+      <column caption='Total Workers' datatype='integer' name='[total_workers]' role='measure' type='quantitative' />
+      <column caption='Unemployment Rate' datatype='real' default-format='n#,##0.00&quot;%&quot;;-#,##0.00&quot;%&quot;' name='[unemployment_rate]' role='measure' type='quantitative' />
+      <column caption='Work From Home Pct' datatype='real' name='[work_from_home_pct]' role='measure' type='quantitative' />
+      <column caption='Work From Home Workers' datatype='integer' name='[work_from_home_workers]' role='measure' type='quantitative' />
+      <column-instance column='[annual_median_wage]' derivation='Avg' name='[avg:annual_median_wage:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[price_adjusted_median_wage]' derivation='Avg' name='[avg:price_adjusted_median_wage:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[Calculation_0153387922055169]' derivation='None' name='[none:Calculation_0153387922055169:nk]' pivot='key' type='nominal' />
+      <column-instance column='[Calculation_0153387925020676]' derivation='None' name='[none:Calculation_0153387925020676:nk]' pivot='key' type='nominal' />
+      <column-instance column='[metro_name]' derivation='None' name='[none:metro_name:nk]' pivot='key' type='nominal' />
+      <column-instance column='[occupation]' derivation='None' name='[none:occupation:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:occupation:nk]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;Computer Systems Analysts&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;Data Scientists&quot;</bucket>
+            </map>
+            <map to='#9c755f'>
+              <bucket>&quot;Operations Research Analysts&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;Management Analysts&quot;</bucket>
+            </map>
+            <map to='#ff9da7'>
+              <bucket>&quot;Market Research Analysts and Marketing Specialists&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[none:Calculation_0153387922055169:nk]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;Cincinnati&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;Cleveland&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;Columbus&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;Other Metropolitan Areas&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[none:Calculation_0153387925020676:nk]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;Computer Systems Analysts&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;Data Scientists&quot;</bucket>
+            </map>
+            <map to='#9c755f'>
+              <bucket>&quot;Operations Research Analysts&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;Management Analysts&quot;</bucket>
+            </map>
+            <map to='#ff9da7'>
+              <bucket>&quot;Market Research Analysts&quot;</bucket>
+            </map>
+            <map to='#ff9da7'>
+              <bucket>&quot;Market Research Analysts and Marketing Specialists&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[none:metro_name:nk]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;San Jose-Sunnyvale-Santa Clara, CA&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;Nashville-Davidson--Murfreesboro--Franklin, TN&quot;</bucket>
+            </map>
+            <map to='#76b7b2'>
+              <bucket>&quot;Charlotte-Concord-Gastonia, NC-SC&quot;</bucket>
+            </map>
+            <map to='#9c755f'>
+              <bucket>&quot;Salt Lake City-Murray, UT&quot;</bucket>
+            </map>
+            <map to='#b07aa1'>
+              <bucket>&quot;Washington-Arlington-Alexandria, DC-VA-MD-WV&quot;</bucket>
+            </map>
+            <map to='#bab0ac'>
+              <bucket>&quot;Richmond, VA&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;Seattle-Tacoma-Bellevue, WA&quot;</bucket>
+            </map>
+            <map to='#edc948'>
+              <bucket>&quot;Austin-Round Rock-San Marcos, TX&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;San Francisco-Oakland-Fremont, CA&quot;</bucket>
+            </map>
+            <map to='#ff9da7'>
+              <bucket>&quot;Boston-Cambridge-Newton, MA-NH&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.0dx4wnl05lxiux18rawkx0958883].[avg:annual_median_wage:qk]&quot;</bucket>
+            </map>
+            <map to='#59a14f'>
+              <bucket>&quot;[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='final_dataset.csv' id='final_dataset.csv_3019A519731941CABB100CFE164367E4'>
+            <properties context=''>
+              <relation connection='textscan.1t1z40t13e7p7e195swmz01hofmv' name='final_dataset.csv' table='[final_dataset#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='string' name='cbsa' ordinal='0' />
+                  <column datatype='string' name='oews_metro_name' ordinal='1' />
+                  <column datatype='string' name='soc_code' ordinal='2' />
+                  <column datatype='string' name='occupation' ordinal='3' />
+                  <column datatype='integer' name='employment' ordinal='4' />
+                  <column datatype='real' name='employment_rse_pct' ordinal='5' />
+                  <column datatype='real' name='jobs_per_1000' ordinal='6' />
+                  <column datatype='real' name='location_quotient' ordinal='7' />
+                  <column datatype='integer' name='annual_mean_wage' ordinal='8' />
+                  <column datatype='real' name='mean_wage_rse_pct' ordinal='9' />
+                  <column datatype='integer' name='annual_wage_p10' ordinal='10' />
+                  <column datatype='integer' name='annual_wage_p25' ordinal='11' />
+                  <column datatype='integer' name='annual_median_wage' ordinal='12' />
+                  <column datatype='integer' name='annual_wage_p75' ordinal='13' />
+                  <column datatype='integer' name='annual_wage_p90' ordinal='14' />
+                  <column datatype='string' name='metro_name' ordinal='15' />
+                  <column datatype='integer' name='population' ordinal='16' />
+                  <column datatype='integer' name='median_household_income' ordinal='17' />
+                  <column datatype='integer' name='household_income_moe' ordinal='18' />
+                  <column datatype='integer' name='median_gross_rent' ordinal='19' />
+                  <column datatype='integer' name='gross_rent_moe' ordinal='20' />
+                  <column datatype='integer' name='median_home_value' ordinal='21' />
+                  <column datatype='integer' name='home_value_moe' ordinal='22' />
+                  <column datatype='real' name='median_rent_burden_pct' ordinal='23' />
+                  <column datatype='real' name='rent_burden_moe' ordinal='24' />
+                  <column datatype='integer' name='total_workers' ordinal='25' />
+                  <column datatype='integer' name='public_transit_workers' ordinal='26' />
+                  <column datatype='integer' name='work_from_home_workers' ordinal='27' />
+                  <column datatype='integer' name='population_rank' ordinal='28' />
+                  <column datatype='real' name='public_transit_pct' ordinal='29' />
+                  <column datatype='real' name='work_from_home_pct' ordinal='30' />
+                  <column datatype='real' name='rpp_all_items' ordinal='31' />
+                  <column datatype='real' name='rpp_goods' ordinal='32' />
+                  <column datatype='real' name='rpp_housing' ordinal='33' />
+                  <column datatype='real' name='rpp_utilities' ordinal='34' />
+                  <column datatype='real' name='rpp_other_services' ordinal='35' />
+                  <column datatype='string' name='laus_metro_name' ordinal='36' />
+                  <column datatype='real' name='unemployment_rate' ordinal='37' />
+                  <column datatype='boolean' name='laus_boundary_exception' ordinal='38' />
+                  <column datatype='string' name='onet_code' ordinal='39' />
+                  <column datatype='string' name='onet_occupation' ordinal='40' />
+                  <column datatype='integer' name='job_zone' ordinal='41' />
+                  <column datatype='boolean' name='bright_outlook' ordinal='42' />
+                  <column datatype='real' name='price_adjusted_median_wage' ordinal='43' />
+                  <column datatype='real' name='price_adjusted_wage_p25' ordinal='44' />
+                  <column datatype='integer' name='annual_gross_rent' ordinal='45' />
+                  <column datatype='real' name='rent_to_median_wage_pct' ordinal='46' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Highlight 1 (generated)' name='[Action1_E0F1C505FB3B46FBA88C84B402211616]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='03 - Housing and Living Conditions' type='sheet' />
+      <command command='tsc:brush'>
+        <param name='field-captions' value='Ohio Metro' />
+        <param name='target' value='03 - Housing and Living Conditions' />
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name='01 - Employment Markets'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#17324d' fontsize='18'>Largest Employment Markets by Occupation</run>
+            <run>&#10;Top 10 Metropolitan Areas </run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>Source: BLS Occupational Employment and Wage Statistics, May 2024. Employment estimates represent existing positions, not job openings.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+            <column-instance column='[location_quotient]' derivation='Avg' name='[avg:location_quotient:qk]' pivot='key' type='quantitative' />
+            <column caption='Employment' datatype='integer' default-format='n#,##0;-#,##0' name='[employment]' role='measure' type='quantitative' />
+            <column caption='Location Quotient' datatype='real' default-format='n#,##0.00;-#,##0.00' name='[location_quotient]' role='measure' type='quantitative' />
+            <column caption='Metro Name' datatype='string' name='[metro_name]' role='dimension' type='nominal' />
+            <column-instance column='[metro_name]' derivation='None' name='[none:metro_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[occupation]' derivation='None' name='[none:occupation:nk]' pivot='key' type='nominal' />
+            <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+            <column-instance column='[employment]' derivation='Sum' name='[sum:employment:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]'>
+            <groupfilter count='10' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>
+              <groupfilter direction='DESC' expression='SUM([employment])' function='order' user:ui-marker='order'>
+                <groupfilter function='level-members' level='[none:metro_name:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+              </groupfilter>
+            </groupfilter>
+          </filter>
+          <computed-sort column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]' direction='DESC' using='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' />
+          <filter class='categorical' column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' context='true' filter-group='3'>
+            <groupfilter function='member' level='[none:occupation:nk]' member='&quot;Data Scientists&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]</column>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' scope='cols' value='Estimated Occupational Employment' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]' value='328' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]' />
+              <text column='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]</rows>
+        <cols>[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]</cols>
+      </table>
+      <simple-id uuid='{8DDCDB73-3E03-48BA-A4CE-23E7A521CBA2}' />
+    </worksheet>
+    <worksheet name='02 - Beyond the Paycheck'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#17324d' fontsize='18'>Beyond the Paycheck: Nominal vs. Adjusted Wages</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>Top 10 Metropolitan Areas by Adjusted Median Wage | 2024</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>Sources: BLS Occupational Employment and Wage Statistics and BEA Regional Price Parities, 2024. Adjusted wages represent purchasing power relative to national price levels, not take-home pay.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+            <column caption='Annual Median Wage' datatype='integer' name='[annual_median_wage]' role='measure' type='quantitative' />
+            <column-instance column='[annual_median_wage]' derivation='Avg' name='[avg:annual_median_wage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[price_adjusted_median_wage]' derivation='Avg' name='[avg:price_adjusted_median_wage:qk]' pivot='key' type='quantitative' />
+            <column caption='Metro Name' datatype='string' name='[metro_name]' role='dimension' type='nominal' />
+            <column-instance column='[metro_name]' derivation='None' name='[none:metro_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[occupation]' derivation='None' name='[none:occupation:nk]' pivot='key' type='nominal' />
+            <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+            <column caption='Price Adjusted Median Wage' datatype='real' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[price_adjusted_median_wage]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0dx4wnl05lxiux18rawkx0958883].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.0dx4wnl05lxiux18rawkx0958883].[avg:annual_median_wage:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]'>
+            <groupfilter count='10' end='top' function='end' units='records' user:ui-marker='end' user:ui-top-by-field='true'>
+              <groupfilter direction='DESC' expression='AVG([price_adjusted_median_wage])' function='order' user:ui-marker='order'>
+                <groupfilter function='level-members' level='[none:metro_name:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+              </groupfilter>
+            </groupfilter>
+          </filter>
+          <computed-sort column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]' direction='DESC' using='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' />
+          <filter class='categorical' column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' context='true'>
+            <groupfilter function='member' level='[none:occupation:nk]' member='&quot;Data Scientists&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]</column>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]</column>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[Multiple Values]' scope='cols' value='Median Annual Wage' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-align' field='[federated.0dx4wnl05lxiux18rawkx0958883].[Multiple Values]' value='left' />
+            <format attr='wrap' field='[federated.0dx4wnl05lxiux18rawkx0958883].[Multiple Values]' value='off' />
+            <format attr='text-orientation' field='[federated.0dx4wnl05lxiux18rawkx0958883].[Multiple Values]' value='0' />
+            <format attr='vertical-align' field='[federated.0dx4wnl05lxiux18rawkx0958883].[Multiple Values]' value='center' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' value='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:annual_median_wage:qk]' value='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]' value='268' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[Multiple Values]' value='c&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K)' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0dx4wnl05lxiux18rawkx0958883].[:Measure Names]' />
+              <text column='[federated.0dx4wnl05lxiux18rawkx0958883].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk] / [federated.0dx4wnl05lxiux18rawkx0958883].[:Measure Names])</rows>
+        <cols>[federated.0dx4wnl05lxiux18rawkx0958883].[Multiple Values]</cols>
+      </table>
+      <simple-id uuid='{2A6C478C-2A55-40DE-B303-E9AB6D17F86D}' />
+    </worksheet>
+    <worksheet name='03 - Lower-End Compensation'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#17324d' fontsize='18'>Lower-End Compensation Across Career Pathways</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>Distribution of Adjusted 25th-Percentile Wages Across 50 Metropolitan Areas | 2024</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>Sources: BLS Occupational Employment and Wage Statistics and BEA Regional Price Parities, 2024. The 25th-percentile wage is not a guaranteed starting salary. Unavailable estimates are excluded.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+            <column caption='Occupation Display' datatype='string' name='[Calculation_0153387925020676]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [occupation] = &quot;Market Research Analysts and Marketing Specialists&quot; THEN &quot;Market Research Analysts&quot; ELSE [occupation] END' />
+            </column>
+            <column-instance column='[price_adjusted_wage_p25]' derivation='Avg' name='[avg:price_adjusted_wage_p25:qk]' pivot='key' type='quantitative' />
+            <column caption='Metro Name' datatype='string' name='[metro_name]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_0153387925020676]' derivation='None' name='[none:Calculation_0153387925020676:nk]' pivot='key' type='nominal' />
+            <column-instance column='[metro_name]' derivation='None' name='[none:metro_name:nk]' pivot='key' type='nominal' />
+            <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+            <column caption='Price Adjusted Wage P25' datatype='real' name='[price_adjusted_wage_p25]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_wage_p25:qk]' included-values='non-null' />
+          <slices>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_wage_p25:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_wage_p25:qk]' scope='cols' value='Price-Adjusted 25th-Percentile Annual Wage' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_wage_p25:qk]' value='c&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K)' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <lod column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]' />
+            </encodings>
+            <reference-line axis-column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_wage_p25:qk]' boxplot-mark-exclusion='false' boxplot-whisker-type='standard' enable-instant-analytics='true' formula='average' id='refline0' label-type='automatic' probability='95' scope='per-cell' symmetric='false' value-column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_wage_p25:qk]' z-order='1' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='0.25' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]</rows>
+        <cols>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_wage_p25:qk]</cols>
+      </table>
+      <simple-id uuid='{58E05C6A-E426-488C-B1CA-F5FCFE568A1C}' />
+    </worksheet>
+    <worksheet name='04 - Housing Affordability'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#17324d' fontsize='18'>Housing Affordability and Purchasing Power</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>Financial Trade-offs Across Metropolitan Areas and Career Pathways | 2024</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>Sources: U.S. Census ACS, BLS OEWS, and BEA Regional Price Parities, 2024. Rent-to-wage percentages compare annualized metropolitan median gross rent with occupational median wages and do not represent individual household budgets. One observation was excluded due to unavailable wage estimates for Management Analysts in Atlanta.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+            <column caption='Occupation Display' datatype='string' name='[Calculation_0153387925020676]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [occupation] = &quot;Market Research Analysts and Marketing Specialists&quot; THEN &quot;Market Research Analysts&quot; ELSE [occupation] END' />
+            </column>
+            <column-instance column='[price_adjusted_median_wage]' derivation='Avg' name='[avg:price_adjusted_median_wage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[rent_to_median_wage_pct]' derivation='Avg' name='[avg:rent_to_median_wage_pct:qk]' pivot='key' type='quantitative' />
+            <column caption='Metro Name' datatype='string' name='[metro_name]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_0153387925020676]' derivation='None' name='[none:Calculation_0153387925020676:nk]' pivot='key' type='nominal' />
+            <column-instance column='[metro_name]' derivation='None' name='[none:metro_name:nk]' pivot='key' type='nominal' />
+            <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+            <column caption='Price Adjusted Median Wage' datatype='real' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[price_adjusted_median_wage]' role='measure' type='quantitative' />
+            <column caption='Rent To Median Wage Pct' datatype='real' default-format='n#,##0.00&quot;%&quot;;-#,##0.00&quot;%&quot;' name='[rent_to_median_wage_pct]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]' included-values='non-null' />
+          <filter class='categorical' column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]'>
+            <groupfilter function='level-members' level='[none:Calculation_0153387925020676:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]</column>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' domain-expand='false' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' field-type='quantitative' max='165807.65928679125' min='48080.124783823318' range-type='fixed' scope='rows' type='space' />
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' scope='rows' value='Price-Adjusted Median Annual Wage' />
+            <encoding attr='space' class='0' domain-expand='false' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]' field-type='quantitative' max='36.63990585028057' min='11.618332701999352' range-type='fixed' scope='cols' type='space' />
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]' scope='cols' value='Annual Gross Rent as a Percentage of Median Wage (%)' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]' value='n#,##0.0&quot;%&quot;;-#,##0.0&quot;%&quot;' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' value='c&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K)' />
+          </style-rule>
+          <style-rule element='legend'>
+            <format attr='col-width' field='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]' value='240' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <lod column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]' />
+              <color column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-transparency' value='180' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]</rows>
+        <cols>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]</cols>
+      </table>
+      <simple-id uuid='{124B33A1-060F-4A09-99CC-AAB8E2E8BCCB}' />
+    </worksheet>
+    <worksheet name='05 - Occupational Concentration'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#17324d' fontsize='18'>Specialization and Purchasing Power</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>Employment Market Size, Specialization, and Adjusted Compensation </run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>Sources: BLS Occupational Employment and Wage Statistics and BEA Regional Price Parities, 2024. A location quotient of 1 represents the national concentration benchmark. Bubble size represents reported occupational employment. Observations with unavailable estimates are excluded, including Data Scientists in Salt Lake City and Management Analysts in Atlanta.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+            <column-instance column='[location_quotient]' derivation='Avg' name='[avg:location_quotient:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[price_adjusted_median_wage]' derivation='Avg' name='[avg:price_adjusted_median_wage:qk]' pivot='key' type='quantitative' />
+            <column caption='Employment' datatype='integer' default-format='n#,##0;-#,##0' name='[employment]' role='measure' type='quantitative' />
+            <column caption='Location Quotient' datatype='real' default-format='n#,##0.00;-#,##0.00' name='[location_quotient]' role='measure' type='quantitative' />
+            <column caption='Metro Name' datatype='string' name='[metro_name]' role='dimension' type='nominal' />
+            <column-instance column='[metro_name]' derivation='None' name='[none:metro_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[occupation]' derivation='None' name='[none:occupation:nk]' pivot='key' type='nominal' />
+            <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+            <column caption='Price Adjusted Median Wage' datatype='real' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[price_adjusted_median_wage]' role='measure' type='quantitative' />
+            <column-instance column='[employment]' derivation='Sum' name='[sum:employment:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]' included-values='non-null' />
+          <filter class='categorical' column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' context='true' filter-group='3'>
+            <groupfilter function='member' level='[none:occupation:nk]' member='&quot;Data Scientists&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]</column>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' domain-expand='false' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' field-type='quantitative' scope='rows' type='space' />
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' scope='rows' value='Price-Adjusted Median Annual Wage' />
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]' scope='cols' value='Occupational Location Quotient' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' value='c&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K)' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='size' field='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' field-type='quantitative' max-size='1' min-size='0' type='quantsize' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+          </style-rule>
+          <style-rule element='legend-title'>
+            <format attr='text-align' field='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' id='legend-size' value='auto' />
+          </style-rule>
+          <style-rule element='legend-title-text'>
+            <format attr='size' field='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' value='Estimated Employment'>
+              <formatted-text>
+                <run fontalignment='0' fontcolor='#000000'>Estimated Employment</run>
+              </formatted-text>
+            </format>
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <lod column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]' />
+              <size column='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' />
+            </encodings>
+            <reference-line axis-column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]' enable-instant-analytics='true' formula='constant' id='refline0' label='National Benchmark: 1.00' label-type='custom' scope='per-pane' value='1.0' value-column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]' z-order='1' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='2' />
+                <format attr='mark-transparency' value='167' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]</rows>
+        <cols>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]</cols>
+      </table>
+      <simple-id uuid='{C15DCD1C-D1F7-45DB-992D-36EFEE68CB40}' />
+    </worksheet>
+    <worksheet name='06 - Commuting Patterns'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#17324d' fontsize='18'>Transportation and Work-from-Home Patterns</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>Commuting Characteristics Across 50 Metropolitan Areas | 2024</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>Sources: U.S. Census American Community Survey, 2024; BLS Local Area Unemployment Statistics, 2024 (unemployment tooltip). Commuting percentages describe the metropolitan workforce, not occupation-specific remote job availability.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+            <column caption='Ohio Metro' datatype='string' name='[Calculation_0153387922055169]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [metro_name] WHEN &quot;Cincinnati, OH-KY-IN&quot; THEN &quot;Cincinnati&quot; WHEN &quot;Cleveland, OH&quot; THEN &quot;Cleveland&quot; WHEN &quot;Columbus, OH&quot; THEN &quot;Columbus&quot; ELSE &quot;Other Metropolitan Areas&quot; END' />
+            </column>
+            <column-instance column='[median_gross_rent]' derivation='Avg' name='[avg:median_gross_rent:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[population]' derivation='Avg' name='[avg:population:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[public_transit_pct]' derivation='Avg' name='[avg:public_transit_pct:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[unemployment_rate]' derivation='Avg' name='[avg:unemployment_rate:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[work_from_home_pct]' derivation='Avg' name='[avg:work_from_home_pct:qk]' pivot='key' type='quantitative' />
+            <column caption='Median Gross Rent' datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[median_gross_rent]' role='measure' type='quantitative' />
+            <column caption='Metro Name' datatype='string' name='[metro_name]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_0153387922055169]' derivation='None' name='[none:Calculation_0153387922055169:nk]' pivot='key' type='nominal' />
+            <column-instance column='[metro_name]' derivation='None' name='[none:metro_name:nk]' pivot='key' type='nominal' />
+            <column caption='Population' datatype='integer' name='[population]' role='measure' type='quantitative' />
+            <column caption='Public Transit Pct' datatype='real' name='[public_transit_pct]' role='measure' type='quantitative' />
+            <column caption='Unemployment Rate' datatype='real' default-format='n#,##0.00&quot;%&quot;;-#,##0.00&quot;%&quot;' name='[unemployment_rate]' role='measure' type='quantitative' />
+            <column caption='Work From Home Pct' datatype='real' name='[work_from_home_pct]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' domain-expand='false' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:work_from_home_pct:qk]' field-type='quantitative' scope='rows' type='space' />
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:work_from_home_pct:qk]' scope='rows' value='Workers Working From Home (%)' />
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:public_transit_pct:qk]' scope='cols' value='Workers Commuting by Public Transportation (%)' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:work_from_home_pct:qk]' value='n#,##0.0&quot;%&quot;;-#,##0.0&quot;%&quot;' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:public_transit_pct:qk]' value='n#,##0.0&quot;%&quot;;-#,##0.0&quot;%&quot;' />
+          </style-rule>
+          <style-rule element='tooltip'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <lod column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]' />
+              <color column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:unemployment_rate:qk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:population:qk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:median_gross_rent:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#757575'>Ohio Metro:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Metro Name:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Unemployment Rate:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:unemployment_rate:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Population:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:population:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Median Gross Rent:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:median_gross_rent:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Public Transit Pct:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:public_transit_pct:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Work From Home Pct:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:work_from_home_pct:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-transparency' value='206' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:work_from_home_pct:qk]</rows>
+        <cols>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:public_transit_pct:qk]</cols>
+      </table>
+      <simple-id uuid='{D0544A96-07F3-480F-AD0A-245E50473CCB}' />
+    </worksheet>
+    <worksheet name='07 - Ohio Comparison'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#17324d' fontsize='18'>Exploring Career Opportunities in Ohio</run>
+            <run>Æ&#10;</run>
+            <run fontsize='11'>Purchasing-Power-Adjusted Median Wages Across Five Career Pathways | 2024</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run>Sources: BLS OEWS, BEA Regional Price Parities, U.S. Census ACS, and BLS LAUS, 2024. Metropolitan-level housing and unemployment estimates provide additional context for occupational compensation.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+            <column caption='Ohio Metro' datatype='string' name='[Calculation_0153387922055169]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='CASE [metro_name] WHEN &quot;Cincinnati, OH-KY-IN&quot; THEN &quot;Cincinnati&quot; WHEN &quot;Cleveland, OH&quot; THEN &quot;Cleveland&quot; WHEN &quot;Columbus, OH&quot; THEN &quot;Columbus&quot; ELSE &quot;Other Metropolitan Areas&quot; END' />
+            </column>
+            <column caption='Occupation Display' datatype='string' name='[Calculation_0153387925020676]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [occupation] = &quot;Market Research Analysts and Marketing Specialists&quot; THEN &quot;Market Research Analysts&quot; ELSE [occupation] END' />
+            </column>
+            <column caption='Annual Median Wage' datatype='integer' name='[annual_median_wage]' role='measure' type='quantitative' />
+            <column-instance column='[annual_median_wage]' derivation='Avg' name='[avg:annual_median_wage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[employment]' derivation='Avg' name='[avg:employment:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[location_quotient]' derivation='Avg' name='[avg:location_quotient:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[median_gross_rent]' derivation='Avg' name='[avg:median_gross_rent:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[price_adjusted_median_wage]' derivation='Avg' name='[avg:price_adjusted_median_wage:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[rent_to_median_wage_pct]' derivation='Avg' name='[avg:rent_to_median_wage_pct:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[unemployment_rate]' derivation='Avg' name='[avg:unemployment_rate:qk]' pivot='key' type='quantitative' />
+            <column caption='Employment' datatype='integer' default-format='n#,##0;-#,##0' name='[employment]' role='measure' type='quantitative' />
+            <column caption='Location Quotient' datatype='real' default-format='n#,##0.00;-#,##0.00' name='[location_quotient]' role='measure' type='quantitative' />
+            <column caption='Median Gross Rent' datatype='integer' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[median_gross_rent]' role='measure' type='quantitative' />
+            <column caption='Metro Name' datatype='string' name='[metro_name]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_0153387922055169]' derivation='None' name='[none:Calculation_0153387922055169:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_0153387925020676]' derivation='None' name='[none:Calculation_0153387925020676:nk]' pivot='key' type='nominal' />
+            <column-instance column='[metro_name]' derivation='None' name='[none:metro_name:nk]' pivot='key' type='nominal' />
+            <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+            <column caption='Price Adjusted Median Wage' datatype='real' default-format='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' name='[price_adjusted_median_wage]' role='measure' type='quantitative' />
+            <column caption='Rent To Median Wage Pct' datatype='real' default-format='n#,##0.00&quot;%&quot;;-#,##0.00&quot;%&quot;' name='[rent_to_median_wage_pct]' role='measure' type='quantitative' />
+            <column caption='Unemployment Rate' datatype='real' default-format='n#,##0.00&quot;%&quot;;-#,##0.00&quot;%&quot;' name='[unemployment_rate]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:metro_name:nk]' member='&quot;Cincinnati, OH-KY-IN&quot;' />
+              <groupfilter function='member' level='[none:metro_name:nk]' member='&quot;Cleveland, OH&quot;' />
+              <groupfilter function='member' level='[none:metro_name:nk]' member='&quot;Columbus, OH&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.0dx4wnl05lxiux18rawkx0958883].[none:metro_name:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' scope='cols' value='Price-Adjusted Median Annual Wage' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' value='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:annual_median_wage:qk]' value='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:annual_median_wage:qk]' value='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]' value='n#,##0.00;-#,##0.00' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:median_gross_rent:qk]' value='c&quot;$&quot;#,##0;(&quot;$&quot;#,##0)' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:unemployment_rate:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]' value='c&quot;$&quot;#,##0,K;(&quot;$&quot;#,##0,K)' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+          <style-rule element='tooltip'>
+            <format attr='background-color' value='#ffffff' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:annual_median_wage:qk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:median_gross_rent:qk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:employment:qk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]' />
+              <tooltip column='[federated.0dx4wnl05lxiux18rawkx0958883].[avg:unemployment_rate:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#757575'>Ohio Metro:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Occupation Display:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Nominal Median Wage:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:annual_median_wage:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Adjusted Median Wage:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Employment:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:employment:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Location Quotient:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:location_quotient:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Median Gross Rent:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:median_gross_rent:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Rent To Median Wage Pct:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:rent_to_median_wage_pct:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Unemployment Rate:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.0dx4wnl05lxiux18rawkx0958883].[avg:unemployment_rate:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk] / [federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk])</rows>
+        <cols>[federated.0dx4wnl05lxiux18rawkx0958883].[avg:price_adjusted_median_wage:qk]</cols>
+      </table>
+      <simple-id uuid='{A36C770E-303D-42F5-A249-7DCF933FED2A}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='00 - Introduction'>
+      <style />
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' preset-index='8' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='6' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98222' id='5' param='vert' type-v2='layout-flow' w='99000' x='500' y='889'>
+            <zone fixed-size='844' forceUpdate='true' h='94667' id='7' is-fixed='true' type-v2='text' w='99000' x='500' y='889'>
+              <formatted-text>
+                <run fontsize='14'>MIAMI UNIVERSITY | FARMER SCHOOL OF BUSINESS</run>
+                <run>Æ&#10;&#10;</run>
+                <run bold='true' fontsize='36'>Beyond the Paycheck</run>
+                <run>Æ&#10;</run>
+                <run fontsize='20'>Finding the Best Metropolitan Areas to Launch a Career in Business Analytics</run>
+                <run>Æ&#10;&#10;</run>
+                <run fontsize='18'>RESEARCH QUESTION</run>
+                <run>Æ&#10;</run>
+                <run fontsize='16'>Where can aspiring Business Analytics professionals find an attractive balance of employment opportunities, purchasing power, and affordability?</run>
+                <run>Æ&#10;&#10;</run>
+                <run fontsize='20'>50 Metropolitan Areas     |     5 Career Pathways     |     5 Data Sources</run>
+                <run>Æ&#10;&#10;</run>
+                <run fontsize='14'>James Li | Team 16</run>
+                <run>Æ&#10;</run>
+                <run fontsize='14'>ISA 401B: Business Intelligence and Data Visualization | Fall 2026</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#444444' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='17' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98222' id='16' param='vert' type-v2='layout-flow' w='99000' x='500' y='889'>
+                <zone fixed-size='844' forceUpdate='true' h='94667' id='7' type-v2='text' w='99000' x='500' y='889'>
+                  <formatted-text>
+                    <run fontsize='14'>MIAMI UNIVERSITY | FARMER SCHOOL OF BUSINESS</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontsize='36'>Beyond the Paycheck</run>
+                    <run>Æ&#10;</run>
+                    <run fontsize='20'>Finding the Best Metropolitan Areas to Launch a Career in Business Analytics</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run fontsize='18'>RESEARCH QUESTION</run>
+                    <run>Æ&#10;</run>
+                    <run fontsize='16'>Where can aspiring Business Analytics professionals find an attractive balance of employment opportunities, purchasing power, and affordability?</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run fontsize='20'>50 Metropolitan Areas     |     5 Career Pathways     |     5 Data Sources</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run fontsize='14'>James Li | Team 16</run>
+                    <run>Æ&#10;</run>
+                    <run fontsize='14'>ISA 401B: Business Intelligence and Data Visualization | Fall 2026</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{04D8E7B9-6F7D-43CD-AA62-8C97D6A18E4A}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='01 - Employment Opportunities'>
+      <style />
+      <size maxheight='741' maxwidth='1584' minheight='741' minwidth='1584' preset-index='17' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+        <column-instance column='[occupation]' derivation='None' name='[none:occupation:nk]' pivot='key' type='nominal' />
+        <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='83854' id='9' param='horz' type-v2='layout-flow' w='98990' x='505' y='11524'>
+            <zone h='83854' id='3' param='vert' type-v2='layout-flow' w='98990' x='505' y='11524'>
+              <zone fixed-size='47' h='7423' id='10' is-fixed='true' mode='dropdown' name='01 - Employment Markets' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' type-v2='filter' w='98990' x='505' y='11524'>
+                <zone-style>
+                  <format attr='border-color' value='#444444' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='76422' id='6' param='horz' type-v2='layout-flow' w='98990' x='505' y='18947'>
+                <zone fixed-size='881' h='76422' id='7' is-fixed='true' name='01 - Employment Markets' w='56124' x='505' y='18947'>
+                  <layout-cache cell-count-h='10' minwidth='428' non-cell-size-h='174' type-h='cell' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='76422' id='11' name='05 - Occupational Concentration' w='42866' x='56629' y='18947'>
+                  <layout-cache minheight='244' minwidth='187' type-h='scalable' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone forceUpdate='true' h='10444' id='5' type-v2='text' w='98990' x='505' y='1080'>
+            <formatted-text>
+              <run bold='true' fontsize='24'>Where Are the Career Opportunities?</run>
+              <run>Æ&#10;</run>
+              <run fontcolor='#000000' fontsize='14'>Employment Market Size and Occupational Specialization | 2024</run>
+              <run>Æ&#10;</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone h='3542' id='14' param='vert' type-v2='layout-flow' w='98990' x='505' y='95378'>
+            <zone h='3542' id='15' type-v2='text' w='98990' x='505' y='95378'>
+              <formatted-text>
+                <run>Sources: BLS OEWS and BEA Regional Price Parities, 2024. Employment estimates represent existing positions, not job openings. Unavailable plotted estimates are excluded.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#444444' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone fixed-size='44' h='14035' id='13' is-fixed='true' name='05 - Occupational Concentration' pane-specification-id='2' param='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' type-v2='size' w='8712' x='90088' y='71660' />
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='850' minheight='850' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='25' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='97840' id='24' param='vert' type-v2='layout-flow' w='98990' x='505' y='1080'>
+                <zone forceUpdate='true' h='10444' id='5' type-v2='text' w='98990' x='505' y='1080'>
+                  <formatted-text>
+                    <run bold='true' fontsize='24'>Where Are the Career Opportunities?</run>
+                    <run>Æ&#10;</run>
+                    <run fontcolor='#000000' fontsize='14'>Employment Market Size and Occupational Specialization | 2024</run>
+                    <run>Æ&#10;</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='47' h='7423' id='10' mode='dropdown' name='01 - Employment Markets' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' type-v2='filter' w='98990' x='505' y='11524'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='76422' id='7' is-fixed='true' name='01 - Employment Markets' w='56124' x='505' y='18947'>
+                  <layout-cache cell-count-h='10' minwidth='428' non-cell-size-h='174' type-h='cell' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='76422' id='11' is-fixed='true' name='05 - Occupational Concentration' w='42866' x='56629' y='18947'>
+                  <layout-cache minheight='244' minwidth='187' type-h='scalable' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='44' h='14035' id='13' name='05 - Occupational Concentration' pane-specification-id='2' param='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' type-v2='size' w='8712' x='90088' y='71660'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3542' id='15' type-v2='text' w='98990' x='505' y='95378'>
+                  <formatted-text>
+                    <run>Sources: BLS OEWS and BEA Regional Price Parities, 2024. Employment estimates represent existing positions, not job openings. Unavailable plotted estimates are excluded.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{BFFAF7D1-FED6-494B-AB8C-93E33EA10CB5}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='02 - Beyond the Paycheck02'>
+      <style />
+      <size maxheight='741' maxwidth='1584' minheight='741' minwidth='1584' preset-index='17' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+        <column-instance column='[occupation]' derivation='None' name='[none:occupation:nk]' pivot='key' type='nominal' />
+        <column caption='Occupation' datatype='string' name='[occupation]' role='dimension' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='94298' id='12' param='horz' type-v2='layout-flow' w='98990' x='505' y='1080'>
+            <zone h='94298' id='3' param='vert' type-v2='layout-flow' w='98990' x='505' y='1080'>
+              <zone h='12821' id='6' param='vert' type-v2='layout-flow' w='98990' x='505' y='1080'>
+                <zone h='12821' id='7' param='vert' type-v2='layout-flow' w='98990' x='505' y='1080'>
+                  <zone h='12821' id='8' type-v2='text' w='98990' x='505' y='1080'>
+                    <formatted-text>
+                      <run bold='true' fontsize='24'>Does a Higher Paycheck Go Further?</run>
+                      <run>Æ&#10;</run>
+                      <run fontsize='14'>Nominal Compensation, Purchasing Power, and Lower-End Wages | 2024</run>
+                    </formatted-text>
+                    <zone-style>
+                      <format attr='border-color' value='#444444' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                </zone>
+              </zone>
+              <zone h='8232' id='13' mode='dropdown' name='02 - Beyond the Paycheck' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' type-v2='filter' w='98990' x='505' y='13901'>
+                <zone-style>
+                  <format attr='border-color' value='#444444' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='73232' id='9' param='horz' type-v2='layout-flow' w='98990' x='505' y='22133'>
+                <zone fixed-size='797' h='73232' id='10' is-fixed='true' name='02 - Beyond the Paycheck' w='50821' x='505' y='22133'>
+                  <layout-cache cell-count-h='20' minwidth='490' non-cell-size-h='164' type-h='cell' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='73232' id='15' name='03 - Lower-End Compensation' w='48169' x='51326' y='22133'>
+                  <layout-cache cell-count-h='5' minwidth='260' non-cell-size-h='164' type-h='cell' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='3542' id='16' type-v2='text' w='98990' x='505' y='95378'>
+            <formatted-text>
+              <run>Sources: BLS OEWS and BEA Regional Price Parities, 2024. Adjusted wages reflect purchasing power, not take-home pay. The 25th-percentile wage is not a guaranteed starting salary.</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#444444' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone h='7889' id='14' name='02 - Beyond the Paycheck' pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[:Measure Names]' type-v2='color' w='8875' x='813' y='88222' />
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='850' minheight='850' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='26' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='97840' id='25' param='vert' type-v2='layout-flow' w='98990' x='505' y='1080'>
+                <zone h='12821' id='8' type-v2='text' w='98990' x='505' y='1080'>
+                  <formatted-text>
+                    <run bold='true' fontsize='24'>Does a Higher Paycheck Go Further?</run>
+                    <run>Æ&#10;</run>
+                    <run fontsize='14'>Nominal Compensation, Purchasing Power, and Lower-End Wages | 2024</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='8232' id='13' mode='dropdown' name='02 - Beyond the Paycheck' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' type-v2='filter' w='98990' x='505' y='13901'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='73232' id='10' is-fixed='true' name='02 - Beyond the Paycheck' w='50821' x='505' y='22133'>
+                  <layout-cache cell-count-h='20' minwidth='490' non-cell-size-h='164' type-h='cell' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='7889' id='14' name='02 - Beyond the Paycheck' pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[:Measure Names]' type-v2='color' w='8875' x='813' y='88222'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='73232' id='15' is-fixed='true' name='03 - Lower-End Compensation' w='48169' x='51326' y='22133'>
+                  <layout-cache cell-count-h='5' minwidth='260' non-cell-size-h='164' type-h='cell' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3542' id='16' type-v2='text' w='98990' x='505' y='95378'>
+                  <formatted-text>
+                    <run>Sources: BLS OEWS and BEA Regional Price Parities, 2024. Adjusted wages reflect purchasing power, not take-home pay. The 25th-percentile wage is not a guaranteed starting salary.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{CF8E4E8C-A5EA-4A3F-BE41-02C46B226065}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='03 - Housing and Living Conditions'>
+      <style />
+      <size maxheight='741' maxwidth='1584' minheight='741' minwidth='1584' preset-index='17' sizing-mode='fixed' />
+      <datasources>
+        <datasource caption='final_dataset' name='federated.0dx4wnl05lxiux18rawkx0958883' />
+      </datasources>
+      <datasource-dependencies datasource='federated.0dx4wnl05lxiux18rawkx0958883'>
+        <column caption='Occupation Display' datatype='string' name='[Calculation_0153387925020676]' role='dimension' type='nominal'>
+          <calculation class='tableau' formula='IF [occupation] = &quot;Market Research Analysts and Marketing Specialists&quot; THEN &quot;Market Research Analysts&quot; ELSE [occupation] END' />
+        </column>
+        <column-instance column='[Calculation_0153387925020676]' derivation='None' name='[none:Calculation_0153387925020676:nk]' pivot='key' type='nominal' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='94298' id='9' param='horz' type-v2='layout-flow' w='98990' x='505' y='1080'>
+            <zone h='94298' id='7' type-v2='layout-basic' w='98990' x='505' y='1080'>
+              <zone h='12267' id='3' type-v2='text' w='98990' x='505' y='1080'>
+                <formatted-text>
+                  <run bold='true' fontsize='24'>What About the Cost of Living?</run>
+                  <run>Æ&#10;</run>
+                  <run fontsize='14'>Housing Affordability and Metropolitan Commuting Characteristics | 2024</run>
+                </formatted-text>
+                <zone-style>
+                  <format attr='border-color' value='#444444' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='75098' id='5' param='horz' type-v2='layout-flow' w='98990' x='505' y='20280'>
+                <zone h='75098' id='6' name='04 - Housing Affordability' w='49527' x='505' y='20280'>
+                  <layout-cache minwidth='187' type-h='fixed' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='75098' id='12' name='06 - Commuting Patterns' w='49463' x='50032' y='20280'>
+                  <layout-cache minwidth='186' type-h='fixed' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone h='6933' id='10' mode='checkdropdown' name='04 - Housing Affordability' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]' type-v2='filter' w='98990' x='505' y='13347'>
+                <zone-style>
+                  <format attr='border-color' value='#444444' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='3542' id='14' type-v2='text' w='98990' x='505' y='95378'>
+            <formatted-text>
+              <run>Sources: U.S. Census ACS, BLS OEWS, BLS LAUS, and BEA RPP, 2024. Commuting statistics describe the metropolitan workforce. The St. Louis unemployment estimate has a geographic boundary exception.</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#444444' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#444444' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone h='17814' id='11' name='04 - Housing Affordability' pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]' type-v2='color' w='19886' x='28851' y='31444' />
+        <zone h='11741' id='13' name='06 - Commuting Patterns' pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]' type-v2='color' w='7323' x='91035' y='31309' />
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='950' minheight='950' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='24' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='97840' id='23' param='vert' type-v2='layout-flow' w='98990' x='505' y='1080'>
+                <zone h='12267' id='3' type-v2='text' w='98990' x='505' y='1080'>
+                  <formatted-text>
+                    <run bold='true' fontsize='24'>What About the Cost of Living?</run>
+                    <run>Æ&#10;</run>
+                    <run fontsize='14'>Housing Affordability and Metropolitan Commuting Characteristics | 2024</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='6933' id='10' mode='checkdropdown' name='04 - Housing Affordability' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]' type-v2='filter' w='98990' x='505' y='13347'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='75098' id='6' is-fixed='true' name='04 - Housing Affordability' w='49527' x='505' y='20280'>
+                  <layout-cache minwidth='187' type-h='fixed' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='17814' id='11' name='04 - Housing Affordability' pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]' type-v2='color' w='19886' x='28851' y='31444'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='75098' id='12' is-fixed='true' name='06 - Commuting Patterns' w='49463' x='50032' y='20280'>
+                  <layout-cache minwidth='186' type-h='fixed' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='11741' id='13' name='06 - Commuting Patterns' pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]' type-v2='color' w='7323' x='91035' y='31309'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='3542' id='14' type-v2='text' w='98990' x='505' y='95378'>
+                  <formatted-text>
+                    <run>Sources: U.S. Census ACS, BLS OEWS, BLS LAUS, and BEA RPP, 2024. Commuting statistics describe the metropolitan workforce. The St. Louis unemployment estimate has a geographic boundary exception.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{43A8F7DF-DCB7-4C5F-B5F2-3ECB7CB35382}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='04 - Ohio Career Opportunitie'>
+      <style />
+      <size maxheight='741' maxwidth='1584' minheight='741' minwidth='1584' preset-index='17' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='97840' id='8' param='horz' type-v2='layout-flow' w='98990' x='505' y='1080'>
+            <zone h='97840' id='3' param='vert' type-v2='layout-flow' w='98990' x='505' y='1080'>
+              <zone h='4722' id='5' type-v2='text' w='98990' x='505' y='1080'>
+                <formatted-text>
+                  <run fontsize='24'>Exploring Career Opportunities in Ohio</run>
+                  <run>Æ&#10;</run>
+                  <run fontsize='14'>Financial and Professional Trade-offs Across Three Metropolitan Areas | 2024</run>
+                </formatted-text>
+                <zone-style>
+                  <format attr='border-color' value='#444444' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone fixed-size='748' h='89204' id='6' is-fixed='true' name='07 - Ohio Comparison' w='98990' x='505' y='5802'>
+                <layout-cache minwidth='322' type-h='cell' type-w='scalable' />
+                <zone-style>
+                  <format attr='border-color' value='#444444' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='3914' id='10' param='vert' type-v2='layout-flow' w='98990' x='505' y='95006'>
+                <zone forceUpdate='true' h='3914' id='11' type-v2='text' w='98990' x='505' y='95006'>
+                  <formatted-text>
+                    <run>Sources: BLS OEWS, BEA RPP, U.S. Census ACS, and BLS LAUS, 2024.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#444444' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone h='12146' id='9' name='07 - Ohio Comparison' pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]' type-v2='color' w='8712' x='90404' y='4453' />
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='21' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='97840' id='20' param='vert' type-v2='layout-flow' w='98990' x='505' y='1080'>
+                <zone h='4722' id='5' type-v2='text' w='98990' x='505' y='1080'>
+                  <formatted-text>
+                    <run fontsize='24'>Exploring Career Opportunities in Ohio</run>
+                    <run>Æ&#10;</run>
+                    <run fontsize='14'>Financial and Professional Trade-offs Across Three Metropolitan Areas | 2024</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='89204' id='6' is-fixed='true' name='07 - Ohio Comparison' w='98990' x='505' y='5802'>
+                  <layout-cache minwidth='322' type-h='cell' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='12146' id='9' name='07 - Ohio Comparison' pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]' type-v2='color' w='8712' x='90404' y='4453'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='3914' id='11' type-v2='text' w='98990' x='505' y='95006'>
+                  <formatted-text>
+                    <run>Sources: BLS OEWS, BEA RPP, U.S. Census ACS, and BLS LAUS, 2024.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#444444' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{008DA180-197B-4F0D-952A-4999BE1218FA}' />
+    </dashboard>
+    <dashboard name='Beyond the Paycheck - Executive Presentation' type='storyboard'>
+      <style />
+      <size sizing-mode='automatic' />
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98120' id='11' param='vert' removable='false' type-v2='layout-flow' w='99020' x='490' y='940'>
+            <zone h='98120' id='9' param='vert' removable='false' type-v2='layout-flow' w='99020' x='490' y='940'>
+              <zone h='98120' id='7' param='vert' removable='false' type-v2='layout-flow' w='99020' x='490' y='940'>
+                <zone h='98120' id='1' param='vert' removable='false' type-v2='layout-flow' w='99020' x='490' y='940'>
+                  <zone h='11868' id='4' is-fixed='true' paired-zone-id='5' removable='false' type-v2='flipboard-nav' w='99020' x='490' y='940' />
+                  <zone h='86252' id='5' paired-zone-id='4' removable='false' type-v2='flipboard' w='99020' x='490' y='12808'>
+                    <flipboard active-id='13' nav-type='caption' show-nav-arrows='true'>
+                      <story-points>
+                        <story-point caption='Cover' captured-sheet='00 - Introduction' id='1' />
+                        <story-point caption='Imagine' captured-sheet='' id='7' />
+                        <story-point caption='Question' captured-sheet='' id='8' />
+                        <story-point caption='Why' captured-sheet='' id='9' />
+                        <story-point caption='Approach' captured-sheet='' id='10' />
+                        <story-point caption='Scope' captured-sheet='' id='11' />
+                        <story-point caption='Jobs' captured-sheet='01 - Employment Opportunities' id='3' />
+                        <story-point caption='Pay' captured-sheet='02 - Beyond the Paycheck02' id='4' />
+                        <story-point caption='Living' captured-sheet='03 - Housing and Living Conditions' id='5' />
+                        <story-point caption='Ohio ' captured-sheet='04 - Ohio Career Opportunitie' id='6' />
+                        <story-point caption='Findings' captured-sheet='' id='12' />
+                        <story-point caption='Takeaway' captured-sheet='' id='13' />
+                      </story-points>
+                    </flipboard>
+                  </zone>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#444444' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+        <zone flipboard-zone-id='5' h='28444' hidden='true' id='12' story-point-id='7' type-v2='text' w='33313' x='38375' y='30000'>
+          <formatted-text>
+            <run fontalignment='0'>IMAGINE YOU ARE ABOUT TO GRADUATE
+
+You are comparing offers in different metropolitan areas.
+
+Where are the opportunities?
+How far will my salary go?
+What will it cost to live there?</run>
+          </formatted-text>
+        </zone>
+        <zone flipboard-zone-id='5' h='47333' hidden='true' id='13' story-point-id='8' type-v2='text' w='33313' x='38375' y='30000'>
+          <formatted-text>
+            <run fontalignment='0'>RESEARCH QUESTION
+
+Which metropolitan areas offer the most attractive combination of employment opportunities, purchasing power, affordability, and living conditions for aspiring Business Analytics professionals?
+
+Employment  |  Financial opportunity  |  Living conditions  |  Occupational preparation &amp; outlook
+
+O*NET provides national context, not a metro ranking.</run>
+          </formatted-text>
+        </zone>
+        <zone flipboard-zone-id='5' forceUpdate='true' h='21333' hidden='true' id='14' story-point-id='9' type-v2='text' w='28063' x='38375' y='30000'>
+          <formatted-text>
+            <run fontalignment='0'>WHY DOES THIS MATTER?
+
+Career readiness
+Financial well-being
+Better relocation decisions</run>
+          </formatted-text>
+        </zone>
+        <zone flipboard-zone-id='5' forceUpdate='true' h='46222' hidden='true' id='15' story-point-id='10' type-v2='text' w='29000' x='38375' y='30000'>
+          <formatted-text>
+            <run fontalignment='0'>WHAT MAKES THIS ANALYSIS DIFFERENT?
+
+Employment | Market size and concentration
+Compensation | Nominal and adjusted wages
+Affordability | Housing cost relative to wages
+Living conditions | Commuting and work-from-home patterns</run>
+          </formatted-text>
+        </zone>
+        <zone flipboard-zone-id='5' h='28444' hidden='true' id='16' story-point-id='11' type-v2='text' w='33313' x='38375' y='30000'>
+          <formatted-text>
+            <run fontalignment='0'>THE ANALYSIS IN NUMBERS
+
+5 integrated data sources
+250 metro-occupation combinations
+47 variables
+
+2024 metro data | O*NET national snapshot 2026</run>
+          </formatted-text>
+        </zone>
+        <zone flipboard-zone-id='5' h='47333' hidden='true' id='17' story-point-id='12' type-v2='text' w='33313' x='38375' y='30000'>
+          <formatted-text>
+            <run fontalignment='0'>MAIN CONCLUSIONS
+
+New York has scale: 19,810 Data Scientists vs 6,570 in San Jose. San Jose is more concentrated: LQ 3.82 vs 1.40.
+
+Regional price adjustment changes the order: Memphis 34th to 20th; Miami 16th to 34th among selected 50 Data Scientist markets.
+
+Cincinnati leads adjusted wages in 2 of 5 pathways; Columbus leads 3 of 5.
+
+Cleveland has the lowest median gross rent of the three Ohio metros: $1,087 vs $1,203 in Cincinnati and $1,359 in Columbus.</run>
+          </formatted-text>
+        </zone>
+        <zone flipboard-zone-id='5' h='28444' id='18' story-point-id='13' type-v2='text' w='33313' x='38375' y='30000'>
+          <formatted-text>
+            <run fontalignment='0'>LOOK BEYOND THE PAYCHECK
+
+There is no universally optimal career destination.
+
+The best choice depends on your career aspirations, financial circumstances, and professional priorities.</run>
+          </formatted-text>
+        </zone>
+        <zone flipboard-zone-id='5' h='3760' hidden='true' id='19' story-point-id='1' type-v2='text' w='12370' x='37600' y='93420'>
+          <formatted-text>
+            <run fontalignment='0'>December 9, 2026</run>
+          </formatted-text>
+        </zone>
+      </zones>
+      <simple-id uuid='{F0D7AE59-A544-4A1C-9EC4-26FB1813551A}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='37'>
+    <window class='worksheet' name='01 - Employment Markets'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='dropdown' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' type='filter' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='92'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{483FAAF6-834D-4D79-8B6A-7B303E65839A}' />
+    </window>
+    <window class='worksheet' name='02 - Beyond the Paycheck'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+            <card type='measures' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card mode='dropdown' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' type='filter' />
+            <card pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[:Measure Names]' type='color' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='92'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <default-map-tool-selection tool='2' />
+      </viewpoint>
+      <simple-id uuid='{95C5F7A3-8796-4B1F-A5A0-5FFB01E3C5E5}' />
+    </window>
+    <window class='worksheet' name='03 - Lower-End Compensation'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='92'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{F1717BFD-C8EB-4280-B96A-EBE52359118F}' />
+    </window>
+    <window class='worksheet' name='04 - Housing Affordability'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='252'>
+            <card mode='checkdropdown' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]' type='filter' />
+            <card pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387925020676:nk]' type='color' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='92'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{24408E0D-2E4D-484F-90C1-B046A74865A7}' />
+    </window>
+    <window class='worksheet' name='05 - Occupational Concentration'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='156'>
+            <card mode='dropdown' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:occupation:nk]' size='3' type='filter' />
+            <card pane-specification-id='2' param='[federated.0dx4wnl05lxiux18rawkx0958883].[sum:employment:qk]' size='12' type='size' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='92'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{B02B412D-38B3-4067-AF28-B11291D6104A}' />
+    </window>
+    <window class='worksheet' name='06 - Commuting Patterns'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]' type='color' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='92'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{B53ACD00-F4C5-4AEA-8B10-822EE9188EEE}' />
+    </window>
+    <window class='worksheet' name='07 - Ohio Comparison'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.0dx4wnl05lxiux18rawkx0958883].[none:Calculation_0153387922055169:nk]' type='color' />
+          </strip>
+        </edge>
+        <edge name='bottom'>
+          <strip size='92'>
+            <card type='caption' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <floating-toolbar-visibility value='1' />
+      </viewpoint>
+      <simple-id uuid='{4ABBA596-14EC-4B46-8D90-14B4120695A1}' />
+    </window>
+    <window class='dashboard' name='00 - Introduction'>
+      <viewpoints />
+      <active id='7' />
+      <simple-id uuid='{ACFF1DDB-76F6-4083-B3A5-CE608142B34F}' />
+    </window>
+    <window class='dashboard' name='01 - Employment Opportunities'>
+      <viewpoints>
+        <viewpoint name='01 - Employment Markets'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='05 - Occupational Concentration'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='13' />
+      <simple-id uuid='{FAFD8C65-77FC-4C17-8F0A-0984EDB415A7}' />
+    </window>
+    <window class='dashboard' name='02 - Beyond the Paycheck02'>
+      <viewpoints>
+        <viewpoint name='02 - Beyond the Paycheck'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='03 - Lower-End Compensation'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='10' />
+      <simple-id uuid='{63311A0B-E8F2-4042-A54B-E4D8A24BD677}' />
+    </window>
+    <window class='dashboard' name='03 - Housing and Living Conditions'>
+      <viewpoints>
+        <viewpoint name='04 - Housing Affordability'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='06 - Commuting Patterns'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='12' />
+      <simple-id uuid='{01E49E28-AB66-40FE-919F-0A2EBBA3E97C}' />
+    </window>
+    <window class='dashboard' name='04 - Ohio Career Opportunitie'>
+      <viewpoints>
+        <viewpoint name='07 - Ohio Comparison'>
+          <zoom type='entire-view' />
+          <floating-toolbar-visibility value='1' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{307F5CCA-05D0-42EF-845B-C41BE05666EF}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Beyond the Paycheck - Executive Presentation'>
+      <viewpoints />
+      <active id='-1' />
+      <simple-id uuid='{C20FA711-3A6E-4D4E-92C0-D96CB8B1B1B6}' />
+    </window>
+  </windows>
+</workbook>
